@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 演算法教學平台 · 教師備課工作台</title>
+  <link rel="stylesheet" href="./linreg-classroom.css">
+  <link rel="stylesheet" href="./platform-mark.css">
+  <style>
+    .top{position:sticky;top:0;z-index:2;background:linear-gradient(110deg,#edf8ffd9,#f0edffee);backdrop-filter:blur(14px);box-shadow:0 3px 16px #43649920}
+    .top-inner,.desk-shell{width:min(100%,calc(1680px + 2 * clamp(16px,3.4vw,68px)));padding-inline:clamp(16px,3.4vw,68px)}
+    .top-inner{min-height:72px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+    .desk-shell{margin:auto;min-height:calc(100dvh - 72px);padding-block:clamp(20px,4vh,48px) 32px}
+    .desk-nav{display:flex;gap:4px;padding:4px;background:#e1eeff;border-radius:14px;flex-wrap:wrap}
+    .desk-nav a{padding:7px 11px;text-decoration:none;border-radius:10px;color:#405e85;font-weight:750}
+    .desk-nav a[aria-current]{background:#fff;color:#2657a2;box-shadow:0 2px 5px #416eac1d}
+    .desk-btn{display:inline-flex;text-decoration:none;align-items:center}
+    .desk-head h1{font-size:clamp(27px,4vw,48px);margin-bottom:6px}
+    .prep-course-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+    .prep-course{display:grid;gap:8px;align-content:start}.prep-course h2{margin:0}.prep-course .actions{margin-top:4px}
+    .prep-course .tag{justify-self:start}.prep-course[data-ready=true]{background:linear-gradient(140deg,#fcfeff,#e5eeff)}
+    .prep-notes-panel{margin-top:16px}
+    .prep-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start;margin-top:12px}
+    .note-grade-label{font-weight:750;margin-right:8px}
+    #note-grade{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#f9fcff;color:var(--ink)}
+    .prep-checklist{display:grid;gap:7px;margin-top:12px}
+    .prep-checklist label{display:flex;align-items:start;gap:9px;padding:9px 10px;background:#f4f9ff;border:1px solid #d6e8fa;border-radius:10px}
+    .prep-checklist input{margin-top:4px;accent-color:#3069c0}
+    .prep-notes textarea{display:block;resize:vertical;width:100%;min-height:160px;margin-top:12px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#feffff;color:var(--ink);font:inherit}
+    .prep-save-status{font-size:14px}
+    @media(max-width:730px){.top-inner{grid-template-columns:1fr auto;padding-block:8px}.desk-nav{grid-column:1/-1;grid-row:2}.prep-grid,.prep-course-list{grid-template-columns:1fr}}
+  </style>
+<link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script></head>
+<body>
+  <header class="top"><div class="top-inner">
+    <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span>AI 演算法教學平台</a>
+    <nav class="desk-nav" aria-label="備課工作台">
+      <a href="#prep-34" aria-current="page">3–4 年級備課</a><a href="#prep-56">5–6 年級備課</a><a href="#notes">備課筆記</a>
+    </nav>
+    <div class="platform-tools"><a class="top-guide" href="./DeepLearning101-桌面三页预览.html">學生端</a><a class="top-guide" href="https://www.deeplearning101.ai/guide">AI 學習嚮導</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
+  </div></header>
+  <main class="desk-shell">
+    <section id="desk-prep" aria-labelledby="desk-prep-title">
+      <header class="desk-head"><h1 id="desk-prep-title">3–4 年級備課</h1><p id="course-summary">四個主題，每週一課。</p></header>
+      <div class="prep-course-list" id="teacher-courses">
+        <article class="card prep-course" data-ready="true">
+          <span class="tag">第 1 週 · 從數據到預測</span><h2>線性回歸</h2>
+          <p id="prep-duration">教案可用 · 40–45 分鐘</p>
+          <div class="actions"><a class="primary" id="prep-plan" href="./线性回归-教师端.html">打開教師教案</a><a class="plain desk-btn" id="prep-preview" href="./线性回归-学生端.html" target="_blank" rel="noopener">預覽學生課件</a></div>
+        </article>
+      </div>
+    </section>
+    <section id="desk-notes" aria-labelledby="desk-notes-title" hidden>
+      <header class="desk-head"><h1 id="desk-notes-title">備課筆記</h1></header>
+      <div class="prep-notes-panel">
+        <label class="note-grade-label" for="note-grade">年級</label>
+        <select id="note-grade"><option value="34">3–4 年級</option><option value="56">5–6 年級</option></select>
+        <div class="prep-grid">
+          <section class="card"><h2>開課前確認</h2>
+            <div class="prep-checklist">
+              <label><input type="checkbox" data-prep-check="preview"> 試玩學生端，確認彈窗、拖線和備貨按鈕能用</label>
+              <label><input type="checkbox" data-prep-check="timing"> 看過 40 分鐘教案，確定需要重點討論的環節</label>
+              <label><input type="checkbox" data-prep-check="groups"> 分好小組，明確每組的記錄員和講解員</label>
+              <label><input type="checkbox" data-prep-check="offline"> 備好白板、數據貼紙和毛線</label>
+            </div>
+            <p id="check-status" class="prep-save-status" role="status"></p>
+          </section>
+          <form class="card prep-notes" id="prep-form">
+            <h2><label for="prep-note">備課筆記</label></h2>
+            <textarea id="prep-note" data-user-content maxlength="4000" placeholder="寫下想追問的問題、需要調整的節奏或課堂安排。"></textarea>
+            <div class="actions"><button class="primary" type="submit">保存筆記</button><span class="prep-save-status" id="prep-status" role="status"></span></div>
+            <p class="foot">備課筆記和清單保存在當前瀏覽器。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const otherCourses = [
+      ['損失函數','從數據到預測'],
+      ['梯度下降','模型怎麼學習'],
+      ['學習率','模型怎麼學習'],
+      ['過擬合與欠擬合','讓模型學得更穩'],
+      ['L2 正則化','讓模型學得更穩'],
+      ['課時待定','進階主題'],
+      ['課時待定','進階主題']
+    ];
+    document.getElementById('teacher-courses').insertAdjacentHTML('beforeend',otherCourses.map(([name,theme],i)=>`
+      <article class="card prep-course">
+        <span class="tag">第 ${i+2} 週 · ${theme}</span><h2>${name}</h2>
+        <p>${i<5?'教案待準備 · 計劃 40–45 分鐘':'課時待上線'}</p>
+      </article>`).join(''));
+    const legacyGrade = new URLSearchParams(location.search).get('grade');
+    let grade = legacyGrade==='56' ? '56' : '34';
+    const noteGrade = document.getElementById('note-grade');
+    const note = document.getElementById('prep-note');
+    const status = document.getElementById('prep-status');
+    const checks = [...document.querySelectorAll('[data-prep-check]')];
+    const defaultChecks = checks.map(input => input.nextSibling.textContent.trim());
+    const upperChecks = [
+      '試播運動會開場動畫，確認學生課件可以開啟',
+      '用七筆記錄試算兩條線的平均絕對誤差',
+      '把 27℃ 的驗證記錄留到選線後才揭曉',
+      '備好建議單，讓學生解釋預留理由和 34℃ 的預測把握'
+    ];
+    function keyFor(name) {
+      const prefix = grade==='34' ? 'dl-teacher-prep-' : 'dl-teacher-prep-56-linreg-';
+      return prefix+name;
+    }
+    function readPrep(key) { try{return localStorage.getItem(key)}catch{return null} }
+    function writePrep(key,value) { try{localStorage.setItem(key,value);return true}catch{return false} }
+    const drafts = new Map();
+    const checkDrafts = new Map();
+    for(const input of checks){
+      input.addEventListener('change',()=>{
+        const key = keyFor(input.dataset.prepCheck);
+        checkDrafts.set(key,input.checked);
+        const saved = writePrep(key,input.checked?'yes':'no');
+        document.getElementById('check-status').textContent = saved?'':'當前瀏覽器無法保存，請先複製筆記。';
+      });
+    }
+    function updatePrep() {
+      const advanced = grade==='56';
+      const suffix = advanced?'-5-6年级':'';
+      document.getElementById('prep-duration').textContent = advanced ? '教案可用 · 40 分鐘' : '教案可用 · 40–45 分鐘';
+      document.getElementById('prep-plan').setAttribute('href','./线性回归-教师端'+suffix+'.html');
+      document.getElementById('prep-preview').setAttribute('href','./线性回归-学生端'+suffix+'.html');
+    }
+    function updateNotes() {
+      noteGrade.value = grade;
+      const advanced = grade==='56';
+      checks.forEach((input,index)=>{
+        const key = keyFor(input.dataset.prepCheck);
+        input.nextSibling.textContent = ' '+(advanced?upperChecks:defaultChecks)[index];
+        input.checked = checkDrafts.get(key) ?? (readPrep(key)==='yes');
+      });
+      document.getElementById('check-status').textContent = '';
+      const noteKey = keyFor('note');
+      note.value = drafts.get(noteKey) ?? readPrep(noteKey) ?? '';
+      status.textContent = '';
+    }
+    noteGrade.addEventListener('change',()=>{
+      grade = noteGrade.value;
+      updateNotes();
+    });
+    note.addEventListener('input',()=>drafts.set(keyFor('note'),note.value));
+    document.getElementById('prep-form').addEventListener('submit',event=>{
+      event.preventDefault();
+      status.textContent = writePrep(keyFor('note'),note.value)?'已保存在此瀏覽器':'當前瀏覽器無法保存，請先複製筆記。';
+    });
+    function showDesk(){
+      const hash = location.hash;
+      const notesOpen = hash==='#notes';
+      if (!notesOpen) {
+        grade = hash==='#prep-56' || (hash!=='#prep-34' && legacyGrade==='56') ? '56' : '34';
+        updatePrep();
+      }
+      document.getElementById('desk-prep').hidden = notesOpen;
+      document.getElementById('desk-notes').hidden = !notesOpen;
+      if (notesOpen) updateNotes();
+      document.getElementById('desk-prep-title').textContent = grade==='56' ? '5–6 年級備課' : '3–4 年級備課';
+      for (const link of document.querySelectorAll('.desk-nav a')) {
+        if (link.hash===(notesOpen ? '#notes' : '#prep-'+grade)) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('hashchange',showDesk);
+    showDesk();
+  </script>
+</body>
+</html>

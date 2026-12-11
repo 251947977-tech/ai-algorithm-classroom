@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepLearning101 · 學習桌面</title>
+<style>
+:root{color-scheme:light;--ink:#20305b;--muted:#536184;--blue:#414fd5;--violet:#6454d8;--line:#dce5f7;--surface:#fff;--back:#edf3ff;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;background:radial-gradient(ellipse at 72% 0%,#e8e4ff,transparent 62%),var(--back);color:var(--ink);font-size:16px;line-height:1.52}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.23}
+p{color:var(--muted)}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.top{position:sticky;top:0;z-index:2;background:#f9fbff;border-bottom:1px solid var(--line)}
+.top-inner{min-height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:800;letter-spacing:-.035em;width:fit-content}
+.brand-icon{display:grid;place-items:center;width:36px;aspect-ratio:1;border-radius:11px;background:linear-gradient(145deg,#7865ff,#424ed8);color:#fff;box-shadow:0 3px 0 #3938ac}
+.top nav{display:flex;gap:5px;padding:5px;background:#edf0fb;border-radius:14px}
+.top nav a{min-width:86px;padding:8px 15px;border-radius:10px;text-align:center;font-weight:750;color:#475779}
+.top nav a:hover{background:#f9faff}
+.top nav [aria-current=page]{background:#fff;color:#3e45b4;box-shadow:0 1px 5px #30408716}
+.top-guide{justify-self:end;padding:7px 13px;border-radius:11px;font-size:14px;font-weight:700;color:#43379b}
+.top-guide:hover{background:#ece8ff}
+main{padding-block:34px 48px}
+.hero{position:relative;isolation:isolate;min-height:420px;display:flex;align-items:center;overflow:hidden;border-radius:28px;background:#202b72;color:#fff;box-shadow:0 12px 28px #2528612a}
+.hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1}
+.hero::before{background:url("desktop-learning-scene.png") center right / cover no-repeat}
+.hero::after{background:linear-gradient(90deg,#121c57 0%,#18245adb 30%,#18245a24 65%,transparent 100%)}
+.hero-copy{width:min(100%,590px);padding:clamp(26px,5vw,66px)}
+.hero-label{display:inline-block;margin-bottom:16px;padding:5px 10px;border:1px solid #bec9ff60;border-radius:8px;background:#a3b6ff21;color:#f0f1ff;font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(46px,6.6vw,80px);letter-spacing:-.065em}
+.hero p{margin-top:13px;color:#e4e9ff;font-size:clamp(16px,2vw,20px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:11px 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:750;min-height:46px}
+.cta:hover{background:#3541b7}
+.hero .cta{margin-top:28px;min-width:158px;color:#30245a;background:#ffd776;box-shadow:0 4px 0 #d79743}
+.hero .cta:hover{background:#ffe8a4}
+.tiles{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:20px}
+.tile{position:relative;display:grid;align-content:space-between;min-height:180px;padding:20px 22px;overflow:hidden;border:1px solid #d4dff5;border-radius:20px;text-align:left;background:#fff;transition:transform .18s,border-color .18s}
+.tile:hover,.lesson:hover{transform:translateY(-3px);border-color:#8178e8}
+.tile:focus-visible,.lesson:focus-visible,.station:focus-visible,.cta:focus-visible,.top a:focus-visible{outline:3px solid #4d5bea;outline-offset:3px}
+.tile h2{font-size:21px}
+.tile p{margin-top:5px;font-size:14px}
+.tile .arrow{justify-self:start;color:#4852a4;font-weight:800}
+.tile-topic{background:#eee8ff;padding-right:36%}
+.tile-topic img{position:absolute;right:-6px;bottom:1px;width:43%;max-height:100%;object-fit:contain;pointer-events:none}
+.tile-map{background:#e4f5ff}
+.tile-guide{background:#fff3d8}
+.page-head{display:flex;justify-content:space-between;align-items:end;gap:18px;padding:10px 0 25px}
+.page-head h1{font-size:clamp(32px,5vw,49px);letter-spacing:-.055em}
+.page-head p{margin-top:8px}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.lesson{width:100%;text-align:left;border:1px solid var(--line);border-radius:19px;padding:0;overflow:hidden;background:#fff;transition:transform .18s,border-color .18s}
+.lesson-head{display:flex;align-items:center;justify-content:space-between;min-height:96px;padding:16px 20px;background:var(--unit-bg);color:var(--unit-ink)}
+.lesson-icon{font:700 28px/1 ui-monospace,monospace}
+.lesson-body{padding:17px 20px 20px}
+.lesson-body h2{font-size:21px}
+.lesson-body p{margin-top:6px;font-size:14px}
+.unit-number{font-weight:800;font-size:22px;letter-spacing:-.04em}
+.unit-0{--unit-bg:#dee7ff;--unit-ink:#3d50b0}.unit-1{--unit-bg:#f3e1ff;--unit-ink:#68359c}.unit-2{--unit-bg:#d9f5f0;--unit-ink:#235f64}.unit-3{--unit-bg:#fff0d6;--unit-ink:#80500b}.unit-4{--unit-bg:#fde5ee;--unit-ink:#903a65}.unit-5{--unit-bg:#e7e6ff;--unit-ink:#48449a}
+.coming,.recent,.map-panel{margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.coming h2,.recent h2{font-size:20px}
+.coming p,.recent p{margin-top:7px}
+.map-panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#ede9ff,#edf7ff 73%);margin-top:0;padding:26px}
+.map-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.map-header p{font-size:14px;font-weight:700}
+.map-route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:24px;position:relative}
+.map-route::before{content:"";position:absolute;left:8%;right:8%;top:25px;border-top:2px dashed #9ba8d0}
+.station{z-index:1;display:grid;justify-items:center;gap:7px;align-content:start;border:0;background:none;padding:0 2px;text-align:center;min-width:0}
+.station-dot{width:50px;height:50px;display:grid;place-items:center;border-radius:16px;border:2px solid #fff;background:var(--unit-bg);color:var(--unit-ink);font-size:20px;font-weight:800}
+.station[data-next=true] .station-dot,.station:hover .station-dot{outline:2px solid #6e71da}
+.station strong{font-size:14px}
+.station small{color:var(--muted);font-size:12px}
+.recent a{display:inline-block;margin-top:12px;color:#404ec2;font-weight:750}
+dialog{padding:24px;width:min(500px,calc(100% - 32px));max-height:calc(100dvh - 36px);border:1px solid var(--line);border-radius:23px;color:var(--ink);background:#fff;box-shadow:0 18px 70px #171c4c48}
+dialog::backdrop{background:#1720478c}
+.dialog-top{display:flex;justify-content:flex-end}
+.dialog-top button{border:0;border-radius:8px;padding:6px 9px;background:#eef1fc}
+dialog h2{font-size:27px;margin-bottom:8px}
+dialog p{margin-top:8px}
+dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+dialog dl>div{padding:10px;background:#f4f6fd;border-radius:9px}
+dt{font-size:13px;color:var(--muted)}dd{margin:3px 0 0;font-weight:700}
+dialog .cta{margin-top:16px}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-topic{grid-column:1/-1}.tile-topic img{width:28%}.course-grid,.map-route{grid-template-columns:repeat(3,minmax(0,1fr))}.map-route::before{display:none}.hero::after{background:linear-gradient(90deg,#121c57 0%,#18245ac9 52%,#18245a30 100%)}}
+@media(max-width:540px){.wrap{width:calc(100% - 28px)}.top-inner{grid-template-columns:1fr auto;gap:9px;padding:10px 0}.top nav{order:3;grid-column:1/-1}.top nav a{flex:1;min-width:0}.hero{min-height:350px}.hero::before{background-position:66% center}.hero::after{background:linear-gradient(90deg,#131c55e8,#131c554f)}.tiles,.course-grid{grid-template-columns:1fr}.tile-topic{grid-column:auto}.tile{min-height:140px}.tile-topic img{width:37%}.map-panel{padding:16px}.map-route{row-gap:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Full-window desktop layout */
+.wrap{width:100%;max-width:none;padding-inline:clamp(16px,3.4vw,68px)}
+main.wrap{width:min(100%,calc(1680px + 2 * clamp(16px,3.4vw,68px)));min-height:calc(100dvh - 72px);padding-block:clamp(22px,3.4vw,56px) 30px}
+main[data-page=home]{padding-top:0}
+.hero{margin-inline:calc(-1 * clamp(16px,3.4vw,68px));border-radius:0;min-height:clamp(420px,57dvh,780px);box-shadow:none}
+.hero-copy{margin-left:clamp(16px,5vw,120px);padding-left:clamp(12px,3vw,40px)}
+.hero::after{background:linear-gradient(90deg,#11184f 0%,#18205dce 29%,#18245a23 63%,transparent 100%)}
+.tiles{grid-template-columns:1.12fr 1fr 1fr;gap:clamp(12px,1.4vw,24px);margin-top:clamp(14px,2vw,28px)}
+.tile{min-height:clamp(172px,16.5vw,248px);padding:clamp(17px,2vw,30px);border-radius:20px}
+.tile h2{font-size:clamp(18px,1.8vw,28px)}
+.tile-topic,.tile-guide{padding-right:41%;isolation:isolate}
+.tile-topic{background:linear-gradient(145deg,#eae6ff,#d5cafa)}
+.tile img{position:absolute;pointer-events:none;right:0;bottom:0;width:47%;height:100%;object-fit:contain;object-position:center}
+.tile-topic img{right:0;width:49%;max-height:100%;filter:drop-shadow(0 9px 10px #6259bd36)}
+.tile-guide{background:linear-gradient(150deg,#daf6ff,#cee4ff)}
+.tile-guide img{width:48%;filter:drop-shadow(0 9px 10px #37559a25)}
+.tile-map{isolation:isolate;color:white;background:#212d76;border-color:#5566ab}
+.tile-map::before,.tile-map::after{content:"";position:absolute;inset:0;z-index:-1}
+.tile-map::before{background:url("desktop-orbit-map.png") right center / cover no-repeat}
+.tile-map::after{background:linear-gradient(90deg,#151d5e 2%,#1722519e 68%,#17225115)}
+.tile-map p,.tile-map .arrow{color:#e3ebff}
+.course-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(16px,2.2vw,32px)}
+.course-feature{isolation:isolate;overflow:hidden;position:relative;display:flex;align-items:center;min-height:clamp(390px,54dvh,700px);border-radius:24px;background:#202e83 url("desktop-orbit-map.png") center / cover;color:white}
+.course-feature::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#141e5ddb,#1b2864a0 53%,#1b286422)}
+.feature-copy{padding:clamp(20px,3.6vw,54px);width:70%;z-index:1}
+.feature-copy h2{font-size:clamp(34px,4vw,64px);letter-spacing:-.05em;text-wrap:balance}
+.feature-copy p{color:#e1e7ff;margin-top:11px}
+.feature-copy .cta{margin-top:20px;color:#30245a;background:#ffd776}
+.course-feature img{position:absolute;right:-3%;bottom:0;width:54%;max-height:95%;object-fit:contain;object-position:bottom}
+.course-rail{padding:12px;background:#e5ecfb;border:1px solid #d5e0f3;border-radius:24px}
+.course-grid{grid-template-columns:1fr;gap:8px;height:100%}
+.lesson{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:58px;border-radius:12px}
+.lesson:hover{transform:translateX(-2px)}
+.lesson[data-next=true]{border-color:#7169da;box-shadow:inset 0 0 0 1px #7169da}
+.lesson-head{gap:8px;min-height:100%;min-width:83px;padding:8px 10px}
+.lesson-body{padding:7px 0;display:grid;gap:2px}
+.lesson-body strong{font-size:16px;line-height:1.2}
+.lesson-body>span{font-size:12px;color:var(--muted)}
+.unit-number{font-size:18px}.lesson-icon{font-size:17px}
+.lesson-status{padding-right:12px;white-space:nowrap;color:#535aa0;font-weight:700;font-size:12px}
+.lesson-status span{font-size:17px}
+.map-panel{display:grid;align-content:space-between;min-height:clamp(380px,51dvh,650px);padding:clamp(20px,3vw,44px);background:linear-gradient(170deg,#151b51d9,#151b5155 54%,#11194fdd),url("desktop-orbit-map.png") center / cover;color:#fff;border:0;border-radius:24px}
+.map-header h2{font-size:clamp(28px,4vw,50px);letter-spacing:-.04em}
+.map-header p{color:#e8ecff}
+.map-next{margin-top:7px}
+.map-count{padding:7px 12px;border:1px solid #bccbfc70;border-radius:999px;background:#242e68bc}
+.map-route{gap:clamp(4px,1vw,14px);align-items:start}
+.map-route::before{top:31px;border-color:#9dd2ffbd}
+.station{color:#fff;row-gap:6px}
+.station-dot{width:62px;height:62px;border-radius:20px}
+.station[data-next=true] .station-dot,.station:hover .station-dot{outline-color:#a0afff}
+.station small{color:#e1e8ff}
+.station strong,.station small{text-shadow:0 1px 6px #041038}
+.profile-bottom{margin-top:17px}
+.medals,.profile-bottom .recent{border:1px solid var(--line);border-radius:20px;background:#fff;padding:19px;margin:0}
+.medals h2{font-size:20px}
+.medals ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0;margin:15px 0 0;list-style:none}
+.medal{display:grid;justify-items:center;align-content:start;gap:5px;text-align:center}
+.medal span{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background-color:var(--unit-bg);color:var(--unit-ink);font:700 18px ui-monospace,monospace}
+.medal[data-earned=false] span{filter:grayscale(.85)}
+.medal strong,.medal small{font-size:12px}
+.medal small{color:var(--muted)}
+@media(max-width:980px){.course-layout{grid-template-columns:1fr}.course-feature{min-height:275px}.course-feature img{width:46%}.profile-bottom{grid-template-columns:1fr}}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-topic{grid-column:1/-1}.tile-topic img{width:30%}.station-dot{width:52px;height:52px}}
+@media(max-width:540px){main.wrap{padding-top:20px}main[data-page=home]{padding-top:0}.hero{min-height:345px}.hero-copy{margin:0;padding-left:22px}.hero::after{background:linear-gradient(90deg,#11184fea,#18245a60)}.tiles{grid-template-columns:1fr}.tile-topic{grid-column:auto}.tile-topic img{width:45%}.medals ul{grid-template-columns:repeat(3,1fr)}.lesson-head{min-width:63px}.lesson-status{padding-right:5px}.feature-copy{width:74%}}
+/* Course covers and lesson timeline */
+[data-page=courses] .course-layout{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+[data-page=courses] .course-feature{min-height:290px}
+.class-overview{display:grid;align-content:center;gap:12px;padding:clamp(16px,2.5vw,30px);background:#fff;border:1px solid var(--line);border-radius:24px}
+.class-guide{display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.class-guide img{display:block;object-fit:contain;background:#e9efff;border-radius:12px}
+.class-guide span{display:block;color:var(--muted);font-size:13px}
+.class-guide strong{display:block}
+.overview-teacher{margin-left:auto;text-align:right}
+.timeline-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.timeline-heading h3{font-size:17px}
+.timeline-heading>span,.timeline-time{font-size:13px;color:#56628a}
+.class-timeline ol{display:grid;gap:0;list-style:none;margin:10px 0 0;padding:0}
+.class-timeline li{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;min-height:37px}
+.class-timeline li:not(:last-child)::after{content:"";position:absolute;left:12px;top:50%;height:100%;width:2px;background:#d9e2fa}
+.timeline-marker{z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#e9edff;color:#424db7;font-size:13px;font-weight:800}
+.class-timeline li strong{font-size:14px;font-weight:700}
+[data-page=courses] .course-rail{margin-top:30px;padding:0;border:0;background:transparent}
+.course-rail h2{font-size:24px;margin:0 0 14px}
+[data-page=courses] .course-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
+[data-page=courses] .lesson{display:flex;flex-direction:column;align-items:stretch;gap:0;border-radius:18px;height:100%}
+[data-page=courses] .lesson:hover{transform:translateY(-3px)}
+.lesson-cover{position:relative;display:block;aspect-ratio:2 / 1;background:#18214d;overflow:hidden}
+.lesson-cover img,.class-detail-cover{display:block;width:100%;height:100%;object-fit:cover}
+.lesson-cover .unit-number,.course-status{position:absolute;padding:5px 8px;border-radius:7px;font-size:12px;font-weight:750}
+.lesson-cover .unit-number{top:10px;left:10px;background:#121b4ade;color:white}
+.course-status{bottom:9px;right:9px;background:#ffe08e;color:#392747}
+.lesson-card-copy{display:grid;gap:6px;padding:14px clamp(12px,1.5vw,20px) 16px;flex:1}
+.lesson-card-copy>strong{font-size:20px;line-height:1.25}
+.lesson-goal{font-size:14px;color:var(--muted)}
+.lesson-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-self:end;gap:5px 12px;margin-top:4px;padding-top:9px;border-top:1px solid var(--line);font-size:13px;color:#4a587b}
+.class-detail-cover{height:auto;aspect-ratio:2.25 / 1;border-radius:12px;margin:8px 0 14px}
+@media(max-width:920px){[data-page=courses] .course-layout{grid-template-columns:1fr}[data-page=courses] .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){[data-page=courses] .course-grid{grid-template-columns:1fr}.lesson-cover{aspect-ratio:2.3 / 1}}
+/* Soft clay palette shared by the desktop views */
+:root{
+  --ink:#25394e;--muted:#5b6b77;--blue:#2458b8;--violet:#3e72bf;
+  --line:#e9e0d1;--surface:#fffdf9;--back:#fff9ef;
+  --peach:#ffe1ce;--coral:#f47c58;--mint:#d9f3e1;--sky:#dbf0ff;--honey:#ffe5a5;
+}
+body{background:var(--back)}
+.top{background:#fffdf8;border-color:#f2e6d7}
+.brand,.top-guide{color:var(--ink)}
+.brand-icon{background:linear-gradient(155deg,#6fd6fb,#347cd3);box-shadow:0 3px 0 #2564bb;border-radius:13px}
+.top nav{background:#f5eee4}
+.top nav [aria-current=page]{background:#fff;color:#214d9f;box-shadow:0 2px 5px #654c2c14}
+.top-guide:hover,.dialog-top button{background:var(--sky)}
+.cta,.hero .cta,.feature-copy .cta{background:#ffca69;color:#382f2a;box-shadow:0 4px 0 #df9a46;border-radius:15px}
+.cta:hover,.hero .cta:hover,.feature-copy .cta:hover{background:#ffda88}
+.hero{
+  background:radial-gradient(ellipse at 76% 49%,#fff4c7 0%,transparent 43%),
+    linear-gradient(118deg,#fff1d9 8%,#ffdac7 70%,#ffceb5);
+  color:var(--ink);
+}
+.hero::before,.hero::after,.tile-map::before,.tile-map::after{content:none}
+.hero-copy{position:relative;z-index:1;width:min(57%,650px);margin-left:clamp(16px,5vw,120px)}
+.hero p,.feature-copy p{color:var(--muted)}
+.hero-label{color:#733b25;background:#fff7e5;border-color:#f5c9a6;border-radius:999px}
+.hero-robot{position:absolute;inset:auto 3% 0 auto;width:min(55%,780px);height:97%;object-fit:contain;object-position:center}
+.clay-icon{display:block;flex:none;aspect-ratio:1;background-image:url("desktop-clay-icons.png");background-size:300% 300%;background-repeat:no-repeat}
+.icon-linreg{background-position:0 0}.icon-loss{background-position:50% 0}.icon-gd{background-position:100% 0}
+.icon-lr{background-position:0 50%}.icon-overfit{background-position:50% 50%}.icon-l2{background-position:100% 50%}
+.icon-topic{background-position:0 100%}.icon-map{background-position:50% 100%}.icon-guide{background-position:100% 100%}
+.tile{border-color:transparent;color:var(--ink);box-shadow:0 5px 0 #8d643412;border-radius:24px}
+.tile-topic,.tile-map,.tile-guide{isolation:isolate;padding-right:39%}
+.tile-topic{background:var(--peach)}.tile-map{background:var(--mint)}.tile-guide{background:var(--sky)}
+.tile-map p{color:var(--muted)}.tile .arrow,.tile-map .arrow{color:#3d5866}
+.tile-art{position:absolute;right:0;bottom:0;width:min(52%,220px);height:auto;pointer-events:none;z-index:-1}
+.tile:hover,.lesson:hover{border-color:#69aabb}
+.course-feature{background:linear-gradient(115deg,#fff3d7,#ffdecd);color:var(--ink)}
+.course-feature::before{content:none}
+.course-feature img{right:0;width:52%}
+.class-overview,.coming,.medals,.profile-bottom .recent,dialog{background:var(--surface)}
+.class-guide-art{width:58px;background-color:var(--sky);border-radius:13px}
+.timeline-marker{background:var(--mint);color:#22654c}
+.class-timeline li:not(:last-child)::after{background:#b9ddca}
+.timeline-heading>span,.timeline-time,.lesson-meta{color:var(--muted)}
+.unit-0,.unit-3{--unit-bg:#ddf1ff;--unit-ink:#2255a0}
+.unit-1,.unit-4{--unit-bg:#ffe3d4;--unit-ink:#834222}
+.unit-2,.unit-5{--unit-bg:#dbf3e1;--unit-ink:#24654c}
+.lesson,.lesson-card-copy{background:#fffdf9}
+.lesson-cover,.class-detail-cover{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#ffffffa8,transparent 69%),var(--unit-bg)}
+.lesson-cover .clay-icon,.class-detail-cover .clay-icon{height:100%;width:auto}
+.lesson-cover .unit-number{color:var(--unit-ink);background:#fffdf2e6}
+.lesson[data-next=true]{border-color:#62a3d9;box-shadow:inset 0 0 0 1px #62a3d9}
+.course-status{background:var(--honey);color:#49351a}
+.map-panel{color:var(--ink);background:radial-gradient(circle at 82% 14%,#fff1ba 0%,transparent 31%),linear-gradient(135deg,#edf8ee,#d9f2e3 70%,#cdeff1);isolation:isolate}
+.map-panel::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#75ac9326 1px,transparent 1.5px) 3px 3px/22px 22px}
+.map-header p,.station,.station small{color:var(--ink)}
+.map-count{border-color:#a8d8bd;background:#fffaf0}
+.map-route::before{border-color:#57a887}
+.station strong,.station small{text-shadow:none}
+.station[data-next=true] .station-dot,.station:hover .station-dot{outline-color:#4c9b78}
+.medal .clay-icon{width:58px;height:58px;border:1px solid #fff}.medal[data-earned=true] .clay-icon{background-color:var(--honey)}.medal[data-earned=false] .clay-icon{filter:saturate(.52);opacity:.8}
+dialog dl>div{background:#f4f8fa}
+dialog::backdrop{background:#26394a70}
+@media(max-width:540px){
+  .hero-copy{width:74%;margin-left:0}
+  .hero-robot{right:-9%;width:62%;height:74%;object-position:bottom right}
+  .hero-copy h1{font-size:clamp(34px,9vw,46px)}
+  .hero p{max-width:19ch}
+  .tile-art{width:min(44%,156px)}
+}
+/* Four themes and the eight-week course plan */
+.curriculum-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:clamp(16px,2vw,30px);align-items:start}
+.curriculum-main{display:grid;gap:clamp(16px,2vw,28px);min-width:0}
+.theme-panel .lesson[id]{scroll-margin-top:105px}
+.week-button:focus-visible{outline:3px solid #2458b8;outline-offset:2px}
+.theme-panel{padding:clamp(14px,2.25vw,32px);background:#fffdf9;border:1px solid var(--line);border-radius:23px}
+.theme-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;border-radius:17px;padding:10px clamp(14px,2vw,26px);background:linear-gradient(110deg,#fff0d9,#ffe4d5);margin-bottom:18px}
+.theme-heading h2{font-size:clamp(23px,3vw,38px);margin:3px 0 6px}
+.theme-heading p{font-size:14px}
+.theme-heading>.clay-icon{width:clamp(70px,13vw,142px)}
+[data-page=courses] .theme-panel .course-grid{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}
+[data-page=courses] .theme-panel article.lesson{cursor:default}
+[data-page=courses] .theme-panel article.lesson:hover{transform:none}
+.weekly-plan{position:sticky;top:92px;max-height:calc(100dvh - 108px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:22px;background:#fffdf9}
+.weekly-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.weekly-head h2{font-size:21px}
+.weekly-head>span{padding:2px 8px;border-radius:12px;background:var(--mint);color:#28684e;font-size:13px;font-weight:700}
+.week-plan-list,.plan-group ol{margin:0;padding:0;list-style:none}
+.plan-group ol{position:relative}.plan-group ol::before{content:"";position:absolute;left:22px;top:20px;bottom:20px;width:2px;background:#cde1eb}.week-dot{position:relative}
+.plan-group{margin-top:12px}
+.plan-topic{padding:0 8px 3px;font-size:12px;font-weight:700;color:var(--muted)}
+.week-button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid transparent;border-radius:11px;background:transparent;text-align:left}
+.week-button:hover{background:#fff3dd}
+.week-button[aria-current=step]{background:#e8f4ff;border-color:#aacdeb}
+.week-button strong,.week-label{display:block;line-height:1.27}
+.week-button strong{font-size:14px}
+.week-label,.week-status{font-size:11px;color:var(--muted)}
+.week-status{white-space:nowrap}
+.week-dot{display:grid;place-items:center;width:29px;aspect-ratio:1;background:#ecf5fb;color:#305889;font-size:13px;font-weight:800;border-radius:10px}
+.week-button[aria-current=step] .week-dot{background:#2458b8;color:#fff}
+@media(max-width:740px){.curriculum-layout{grid-template-columns:1fr}.weekly-plan{position:static;max-height:none}}
+@media(max-width:480px){[data-page=courses] .theme-panel .course-grid{grid-template-columns:1fr}}
+/* Sky-blue desktop and illustrated home launcher */
+:root{
+  --ink:#233c62;--muted:#4d6483;--blue:#2161bc;--violet:#7051bf;
+  --line:#c6dbf0;--surface:#f7fbff;--back:#e4f2ff;
+  --peach:#ffe1dc;--coral:#ef8184;--mint:#dcf3fb;--sky:#deefff;--honey:#ffeab3;
+}
+body{background:radial-gradient(ellipse at 7% 7%,#eaffff 0%,transparent 40%),radial-gradient(ellipse at 93% 8%,#d2ccfc 0%,transparent 58%),linear-gradient(155deg,#bde3fb,#e9f5ff 70%);background-attachment:fixed}
+.top{border-color:#ffffff91;background:#eef8ffc9;backdrop-filter:blur(14px)}
+.brand-icon{background:linear-gradient(145deg,#70d3fc,#4b80d9);box-shadow:0 3px 0 #376fbd}
+.top nav{background:#d7e9f9a8}
+.top nav a{color:#37577d}
+.top nav [aria-current=page]{background:#fafeff;color:#2354a1}
+.top-guide{color:#315b8c}
+.top-guide:hover,.dialog-top button{background:#dceeff}
+main[data-page=home]{padding-block:clamp(20px,4vh,48px) 30px}
+.home-board{width:min(100%,1680px);margin-inline:auto}
+.home-stage{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);grid-template-rows:auto 1fr;align-items:stretch;gap:14px clamp(16px,2.5vw,34px);min-height:clamp(360px,60vh,650px)}
+.home-welcome{position:relative;display:flex;align-items:center;gap:11px;justify-self:start;margin:4px 0 5px;padding:10px 16px;background:linear-gradient(130deg,#fbfefff2,#dfedffc5);border:1px solid #fff;border-radius:18px 18px 18px 4px;box-shadow:0 5px 13px #5a8bb321}
+.home-welcome p{color:#285889;font-weight:650;font-size:clamp(14px,1.35vw,19px)}
+.welcome-wave{font-weight:850;color:#2161bc}
+.home-start{position:relative;isolation:isolate;display:flex;align-items:center;min-height:250px;overflow:hidden;padding:clamp(19px,3.2vw,49px);border:1px solid #f6fbff;border-radius:25px;background:linear-gradient(115deg,#205fae 0%,#307ad0 53%,#6cd3e4 100%);box-shadow:0 8px 20px #406caa35,inset 0 1px 0 #ffffff90;color:#fff;transition:transform .18s,box-shadow .18s}
+.home-start::before{content:"";position:absolute;z-index:-1;right:-12%;bottom:-48%;width:62%;aspect-ratio:1;border-radius:50%;background:#c8f4ff38}
+.home-start:hover{transform:translateY(-3px);box-shadow:0 11px 24px #406caa44}
+.home-start:focus-visible{outline:3px solid #2556ac;outline-offset:3px}
+.home-start-copy{width:min(68%,490px);z-index:1}
+.home-lesson-tag{color:#e9f6ff;font-size:14px;font-weight:750}
+.home-start h1{font-size:clamp(33px,4.2vw,66px);margin:5px 0 5px;letter-spacing:-.045em;text-shadow:0 2px 6px #16417752}
+.home-start p{color:#f1f8ff}
+.home-start-cta{display:inline-flex;align-items:center;gap:10px;margin-top:17px;padding:8px 13px;border:1px solid #fff;border-radius:11px;background:#effaff;color:#1c569c;font-weight:750}
+.home-start-art{position:absolute;right:-1%;bottom:-5%;height:105%;max-height:320px;width:auto;filter:drop-shadow(0 10px 14px #123b8240)}
+[data-page=home] .tiles{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(15px,2.2vh,26px);gap:clamp(12px,1.5vw,22px)}
+[data-page=home] .tile{min-height:clamp(150px,21vh,216px);border:1px solid #ffffffd9;padding:clamp(14px,2vw,24px);padding-right:37%;box-shadow:0 7px 15px #597da629,inset 0 1px 0 #fff9}
+[data-page=home] .tile-topic{grid-column:auto;background:linear-gradient(145deg,#cf4e72,#f47e76 85%);color:#fff}
+[data-page=home] .tile-map{background:linear-gradient(145deg,#ffc157,#ffe191);color:#533811}
+[data-page=home] .tile-guide{background:linear-gradient(145deg,#6a45b8,#a66ce5 90%);color:#fff}
+[data-page=home] .tile p,[data-page=home] .tile .arrow{color:inherit}
+[data-page=home] .tile-art{width:min(55%,220px);right:-2%;bottom:-6%}
+[data-page=home] .tile h2{font-size:clamp(17px,1.7vw,26px)}
+.theme-panel,.weekly-plan,.class-overview,.coming,.medals,.profile-bottom .recent,dialog{background:#f8fcfff0;border-color:var(--line);box-shadow:0 6px 18px #4c6ea415}
+.theme-heading,.course-feature{background:linear-gradient(125deg,#d2eeff,#e0dcff)}
+.week-button:hover{background:#ebeeff}
+.week-dot,.timeline-marker{background:#e4edff;color:#315d9f}
+.week-button[aria-current=step] .week-dot{background:#356bcc;color:white}
+.weekly-head>span{background:#e5ddfc;color:#5944a0}
+.class-timeline li:not(:last-child)::after{background:#c8dbf7}
+.cta,.feature-copy .cta{background:#306ac5;color:#fff;box-shadow:0 4px 0 #214b93}
+.cta:hover,.feature-copy .cta:hover{background:#2660b9}
+.unit-0,.unit-3{--unit-bg:#d6edff;--unit-ink:#255899}
+.unit-1,.unit-4{--unit-bg:#ffdedf;--unit-ink:#823b5b}
+.unit-2,.unit-5{--unit-bg:#e6dcfc;--unit-ink:#554399}
+.course-status{background:#fff0bd;color:#694717}
+.map-panel{background:radial-gradient(ellipse at 82% 8%,#e9dcfb,transparent 58%),linear-gradient(135deg,#f3fcff,#cee8ff 75%,#d7e0ff);border:1px solid #fff}
+.map-panel::before{background:radial-gradient(circle,#648dc328 1px,transparent 1.5px) 3px 3px/22px 22px}
+.map-count{background:#f4faff;border-color:#afc7ee}
+.map-route::before{border-color:#789bda}
+.station[data-next=true] .station-dot,.station:hover .station-dot{outline-color:#6554bd}
+.medal[data-earned=true] .clay-icon{background-color:#ffefba}
+dialog dl>div{background:#eaf4ff}
+@media(max-width:820px){
+  .home-stage{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);min-height:0;gap:8px 12px}
+  .home-start{min-height:215px}
+  [data-page=home] .tile{padding-right:30%}
+  [data-page=home] .tile-art{width:57%}
+}
+@media(max-width:560px){
+  .home-stage{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:8px 2px}
+  .home-welcome{padding:7px 9px;margin:0 0 1px}
+  .home-welcome p{font-size:12px}
+  .home-start{min-height:164px;padding:12px;border-radius:16px}
+  .home-start-copy{width:91%}
+  .home-start h1{font-size:24px}
+  .home-start p,.home-lesson-tag{font-size:11px}
+  .home-start-cta{margin-top:10px;padding:5px 7px;font-size:12px}
+  .home-start-art{height:54%;right:-6%;bottom:0;opacity:.74}
+  [data-page=home] .tiles{grid-template-columns:1fr}
+  [data-page=home] .tile{min-height:108px;padding:13px 15px;padding-right:33%}
+  [data-page=home] .tile-art{width:135px}
+}
+/* A shared soft light source for backgrounds, cards and illustrations. */
+body{
+  background:
+    radial-gradient(ellipse at 5% 4%,#fbffffe8 0%,#effcff80 27%,transparent 56%),
+    radial-gradient(ellipse at 93% 10%,#d8cdf9bf 0%,#dfdaf74d 37%,transparent 65%),
+    radial-gradient(ellipse at 48% 93%,#e4fbfbaf 0%,transparent 48%),
+    linear-gradient(167deg,#c6e5fa 3%,#d1e7fa 47%,#edf7ff 100%);
+  background-attachment:fixed;
+}
+.top{background:linear-gradient(105deg,#f5fdffde,#eaf1ffb3 55%,#f4efffc4);border-color:#fff9;box-shadow:0 4px 18px #426aa312}
+.top nav{background:linear-gradient(150deg,#c8def38f,#eaf2ff9c);box-shadow:inset 0 1px 2px #7596b723}
+.home-welcome{
+  background:linear-gradient(148deg,#fffffff5 0%,#eef8ffdb 52%,#dceaffbd);
+  box-shadow:inset 0 1px 0 #fff,0 5px 14px #5787b525;
+}
+.home-start,[data-page=home] .tile{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-color:#fff9;
+  box-shadow:inset 0 1px 1px #fffe,inset 0 -1px 0 #fff4,0 8px 17px #4d76a826;
+}
+.home-start{
+  --card-light:#a9f4ffb5;--card-mid:#408edb;--card-deep:#245eaa;--card-soft:#7ed5eb;
+  min-height:250px;
+  background:radial-gradient(ellipse at 1% 0%,#ffffff18,transparent 46%),
+    radial-gradient(ellipse at 89% 0%,var(--card-light),transparent 62%),
+    linear-gradient(122deg,var(--card-deep),var(--card-mid) 58%,var(--card-soft));
+}
+.home-start::before{inset:auto -14% -62% auto;width:76%;background:#c4f1ff22;border:1px solid #f3ffff45;box-shadow:0 0 32px #c5ffff29}
+.home-start::after,[data-page=home] .tile::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  right:-5%;bottom:-4%;width:55%;height:33%;
+  border-radius:34% 35% 0 0 / 43% 47% 0 0;
+  transform:skewY(-7deg);
+  background:linear-gradient(165deg,#ffffff57 1%,#ffffff0d 62%);
+  border-top:1px solid #ffffff80;
+  box-shadow:0 -5px 20px #ffffff2b;
+}
+.home-start-art{filter:drop-shadow(0 11px 10px #173f7445)}
+.home-start-cta{
+  background:linear-gradient(155deg,#fff,#e6f4ff 86%);
+  box-shadow:inset 0 1px 0 #fff,0 3px 7px #1847824d;
+}
+[data-page=home] .tile{
+  background:radial-gradient(ellipse at 96% 0%,var(--card-light),transparent 60%),
+    radial-gradient(ellipse at 1% 0%,#ffffff1a,transparent 54%),
+    linear-gradient(125deg,var(--card-deep),var(--card-mid) 55%,var(--card-soft));
+}
+[data-page=home] .tile-topic{--card-deep:#a63860;--card-mid:#d45e77;--card-soft:#f78e83;--card-light:#ffdfb28c}
+[data-page=home] .tile-map{--card-deep:#f1a63c;--card-mid:#ffca74;--card-soft:#ffe3a8;--card-light:#fff3c7bb}
+[data-page=home] .tile-guide{--card-deep:#5941a4;--card-mid:#8c60d4;--card-soft:#b484ed;--card-light:#e9cbff9c}
+[data-page=home] .tile-art{filter:drop-shadow(0 8px 8px #3f315c29)}
+[data-page=home] .tile:is(.tile-topic,.tile-guide) h2{text-shadow:0 1px 4px #42243c29}
+.theme-panel,.weekly-plan,.medals,.profile-bottom .recent{
+  background:linear-gradient(155deg,#ffffffeb 0%,#f6fbffe8 68%,#eaf3ffe0);
+  border-color:#ffffffc9;box-shadow:inset 0 1px 0 #fff,0 8px 20px #5479a81a;
+}
+.theme-heading{
+  background:radial-gradient(ellipse at 97% 14%,#f7e4ff9c,transparent 49%),
+    linear-gradient(123deg,#e5f7ff,#d1e7fc 65%,#ddd6ff);
+  border:1px solid #fff9;
+}
+.lesson-cover,.class-detail-cover{
+  background:radial-gradient(ellipse at 35% 5%,#ffffffa6,transparent 63%),
+    linear-gradient(151deg,#ffffff3b,var(--unit-bg));
+}
+.map-panel{
+  background:radial-gradient(ellipse at 85% 0%,#e9d9f8bb,transparent 55%),
+    radial-gradient(ellipse at 7% 4%,#f6ffff,transparent 57%),
+    linear-gradient(155deg,#e1f1fe,#cfe5fc 66%,#d5ddfa);
+  box-shadow:inset 0 1px 0 #fff,0 8px 20px #5479a820;
+}
+@media(max-width:560px){.home-start{min-height:164px}.home-start::after{width:49%;height:28%}}
+body[data-grade="56"]{--home-observatory:url("desktop-home-observatory-grade56.png")}
+/* The robot illustration fills the application window on the home tab. */
+body:has(main[data-page=home]){
+  background:
+    linear-gradient(180deg,#e6f4ff19 0%,transparent 47%,#e3f1ff47 78%,#e3f1ffad 100%),
+    var(--home-observatory, url("desktop-home-observatory.png")) center center/cover no-repeat,
+    #dceeff;
+  background-attachment:fixed;
+}
+body:has(main[data-page=home]) .top{
+  background:linear-gradient(110deg,#edf8ffd9,#f0edffee);
+  box-shadow:0 3px 16px #43649920;
+}
+.home-stage > :is(.home-welcome,.home-start){grid-column:2}
+.home-stage > .home-welcome{grid-row:1}
+.home-stage > .home-start{grid-row:2}
+.home-start{box-shadow:inset 0 1px 1px #fff9,0 10px 24px #304d8c35}
+[data-page=home] .tiles{position:relative}
+@media(max-width:820px){
+  body:has(main[data-page=home]){background-position:center,38% top,center}
+  .home-stage{min-height:clamp(260px,45vh,385px)}
+}
+@media(max-width:560px){
+  body:has(main[data-page=home]){
+    background:
+      linear-gradient(180deg,#e1efff18 0%,#e7f4ff16 245px,#e3f1ff 510px),
+      var(--home-observatory, url("desktop-home-observatory.png")) 24% 0 / auto max(65vh,460px) no-repeat,
+      #e3f1ff;
+  }
+  .home-stage{min-height:250px}
+  .home-stage > .home-start{align-self:end}
+}
+/* Course shelves, with each card introduced by its week. */
+[data-page=courses] .curriculum-layout{
+  width:100%;margin-inline:auto;
+  grid-template-columns:minmax(0,1fr) clamp(134px,11vw,184px);
+  gap:clamp(20px,3vw,48px);
+}
+[data-page=courses] .curriculum-main{gap:clamp(26px,4vw,50px)}
+[data-page=courses] .theme-panel{
+  padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+}
+[data-page=courses] .theme-heading{
+  margin-bottom:16px;padding:0 0 10px;border:0;border-bottom:1px solid #adc4de8c;
+  border-radius:0;background:none;
+}
+[data-page=courses] .theme-heading h2{font-size:clamp(23px,2.45vw,35px);margin:2px 0 3px}
+[data-page=courses] .theme-heading p:first-child{font-size:12px;font-weight:750;color:#466896}
+[data-page=courses] .theme-heading>.clay-icon{width:70px}
+[data-page=courses] .theme-panel .course-grid{gap:clamp(13px,2vw,24px)}
+.week-card{min-width:0;display:grid;grid-template-rows:auto 1fr}
+.week-intro{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.week-avatar{width:44px;height:44px;border:1px solid #ffffffef;background-color:#e5f3ff;border-radius:50%;box-shadow:0 2px 6px #668ab426}
+.week-intro strong,.week-intro small{display:block}
+.week-intro strong{font-size:16px;line-height:1.3}
+.week-intro small{margin-top:2px;color:var(--muted);font-size:12px}
+[data-page=courses] .week-card .lesson{border-color:#f9fdff;box-shadow:0 6px 16px #415f921b}
+[data-page=courses] .week-card button.lesson:hover{border-color:#79a9e6}
+[data-page=courses] .week-card .lesson[data-next=true]{border-color:#75a3e3;box-shadow:0 0 0 1px #75a3e36b,0 6px 16px #415f921b}
+.week-card .lesson-cover{
+  aspect-ratio:16/9;
+  background:radial-gradient(ellipse at 52% 46%,#fff9 0%,transparent 58%),
+    radial-gradient(ellipse at 88% 6%,#e7e6ff9f,transparent 44%),
+    linear-gradient(145deg,#ffffff38,var(--unit-bg));
+}
+.cover-status{
+  position:absolute;top:10px;left:10px;padding:4px 8px;border-radius:8px;
+  background:#f2fff6eb;color:#24664a;font-size:12px;font-weight:750;
+}
+.cover-status.is-current{background:#e4f0ff;color:#27599d}
+.week-card .lesson-card-copy{gap:5px;background:linear-gradient(153deg,#fff,#f5faff)}
+.week-card .lesson-card-copy>strong{font-size:clamp(17px,1.75vw,24px)}
+.lesson-footer{display:flex;align-items:center;justify-content:space-between;gap:9px;align-self:end;margin-top:8px;padding-top:10px;border-top:1px solid #e3edf7}
+.lesson-duration{color:var(--muted);font-size:13px}
+.lesson-action{padding:5px 10px;border-radius:7px;background:#eaf1fd;color:#2a5798;font-size:13px;font-weight:700;white-space:nowrap}
+.lesson-action.is-current{background:#386fca;color:#fff}
+.lesson-action.is-muted{background:#eef2f7;color:#586a82}
+[data-page=courses] .weekly-plan{
+  top:clamp(92px,18vh,154px);width:100%;padding:11px;max-height:calc(100dvh - clamp(92px,18vh,154px) - 18px);
+  border:1px solid #d1e3f3;border-radius:18px;background:#f3faffb8;box-shadow:0 5px 16px #4e6b9710;
+}
+[data-page=courses] .week-index-heading{padding:0 0 7px;text-align:center;color:#536e94;font-size:13px;font-weight:750}[data-page=courses] .week-plan-list{display:grid;gap:5px}
+[data-page=courses] .week-button{
+  display:grid;place-items:center;padding:0;width:100%;min-width:0;height:44px;
+  border-radius:12px;color:#56708f;font:700 15px/1 ui-monospace,monospace;
+}
+[data-page=courses] .week-button:hover{background:#f8fcff;color:#2458b8}
+[data-page=courses] .week-button[aria-current=step]{
+  background:#fbfdff;border-color:#a6c5e9;color:#2458b8;box-shadow:0 3px 8px #527dae29;
+}
+@media(max-width:740px){
+  [data-page=courses] .weekly-plan{grid-row:1;max-height:none;padding:4px 2px;border-radius:18px}
+  [data-page=courses] .week-index-heading{display:none}[data-page=courses] .week-plan-list{grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+  [data-page=courses] .week-button{width:min(100%,42px);height:42px;margin-inline:auto}
+}
+@media(max-width:740px){
+  [data-page=courses] .curriculum-layout{grid-template-columns:1fr;gap:20px}
+  [data-page=courses] .theme-heading>.clay-icon{width:54px}
+}
+@media(max-width:480px){[data-page=courses] .week-intro{margin-bottom:6px}}
+[data-page=courses] .week-index-heading{text-align:left;padding:0 8px 8px}
+[data-page=courses] .week-button{
+  grid-template-columns:2ch minmax(0,1fr);place-items:center start;gap:8px;
+  padding:6px 8px;min-height:44px;height:auto;text-align:left;
+}
+.week-index-number{font:750 14px/1 ui-monospace,monospace}
+.week-index-copy{min-width:0;display:grid;gap:2px;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.25}
+.week-index-copy strong{font-size:12px;overflow-wrap:anywhere}
+.week-index-copy small{font-size:10px;color:#526d90}
+@media(max-width:740px){
+  [data-page=courses] .week-button{display:grid;grid-template-columns:1fr;place-items:center;padding:0}
+  .week-index-copy{display:none}
+}
+/* Quiet, topic-specific scenery behind the clay course covers. */
+.unit-0{
+  --cover-decoration:
+    radial-gradient(circle,#368ad160 0 2px,transparent 3px) 18% 71%/20px 20px no-repeat,
+    radial-gradient(circle,#368ad160 0 3px,transparent 4px) 25% 57%/20px 20px no-repeat,
+    radial-gradient(circle,#368ad160 0 3px,transparent 4px) 75% 33%/20px 20px no-repeat,
+    radial-gradient(circle,#368ad160 0 2px,transparent 3px) 84% 22%/20px 20px no-repeat,
+    repeating-linear-gradient(0deg,#4174b51d 0 1px,transparent 1px 18px),
+    repeating-linear-gradient(90deg,#4174b51d 0 1px,transparent 1px 18px);
+  --cover-floor:#72b0e34a;
+}
+.unit-1{
+  --cover-decoration:
+    repeating-radial-gradient(circle at 76% 46%,transparent 0 13px,#df6f7c42 14px 15px,transparent 16px 29px),
+    radial-gradient(circle at 21% 26%,#fff6c3bd 0 5px,transparent 7px);
+  --cover-floor:#e7939048;
+}
+.unit-2{
+  --cover-decoration:
+    radial-gradient(ellipse at 50% -25%,transparent 62%,#7e63bd4a 62.5% 63.2%,transparent 64%),
+    radial-gradient(ellipse at 50% -25%,transparent 72%,#7e63bd2f 72.5% 73.2%,transparent 74%),
+    radial-gradient(circle at 80% 26%,#8a6bd970 0 4px,transparent 6px);
+  --cover-floor:#9a7ad547;
+}
+.unit-3{
+  --cover-decoration:
+    radial-gradient(circle,#3586cb57 0 4px,transparent 5px) 19% 26%/20px 20px no-repeat,
+    radial-gradient(circle,#e4a13e89 0 4px,transparent 5px) 82% 48%/20px 20px no-repeat,
+    radial-gradient(circle,#3586cb57 0 4px,transparent 5px) 22% 70%/20px 20px no-repeat,
+    repeating-linear-gradient(0deg,transparent 0 28px,#3586cb32 29px 30px,transparent 31px 41px) center/79% 76% no-repeat;
+  --cover-floor:#6eabd645;
+}
+.unit-4{
+  --cover-decoration:
+    radial-gradient(ellipse at 20% 86%,transparent 47%,#c05f8552 48% 49%,transparent 50%) left center/55% 85% no-repeat,
+    radial-gradient(ellipse at 80% 10%,transparent 51%,#9159be4f 52% 53%,transparent 54%) right center/54% 84% no-repeat,
+    radial-gradient(circle at 80% 76%,#d987a36b 0 4px,transparent 6px);
+  --cover-floor:#d284ae3d;
+}
+.unit-5{
+  --cover-decoration:
+    radial-gradient(circle at 50% 50%,#9c78cb55 0 2px,transparent 3px) center/21px 21px,
+    radial-gradient(ellipse at 74% 51%,transparent 0 40%,#9276c23f 41% 41.7%,transparent 43%) right center/65% 91% no-repeat;
+  --cover-floor:#a28bce49;
+}
+:is(.week-card .lesson-cover,.class-detail-cover){isolation:isolate;overflow:hidden}
+:is(.week-card .lesson-cover,.class-detail-cover)::before,
+:is(.week-card .lesson-cover,.class-detail-cover)::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+}
+:is(.week-card .lesson-cover,.class-detail-cover)::before{
+  inset:7% 9%;border-radius:18px;background:var(--cover-decoration,none);
+  mask-image:radial-gradient(ellipse at center,#000 0%,#000 53%,transparent 85%);
+}
+:is(.week-card .lesson-cover,.class-detail-cover)::after{
+  inset:auto 20% 5%;height:20%;border-radius:50%;
+  background:radial-gradient(ellipse at center,var(--cover-floor,#92b9db2b),transparent 72%);
+}
+:is(.week-card .lesson-cover,.class-detail-cover) .clay-icon{
+  filter:drop-shadow(0 7px 9px #455b8226);
+}
+.home-start .home-start-cta{
+  display:inline-flex;justify-content:center;align-items:center;text-align:center;
+  min-height:55px;min-width:clamp(200px,20vw,248px);margin-top:22px;padding:11px 20px;
+  border:1px solid #d7f1ff;border-radius:999px;
+  background:#bfe7ff;color:#16457d;font-size:clamp(16px,1.8vw,21px);font-weight:800;
+  box-shadow:0 5px 13px #15498726;
+}
+.home-start:is(:hover,:focus-visible) .home-start-cta{background:#d7f0ff}
+[data-page=home] .tiles .tile{align-content:center}
+@media(max-width:560px){
+  .home-start .home-start-cta{min-width:min(100%,142px);min-height:38px;margin-top:11px;padding:6px 12px;font-size:13px}
+}
+/* Homepage visual hierarchy: artwork, the first lesson, and three secondary links. */
+.home-welcome{
+  gap:10px;
+  border-radius:15px 15px 15px 4px;
+  background:linear-gradient(135deg,#fcfffff5,#edf6ffdd);
+}
+.welcome-wave{
+  display:grid;place-items:center;min-width:29px;height:29px;
+  border-radius:10px;background:#d9edff;color:#245b9e;font-size:14px;
+}
+.home-start{
+  border:1px solid #fffee9;
+  border-radius:clamp(20px,2.15vw,34px);color:var(--ink);
+  background:radial-gradient(ellipse at 89% 17%,#d4f2ffb0,transparent 56%),
+    linear-gradient(120deg,#fafffff5 0%,#ecf6ffed 57%,#dedfffdb 100%);
+  box-shadow:inset 0 1px 1px #fff,0 12px 32px #42669a30;
+  backdrop-filter:blur(10px);
+}
+.home-start::before{inset:auto -8% -69% auto;width:64%;background:#b4dcfe35;border-color:#fbffffa0}
+.home-start::after{height:27%;background:linear-gradient(165deg,#fff8,#d6e7ff22);box-shadow:0 -5px 28px #fff8}
+.home-start-copy{width:68%}
+.home-lesson-tag{display:inline-block;padding:4px 9px;border-radius:7px;background:#deedfc;color:#365d8d;font-size:13px}
+.home-start h1{margin:9px 0 7px;color:#20395f;text-shadow:none;font-size:clamp(34px,4.1vw,64px)}
+.home-start p{color:#465f80}
+.home-start-art{right:-1%;bottom:2%;width:43%;height:auto;max-height:none;filter:drop-shadow(0 12px 14px #456aaa40);z-index:0}
+.home-start .home-start-cta{margin-top:clamp(14px,2.1vw,25px);color:#fff;border-color:#67a6ec;background:#3069c0;box-shadow:inset 0 1px 0 #8fbcf0,0 6px 12px #4167ab3b}
+.home-start:is(:hover,:focus-visible) .home-start-cta{background:#265aa8}
+[data-page=home] .tiles .tile{
+
+  border-radius:21px;border-color:#fffe;
+  background:radial-gradient(ellipse at 100% 0%,var(--card-hi),transparent 68%),
+    linear-gradient(132deg,var(--card-base),var(--card-end));
+  color:var(--card-type);box-shadow:inset 0 1px 0 #fff,0 7px 19px #5470a426;
+}
+[data-page=home] .tile-topic{--card-base:#fff0ed;--card-end:#ffd1d0;--card-hi:#ffe7c9;--card-type:#713847}
+[data-page=home] .tile-map{--card-base:#fff6db;--card-end:#ffdda2;--card-hi:#fff1bf;--card-type:#624720}
+[data-page=home] .tile-guide{--card-base:#f2eaff;--card-end:#ddd0fa;--card-hi:#e1edff;--card-type:#504083}
+[data-page=home] .tiles .tile h2{text-shadow:none;font-size:clamp(17px,1.65vw,25px)}
+[data-page=home] .tiles .tile p{color:var(--card-type);opacity:.9}
+[data-page=home] .tile-art{z-index:0;right:0;bottom:1%;width:min(49%,194px);filter:drop-shadow(0 9px 10px #51466c36)}
+[data-page=home] .tile>div{position:relative;z-index:1}
+[data-page=home] .tile::after{height:34%;width:53%;background:linear-gradient(160deg,#fff9,#fff1);box-shadow:0 -6px 17px #ffffff49}
+@media(max-width:560px){
+  .home-welcome{padding:5px 7px;gap:5px}
+  .welcome-wave{height:22px;min-width:22px;font-size:11px}
+  .home-welcome p{font-size:11px}
+  .home-start{padding:12px}
+  .home-start-copy{width:93%}
+  .home-start h1{font-size:24px}
+  .home-lesson-tag{font-size:10px}
+  .home-start-art{width:40%;right:-3%;bottom:0;opacity:.7}
+  [data-page=home] .tiles .tile{min-height:108px}
+  [data-page=home] .tile-art{width:132px}
+}
+.home-start-grid{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(#5079b01e 1px,transparent 1px),linear-gradient(90deg,#5079b01e 1px,transparent 1px);
+  background-size:24px 24px;
+  mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(0deg,transparent,#000 22%,#000 78%,transparent);
+  mask-composite:intersect;
+}
+.project-tabs{width:fit-content;display:flex;gap:5px;margin:0 auto clamp(16px,2.3vw,28px) 0;padding:5px;border:1px solid #ffffffcf;border-radius:16px;background:#d6e7f8b8}
+.project-tabs a{display:block;padding:9px 15px;border-radius:11px;color:#465f81;font-weight:700}
+.project-tabs a[aria-current=page]{background:#fff;color:#2556a1;box-shadow:0 2px 6px #45648d1f}
+.project-tabs a:hover,.project-tabs a:focus-visible{background:#f7fbff}
+.extension-course{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;min-height:clamp(285px,45vh,430px);padding:clamp(22px,4vw,56px);border:1px solid #fff;border-radius:24px;background:radial-gradient(ellipse at 80% 15%,#f5eeff,transparent 70%),linear-gradient(125deg,#fafdff,#e2ebff);box-shadow:0 8px 24px #5677ae23}
+.extension-course>div{position:relative;z-index:1;max-width:60%}
+.extension-course img{position:absolute;right:0;bottom:0;width:min(46%,560px);height:100%;object-fit:contain;object-position:right bottom}
+.extension-course h2{margin:5px 0 9px;font-size:clamp(27px,4vw,54px)}
+.extension-course .cta{margin-top:16px}
+.extension-status{display:inline-block;margin-top:14px;padding:6px 11px;border-radius:9px;background:#e7edf7;color:#4b6381;font-size:14px;font-weight:750}
+.locked-course-note{padding:9px 12px;border-radius:9px;background:#eef3fa}
+.mark-course{margin:10px 0 0 8px;padding:10px 12px;border:1px solid #bad1eb;border-radius:10px;background:#edf5ff;color:#2a5798;font-weight:700}
+@media(max-width:560px){.extension-course>div{max-width:70%}.extension-course img{width:50%;opacity:.86}}
+[data-page=me] .map-panel{min-height:0;align-content:start}
+.student-card{display:flex;align-items:center;gap:clamp(12px,2.5vw,30px);margin-bottom:18px;padding:clamp(14px,2.2vw,27px);border:1px solid #fff;border-radius:21px;background:linear-gradient(135deg,#fafdff,#e9edff);box-shadow:0 6px 16px #4c6ea418}
+.student-avatar{display:grid;place-items:center;flex:none;width:clamp(70px,9vw,106px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 28% 26%,#f0f9ff,#cad7ff);border:2px solid #fff}
+.student-avatar img{width:100%;height:100%;object-fit:contain}
+.student-id{margin:4px 0 0;color:var(--muted);font-size:15px}
+.student-card [data-edit-avatar]{margin-left:auto;white-space:nowrap;border:1px solid #b6d1f0;border-radius:999px;background:#f7fcff;color:#265b9d;padding:8px 13px;font-weight:750}
+.avatar-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.avatar-option{display:grid;justify-items:center;gap:6px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:#f6faff;font-size:13px}
+.avatar-option[aria-pressed=true]{border-color:#5e92dc;background:#e7f1ff}
+.avatar-option .student-avatar{width:min(100%,72px)}
+@media(max-width:440px){.student-card{gap:9px}.student-card h2{font-size:18px}.student-card [data-edit-avatar]{font-size:13px;padding-inline:9px}}
+.profile-layout{display:grid;gap:16px;align-items:stretch}
+.profile-layout .student-card,.profile-layout .map-panel,.profile-layout .medals{margin:0;min-width:0}
+.profile-layout .student-card{grid-area:student}.profile-layout .map-panel{grid-area:map}.profile-layout .medals{grid-area:medals}
+.profile-layout[data-layout=awards]{grid-template-columns:minmax(200px,.72fr) minmax(0,2fr);grid-template-areas:"student medals" "map map"}
+.profile-layout[data-layout=awards] .student-card{flex-wrap:wrap}
+.profile-layout[data-layout=awards] .medals{background:linear-gradient(145deg,#fff9ec,#e9e8ff 75%);padding:clamp(12px,2vw,24px)}
+.profile-layout[data-layout=awards] .medals li{padding:7px 3px;border-radius:10px;background:#ffffff91}
+.profile-layout[data-layout=awards] .medals li[data-earned=true]{background:#fff1c2}
+@media(max-width:780px){
+  .profile-layout[data-layout=awards]{grid-template-columns:1fr;grid-template-areas:"student" "medals" "map"}
+}
+@media(max-width:540px){.profile-layout .medals ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+main.wrap[data-page=me]{padding-block:clamp(14px,2vw,26px)}
+.profile-layout[data-layout=awards]{min-height:calc(100dvh - 125px);gap:clamp(12px,1.6vw,24px);grid-template-rows:minmax(245px,1.12fr) minmax(225px,.88fr)}
+.profile-layout[data-layout=awards] .student-card{flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center}
+.profile-layout[data-layout=awards] .student-avatar{width:clamp(82px,10vw,134px)}
+.profile-layout[data-layout=awards] .student-card [data-edit-avatar]{margin-left:0}
+.profile-layout[data-layout=awards] .medals{display:grid;align-content:center;gap:clamp(10px,2vw,22px);padding:clamp(16px,2.5vw,42px)}
+.profile-layout[data-layout=awards] .medals ul{margin-top:0}
+.profile-layout[data-layout=awards] .medals li{padding-block:clamp(8px,1.4vw,18px)}
+.profile-layout[data-layout=awards] .medals .clay-icon{width:clamp(42px,5vw,78px);height:auto}
+.profile-layout[data-layout=awards] .map-panel{display:grid;align-content:center;gap:clamp(12px,2vw,27px)}
+.profile-layout[data-layout=awards] .map-route{margin-top:0}
+@media(max-width:780px){.profile-layout[data-layout=awards]{min-height:0;grid-template-rows:auto}.profile-layout[data-layout=awards] .student-card{flex-direction:row;justify-content:flex-start;text-align:left}.profile-layout[data-layout=awards] .student-card [data-edit-avatar]{margin-left:auto}}
+.home-mascot-motion{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+body:not([data-grade="56"]):has(main[data-page=home]) .home-mascot-motion{display:block}
+main[data-page=home]{position:relative;z-index:1}
+.mascot-motion-frame{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(100vw,177.6833vh);height:max(100vh,56.2799vw);
+}
+.mascot-motion-head{
+  position:absolute;inset:0;transform-origin:25% 37%;
+  mask-image:radial-gradient(ellipse 10.5% 16% at 25.2% 29.9%,#000 0%,#000 78%,transparent 100%);
+  background:url("desktop-home-observatory.png") center/100% 100% no-repeat;
+  animation:mascot-nod 7s ease-in-out infinite;
+}
+.mascot-lid{
+  position:absolute;width:3.9%;height:5.8%;transform:translate(-50%,-50%) rotate(-19deg);
+  border-radius:50%;background:radial-gradient(ellipse,#132b46 57%,#122941e0 69%,transparent 75%);
+  opacity:0;animation:mascot-blink 5s linear infinite;
+}
+.mascot-lid::after{
+  content:"";position:absolute;inset:49% 22% auto;height:7%;border-radius:100%;
+  background:#57e3d8;box-shadow:0 0 5px #6af7ec;
+}
+.mascot-lid-left{left:26.35%;top:32.05%}
+.mascot-lid-right{left:31.15%;top:29.65%}
+.mascot-motion-limb{position:absolute;inset:0;background:url("desktop-home-observatory.png") center/100% 100% no-repeat}
+.mascot-motion-hand{
+  mask-image:radial-gradient(ellipse 4.4% 6.3% at 21.2% 54%,#000 34%,#000b 58%,transparent 98%);
+  transform-origin:18% 50%;animation:mascot-hand 8s ease-in-out infinite;
+}
+.mascot-motion-foot{
+  mask-image:radial-gradient(ellipse 5.1% 4.8% at 33% 73.7%,#000 34%,#000b 62%,transparent 98%);
+  transform-origin:32% 76%;animation:mascot-foot 9s ease-in-out infinite;
+}
+@keyframes mascot-hand{0%,33%,57%,100%{transform:none}44%{transform:rotate(-1deg) translateY(-.13%)}}
+@keyframes mascot-foot{0%,45%,72%,100%{transform:none}58%{transform:rotate(.8deg) translateY(-.16%)}}
+@keyframes mascot-nod{0%,17%,43%,100%{transform:none}29%{transform:translateY(.25%) rotate(.85deg)}}
+@keyframes mascot-blink{0%,95%,100%{opacity:0}96.4%,98.3%{opacity:1}}
+@media(max-width:820px){.mascot-motion-frame{left:38%;top:0;transform:translateX(-38%)}}
+@media(max-width:560px){
+  .home-mascot-motion{position:absolute;inset:0 0 auto;height:max(65vh,460px)}
+  .mascot-motion-frame{left:24%;transform:translateX(-24%);height:100%;width:auto;aspect-ratio:1672/941}
+}
+@media(prefers-reduced-motion:reduce){body:has(main[data-page=home]) .home-mascot-motion{display:none}}
+
+</style>
+<link rel="stylesheet" href="./platform-mark.css">
+<link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script></head>
+<body>
+<header class="top"><div class="wrap top-inner">
+ <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true"></span>AI 演算法教學平台</a>
+ <nav aria-label="主導航"><a href="#home">首頁</a><a href="#courses">課程</a><a href="#me">我的</a></nav>
+ <div class="platform-tools"><a class="top-guide" href="https://www.deeplearning101.ai/guide">AI 學習嚮導</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
+</div></header>
+<div class="home-mascot-motion" aria-hidden="true"><div class="mascot-motion-frame">
+  <div class="mascot-motion-limb mascot-motion-hand"></div>
+  <div class="mascot-motion-limb mascot-motion-foot"></div>
+  <div class="mascot-motion-head"><span class="mascot-lid mascot-lid-left"></span><span class="mascot-lid mascot-lid-right"></span></div>
+</div></div>
+<main class="wrap" id="app"></main>
+<dialog id="detail" aria-labelledby="lesson-title"><form method="dialog" class="dialog-top"><button aria-label="關閉課程詳情">關閉</button></form><div id="detail-content"></div></dialog>
+<script>
+const lessons = [
+  {name:'線性回歸', goal:'做冰淇淋店的小參謀，找一條最會預測的線。', icon:'↗', slug:'linreg', url:'./线性回归-学生端.html'},
+  {name:'損失函數', goal:'量化模型預測得準不準。', icon:'Δ', slug:'loss'},
+  {name:'梯度下降', goal:'觀察模型如何一步步減小誤差。', icon:'↘', slug:'gd'},
+  {name:'學習率', goal:'判斷模型每一步該邁多大。', icon:'η', slug:'lr'},
+  {name:'過擬合與欠擬合', goal:'分辨模型是學得太少，還是記得太死。', icon:'≈', slug:'overfit'},
+  {name:'L2 正則化', goal:'限制參數過大，幫助模型應對新數據。', icon:'L²', slug:'l2'}
+];
+const advancedLesson = {
+  name:'線性回歸', goal:'校園運動會補水計畫。比較預測線，用記錄驗證並寫出備水建議。',
+  icon:'↗', slug:'linreg', url:'./线性回归-学生端-5-6年级.html'
+};
+const query = new URLSearchParams(location.search);
+const upperGrade = query.get('grade') === '56';
+if (upperGrade) document.body.dataset.grade = '56';
+const trackLessons = upperGrade ? [advancedLesson, ...lessons.slice(1)] : lessons;
+const progressKey = upperGrade ? 'dl-local-linreg-56-sports' : 'dl-local-linreg';
+const startedKey = upperGrade ? 'dl-desktop-started-56' : 'dl-desktop-started';
+function courseProgressKey(action, lesson) {
+  return 'dl-desktop-'+action+'-'+(upperGrade?'56-':'')+lesson.slug;
+}
+const courseDuration = '40–45 分鐘';
+const linregDuration = '40 分鐘';
+const app = document.querySelector('#app');
+const detail = document.querySelector('#detail');
+const detailContent = document.querySelector('#detail-content');
+const guideUrl = 'https://www.deeplearning101.ai/guide';
+function read(key) { try { return localStorage.getItem(key); } catch { return null; } }
+const avatars = [
+  {src:'desktop-mascot-refined.png', label:'藍白小機器人'},
+  {src:'desktop-mascot-guide.png', label:'機器人向導'},
+  {src:'desktop-mascot-lesson.png', label:'機器人老師'}
+];
+let avatarIndex=Number(read('dl-student-avatar'));
+if(!Number.isInteger(avatarIndex)||!avatars[avatarIndex])avatarIndex=0;
+function avatarMarkup(index) {
+  const avatar=avatars[index];
+  return `<span class="student-avatar"><img src="./${avatar.src}" alt=""></span>`;
+}
+function openAvatarPicker() {
+  detailContent.innerHTML=`<h2 id="lesson-title">修改頭像</h2><div class="avatar-options">${avatars.map((avatar,index)=>`
+    <button class="avatar-option" type="button" data-pick-avatar="${index}" aria-pressed="${index===avatarIndex}">
+      ${avatarMarkup(index)}<span>${avatar.label}</span>
+    </button>`).join('')}</div>`;
+  detail.showModal();
+}
+function markStarted() { try { localStorage.setItem(startedKey,'yes'); } catch {} }
+const returnedPassed = query.get('courseResult') === (upperGrade ? 'linreg-56' : 'linreg');
+if(returnedPassed){
+  try {
+    localStorage.setItem(progressKey,'passed');
+    const url=new URL(location.href);
+    url.searchParams.delete('courseResult');
+    history.replaceState(null,'',url);
+  }catch{}
+}
+function lessonPath(lesson) {
+  return lesson.url ?? 'https://www.deeplearning101.ai/ku/' + lesson.slug + '?course=deep-learning-101';
+}
+function progress() {
+  const passed = returnedPassed || read(progressKey) === 'passed';
+  const started = passed || read(startedKey) === 'yes';
+  const completed = trackLessons.map((lesson,index)=>index===0 ? passed : read(courseProgressKey('done',lesson))==='yes');
+  return {passed, started, completed, next:completed.indexOf(false), count:completed.filter(Boolean).length};
+}
+function courseState(state,index) {
+  if (index===null) return '待上線';
+  if (state.completed[index]) return '已完成';
+  return index===state.next ? '開始上課' : '待上課';
+}
+function home({passed, started, count}) {
+  const lesson = trackLessons[0];
+  return `
+    <div class="home-board">
+      <div class="home-stage">
+        <div class="home-welcome"><span class="welcome-wave" aria-hidden="true">Hi</span><p>${passed ? '再來看看直線是怎麼做預測的吧！' : started ? '準備好了嗎？接著上次的進度學吧！' : '準備好了嗎？跟我一起開始第一課吧！'}</p></div>
+        <a class="home-start" href="${lessonPath(lesson)}" data-start>
+          <span class="home-start-grid" aria-hidden="true"></span>
+          <div class="home-start-copy"><span class="home-lesson-tag">第 1 課時 · ${linregDuration}</span><h1>${lesson.name}</h1><p>${lesson.goal}</p>
+          <span class="home-start-cta">開始學習</span></div>
+          <span class="home-start-art clay-icon icon-${lesson.slug}" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="tiles">
+        <a class="tile tile-topic" href="#extension">
+          <div><h2>拓展科普应用课程</h2><p>待上線</p></div><span class="tile-art clay-icon icon-topic" aria-hidden="true"></span>
+        </a>
+        <a class="tile tile-map" href="#me">
+          <div><h2>我的知識地圖</h2><p>已點亮 ${count} / ${trackLessons.length} 站</p></div><span class="tile-art clay-icon icon-map" aria-hidden="true"></span>
+        </a>
+        <a class="tile tile-guide" href="${guideUrl}">
+          <div><h2>AI 學習嚮導</h2><p>有個概念沒懂？問問我</p></div><span class="tile-art clay-icon icon-guide" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>`;
+}
+function lessonCover(lesson) {
+  return `<span class="clay-icon icon-${lesson.slug}" aria-hidden="true"></span>`;
+}
+function lessonTimeline(lesson) {
+  const classroom = !upperGrade && lesson.slug==='linreg';
+  const fullPlan = classroom
+    ? [['情境導入',3],['猜猜賣多少',5],['數據點的秘密',6],['拉線大挑戰',10],['誤差小偵探',5],['預測新的一天',5],['換個問題再試試',4],['總結與通關',2]]
+    : upperGrade && lesson.slug==='linreg' ? [['觀察數據',7],['比較預測線',10],['驗證預測',7],['提交備水建議單',10],['公式學習',6]] : [['先預測',5],['動手實驗',15],['理解原理',12],['完成挑戰',8]];
+  function renderPlan(plan) {
+    let start = 0;
+    return '<ol>'+plan.map(([stage,minutes],i)=>{
+      const end = start + minutes;
+      const row = '<li><span class="timeline-marker" aria-hidden="true">'+(i+1)+'</span><strong>'+stage+'</strong><span class="timeline-time">'+start+'–'+end+' 分鐘</span></li>';
+      start = end;
+      return row;
+    }).join('')+'</ol>';
+  }
+  const fullLabel = classroom ? '完整探究版 · 40 分鐘' : '建議節奏 · 40 分鐘';
+  return '<section class="class-timeline"><div class="timeline-heading"><h3>上課時間線</h3><span>'+fullLabel+'</span></div>'+renderPlan(fullPlan)+'</section>';
+}
+const themes = [
+  {name:'從數據到預測', icon:'linreg', description:'從畫一條直線開始，再學會判斷預測有多準。', units:[0,1]},
+  {name:'模型怎麼學習', icon:'gd', description:'看模型怎麼減少誤差，以及每一步應該邁多大。', units:[2,3]},
+  {name:'讓模型學得更穩', icon:'l2', description:'理解過擬合、欠擬合，以及如何用正則化改善模型。', units:[4,5]},
+  {name:'進階主題', icon:'topic', description:'兩節進階課已預留，具體內容公布後會更新。', units:[null,null]}
+];
+let selectedWeek = null;
+
+function courses(state) {
+  const {next} = state;
+  const activeWeek = selectedWeek ?? Math.max(0,next);
+  const stateFor = unit => courseState(state,unit);
+  const topics = themes.map((theme,themeIndex)=>{
+    const cards = theme.units.map((unit,i)=>{
+      const weekIndex = themeIndex*2+i;
+      const weekLabel = `第 ${weekIndex+1} 週`;
+      const status = stateFor(unit);
+      const highlight = unit===next;
+      const lesson = unit === null ? null : trackLessons[unit];
+      const weekIntro = `
+        <header class="week-intro">
+          <span class="week-avatar clay-icon icon-guide" aria-hidden="true"></span>
+          <span><strong>${weekLabel}</strong><small>講師 · ${lesson?.teacher ?? '待確認'}</small></span>
+        </header>`;
+      if (!lesson) return `
+        <article class="week-card">${weekIntro}
+          <div class="lesson unit-${i}" id="course-week-${weekIndex}" tabindex="-1" data-next="${highlight}">
+            <div class="lesson-cover"><span class="clay-icon icon-topic" aria-hidden="true"></span></div>
+            <div class="lesson-card-copy"><strong>課時待定</strong><span class="lesson-goal">課名和學習內容待公布。</span>
+              <span class="lesson-footer"><span class="lesson-action is-muted">待上線</span></span></div>
+          </div>
+        </article>`;
+      const complete = status==='已完成';
+      const current = unit===next;
+      return `
+        <article class="week-card">${weekIntro}
+          <button class="lesson unit-${unit}" type="button" id="course-week-${weekIndex}" data-lesson="${unit}" data-next="${highlight}">
+            <span class="lesson-cover">${lessonCover(lesson)}
+              ${complete?`<span class="cover-status"><span aria-hidden="true">✓</span> 已完成</span>`:current?`<span class="cover-status is-current">${status}</span>`:''}
+            </span>
+            <span class="lesson-card-copy"><strong>${lesson.name}</strong><span class="lesson-goal">${lesson.goal}</span>
+              <span class="lesson-footer"><span class="lesson-duration">${lesson.slug==='linreg' ? linregDuration : courseDuration}</span><span class="lesson-action${current?' is-current':' is-muted'}">${status}</span></span>
+            </span>
+          </button>
+        </article>`;
+    }).join('');
+    return `
+      <section class="theme-panel" aria-labelledby="theme-title-${themeIndex}">
+        <header class="theme-heading">
+          <div><p>第 ${themeIndex*2+1}–${themeIndex*2+2} 週</p><h2 id="theme-title-${themeIndex}">${theme.name}</h2><p>${theme.description}</p></div>
+          <span class="clay-icon icon-${theme.icon}" aria-hidden="true"></span>
+        </header>
+        <div class="course-grid">${cards}</div>
+      </section>`;
+  }).join('');
+
+  const schedule = themes.flatMap(item=>item.units).map((unit,weekIndex)=>{
+    const number = String(weekIndex+1).padStart(2,'0');
+    const name = unit===null?'課時待定':trackLessons[unit].name;
+    const status = stateFor(unit);
+    const label = `第 ${weekIndex+1} 週 · ${name} · ${status}`;
+    return `<li><button type="button" class="week-button" data-week-index="${weekIndex}" title="${label}" aria-label="${label}" ${weekIndex===activeWeek?'aria-current="step"':''}>
+      <span class="week-index-number">${number}</span>
+      <span class="week-index-copy"><strong>${name}</strong>${status==='可學習'?'':`<small>${status}</small>`}</span>
+    </button></li>`;
+  }).join('');
+
+  return `
+    <div class="curriculum-layout">
+      <div class="curriculum-main">${topics}</div>
+      <nav class="weekly-plan" aria-label="課程週次"><div class="week-index-heading" aria-hidden="true">週次</div>
+        <ol class="week-plan-list">${schedule}</ol>
+      </nav>
+    </div>`;
+}
+function profile({completed,started,next,count}) {
+  const stations = trackLessons.map((lesson,i)=>`
+    <button class="station unit-${i}" type="button" data-lesson="${i}" data-next="${i===next}" data-complete="${completed[i]}" aria-label="第 ${i+1} 站：${lesson.name}，${completed[i]?'已點亮':i===next?'下一站':'待學習'}">
+      <span class="station-dot" aria-hidden="true">${completed[i] ? '✓' : '0'+(i+1)}</span><strong>${lesson.name}</strong>
+      <small>${completed[i] ? '已點亮' : i===next ? (i===0 && started ? '學習中' : '下一站') : '待學習'}</small>
+    </button>`).join('');
+  const badgeTiles = trackLessons.map((lesson,i)=>`<li class="medal unit-${i}" data-earned="${completed[i]}">${lessonCover(lesson)}<strong>${lesson.name}</strong><small>${completed[i]?'已獲得':'待解鎖'}</small></li>`).join('');
+  return `
+    <div class="profile-layout" data-layout="awards">
+    <section class="student-card" aria-labelledby="student-card-title">
+      ${avatarMarkup(avatarIndex)}
+      <div><h2 id="student-card-title">林木木</h2><p class="student-id">學號 · 未分配</p></div>
+      <button type="button" data-edit-avatar>修改頭像</button>
+    </section>
+      <section class="medals"><h2>學習勳章</h2><ul>${badgeTiles}</ul></section>
+    <section class="map-panel">
+      <div class="map-header"><div><h2>我的知識地圖</h2><p class="map-next">${next<0?'全部站點已點亮':`下一站 <strong>${trackLessons[next].name}</strong>`}</p></div><p class="map-count">已點亮 ${count} / ${trackLessons.length} 站</p></div>
+      <div class="map-route">${stations}</div>
+    </section>
+    </div>`;
+}
+function projectTabs(current) {
+  return `<nav class="project-tabs" aria-label="課程項目類型">
+    <a href="#courses" ${current==='courses'?'aria-current="page"':''}>正式項目</a>
+    <a href="#extension" ${current==='extension'?'aria-current="page"':''}>拓展項目</a>
+  </nav>`;
+}
+function extension() {
+  return `<section class="extension-course" aria-labelledby="extension-title">
+    <div><h2 id="extension-title">拓展科普应用课程</h2><span class="extension-status">待上線</span></div>
+    <img src="desktop-clay-hero.png" alt="" width="640" height="520">
+  </section>`;
+}
+function render() {
+  const page = location.hash.slice(1);
+  const current = ['home','courses','extension','me'].includes(page) ? page : 'home';
+  const topSection = current==='extension'?'courses':current;
+  document.querySelectorAll('.top nav a').forEach(link=>{
+    if (link.hash === '#'+topSection) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  const state = progress();
+  app.dataset.page = current;
+
+  app.innerHTML = current === 'courses' ? projectTabs(current)+courses(state)
+    : current === 'extension' ? projectTabs(current)+extension()
+    : current === 'me' ? profile(state) : home(state);
+}
+function openLesson(index) {
+  const lesson = trackLessons[index];
+  const state = progress();
+  const status = courseState(state,index);
+  const complete = status==='已完成';
+  const waiting = status==='待上課';
+  const canMark = index>0 && status==='開始上課' && read(courseProgressKey('visited',lesson))==='yes';
+  detailContent.innerHTML = `<div class="class-detail-cover unit-${index}">${lessonCover(lesson)}</div>
+    <h2 id="lesson-title">${lesson.name}</h2>
+    <p>${lesson.goal}</p><dl><div><dt>講師</dt><dd>${lesson.teacher ?? '待確認'}</dd></div><div><dt>預計用時</dt><dd>${lesson.slug==='linreg' ? linregDuration : courseDuration}</dd></div></dl>
+    ${lessonTimeline(lesson)}
+    ${waiting ? '<p class="locked-course-note">完成前面的課時後即可開始上課。</p>'
+      : `<a class="cta" href="${lessonPath(lesson)}" ${index===0?'data-start':`data-online-start="${index}" target="_blank" rel="noopener"`}>${complete?'複習課時':'開始上課'}</a>`}
+    ${canMark?`<button class="mark-course" type="button" data-course-complete="${index}">標記已完成</button>`:''}`;
+  if (!detail.open) detail.showModal();
+}
+function selectWeek(index) {
+  selectedWeek = index;
+  for (const button of app.querySelectorAll('[data-week-index]')) {
+    if (Number(button.dataset.weekIndex) === index) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  }
+}
+
+let weekScrollFrame = 0;
+let weekJumpTop = null;
+function updateWeekOnScroll() {
+  if (app.dataset.page !== 'courses' || weekScrollFrame || window.scrollY === weekJumpTop) return;
+  weekJumpTop = null;
+  weekScrollFrame = requestAnimationFrame(()=>{
+    weekScrollFrame = 0;
+    if (app.dataset.page !== 'courses') return;
+    const tops = [...app.querySelectorAll('.lesson[id^="course-week-"]')].map(card=>card.getBoundingClientRect().top);
+    const viewedTops = tops.filter(top=>top<=150);
+    const rowTop = viewedTops.length ? Math.max(...viewedTops) : Math.min(...tops);
+    if (Math.abs((tops[selectedWeek] ?? Infinity)-rowTop)<=8) return;
+    const index = tops.findIndex(top=>Math.abs(top-rowTop)<=8);
+    if (index>=0) selectWeek(index);
+  });
+}
+window.addEventListener('scroll',updateWeekOnScroll,{passive:true});
+document.addEventListener('click',event=>{
+  const target = event.target.closest('[data-start],[data-lesson],[data-week-index],[data-online-start],[data-course-complete],[data-edit-avatar],[data-pick-avatar]');
+  if (!target) return;
+  if (target.hasAttribute('data-edit-avatar')) { openAvatarPicker(); return; }
+  if (target.dataset.pickAvatar !== undefined) {
+    const index=Number(target.dataset.pickAvatar);
+    if (!Number.isInteger(index)||!avatars[index]) return;
+    avatarIndex=index;
+    try {localStorage.setItem('dl-student-avatar',String(index));} catch {}
+    detail.close();
+    render();
+    app.querySelector('[data-edit-avatar]')?.focus();
+    return;
+  }
+  if (target.hasAttribute('data-start')) { markStarted(); return; }
+  if (target.dataset.onlineStart !== undefined) {
+    const index = Number(target.dataset.onlineStart);
+    if (courseState(progress(),index)==='開始上課') {
+      try { localStorage.setItem(courseProgressKey('visited',trackLessons[index]),'yes'); } catch {}
+      setTimeout(()=>{ if (detail.open) openLesson(index); },0);
+    }
+    return;
+  }
+  if (target.dataset.courseComplete !== undefined) {
+    const index = Number(target.dataset.courseComplete);
+    if (index>0 && courseState(progress(),index)==='開始上課' && read(courseProgressKey('visited',trackLessons[index]))==='yes') {
+      try { localStorage.setItem(courseProgressKey('done',trackLessons[index]),'yes'); } catch {}
+      render();
+      openLesson(index);
+    }
+    return;
+  }
+  if (target.dataset.weekIndex !== undefined) {
+    selectWeek(Number(target.dataset.weekIndex));
+    const lessonCard = document.getElementById('course-week-'+selectedWeek);
+    if (lessonCard) {
+      lessonCard.focus({preventScroll:true});
+      lessonCard.scrollIntoView({block:'start',behavior:'instant'});
+      weekJumpTop = window.scrollY;
+    }
+    return;
+  }
+  openLesson(Number(target.dataset.lesson));
+});
+window.addEventListener('hashchange',()=>{ weekJumpTop = null; if (detail.open) detail.close(); render(); });
+window.addEventListener('pageshow',render);
+render();
+</script>
+</body>
+</html>
+퓑

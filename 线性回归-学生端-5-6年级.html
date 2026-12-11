@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>校園運動會補水計畫 · 5–6 年級線性回歸</title>
+  <link rel="stylesheet" href="./linreg-classroom.css">
+  <link rel="stylesheet" href="./platform-mark.css">
+  <link rel="stylesheet" href="./platform-language.css">
+  <link rel="stylesheet" href="./linreg-sports.css">
+  <script defer src="./linreg-sports-data.js"></script>
+  <script defer src="./linreg-sports-student.js"></script>
+  <script defer src="./platform-language.js"></script>
+</head>
+<body class="sports-classroom">
+  <dialog id="sports-intro" class="shop-intro" aria-labelledby="sports-intro-title">
+    <div class="intro-heading"><h2 id="sports-intro-title">校園運動會補水計畫</h2><button class="plain" id="skip-intro" type="button">跳過動畫</button></div>
+    <div class="intro-scene sports-scene" id="intro-scene" data-beat="0">
+      <img src="./sports-day-track.png" class="sports-camera" alt="">
+      <img src="./desktop-mascot-refined.png" alt="" class="sports-mascot">
+      <span class="intro-prop" id="intro-prop" aria-hidden="true" hidden></span>
+      <ol class="intro-tickets" id="intro-tickets" aria-label="運動會用水記錄" hidden></ol>
+      <div class="intro-caption" role="status"><strong>籌備組機器人</strong><p id="intro-caption"></p></div>
+    </div>
+    <div class="intro-controls">
+      <span id="intro-progress" class="intro-progress"></span>
+      <button class="primary" id="next-intro" type="button">下一步</button>
+      <div class="actions intro-actions" id="intro-actions" hidden>
+        <button class="plain" id="replay-intro" type="button">重播</button>
+        <button class="primary" id="enter-prediction" type="button">開始任務</button>
+      </div>
+    </div>
+  </dialog>
+  <header class="top"><div class="top-inner">
+    <a class="brand" href="./DeepLearning101-桌面三页预览.html?grade=56#home"><span class="brand-icon" aria-hidden="true"></span>AI 演算法教學平台</a>
+    <div class="platform-tools"><a class="top-guide" href="./DeepLearning101-桌面三页预览.html?grade=56#courses">返回課程</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
+  </div></header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-info"><span class="tag">小學 5–6 年級 · 線性回歸</span><h1>校園運動會補水計畫</h1><p>你是運動會籌備組成員。用往年記錄預測今年的用水量，為籌備組寫一張備水建議單。</p><div class="actions"><button class="plain" id="open-intro" type="button">播放開場動畫</button></div></div>
+      <img src="./desktop-mascot-refined.png" alt="">
+    </section>
+    <nav class="steps sports-steps" aria-label="學習步驟">
+      <button class="step" type="button" data-sports-step="observe" aria-controls="observe" aria-current="step"><span aria-hidden="true">1</span>觀察數據</button>
+      <button class="step" type="button" data-sports-step="compare" aria-controls="compare"><span aria-hidden="true">2</span>比較預測線</button>
+      <button class="step" type="button" data-sports-step="validate" aria-controls="validate"><span aria-hidden="true">3</span>驗證預測</button>
+      <button class="step" type="button" data-sports-step="recommend" aria-controls="recommend"><span aria-hidden="true">4</span>備水建議單</button>
+      <button class="step" type="button" data-sports-step="formulas" aria-controls="formulas"><span aria-hidden="true">5</span>公式學習</button>
+    </nav>
+    <div class="sports-panels">
+    <section class="stage sports-stage" id="observe" aria-labelledby="observe-title">
+      <h2 id="observe-title" tabindex="-1">1. 觀察往年記錄</h2>
+      <p>散點圖中的一個點代表一場運動會。這些是課程模擬數據，氣溫單位為 ℃，用水量單位為公升。</p>
+      <div class="stage-grid">
+        <div>
+          <canvas class="chart" id="sports-chart" width="700" height="400" role="img" aria-label="運動會氣溫和用水量散點圖。數值在旁邊的表格中。"></canvas>
+          <div class="actions line-options">
+            <label><input id="show-line-a" type="checkbox"> 顯示 A 線</label>
+            <label><input id="show-line-b" type="checkbox"> 顯示 B 線</label>
+          </div>
+        </div>
+        <div><div class="table-wrap"><table><caption>七場運動會的用水量與兩條線的預測值</caption><thead><tr><th scope="col">氣溫</th><th scope="col">實際</th><th scope="col">A 線</th><th scope="col">B 線</th></tr></thead><tbody id="sports-data"></tbody></table></div>
+          <div class="panel observation"><p>兩場 24℃ 的運動會各用了多少水？想一想，除了氣溫，參賽人數和比賽時長會怎麼影響用水量？</p></div>
+        </div>
+      </div>
+      <div class="actions"><button class="primary" type="button" data-sports-next="compare">繼續比較預測線</button></div>
+    </section>
+    <section class="stage sports-stage" id="compare" aria-labelledby="compare-title" hidden>
+      <h2 id="compare-title" tabindex="-1">2. 用平均絕對誤差選線</h2>
+      <p>絕對誤差是預測值和實際值相差的公升數。例如 24℃、實際用水 119 公升那場，A 線預測 124 公升，絕對誤差為 5 公升。把七場的絕對誤差加起來再除以 7，四捨五入到小數點後一位。</p>
+      <form id="compare-form" class="panel sports-form">
+        <div class="answer-grid"><label>A 線平均絕對誤差（公升）<input name="a" type="number" min="0" step="0.1" required></label><label>B 線平均絕對誤差（公升）<input name="b" type="number" min="0" step="0.1" required></label></div>
+        <label>你會選哪條線？<select name="line" required><option value="">請選擇</option><option value="A">A 線</option><option value="B">B 線</option></select></label>
+        <div class="actions"><button class="primary">核對選線結果</button></div>
+        <p class="status" id="compare-status" role="status" hidden></p>
+      </form>
+      <div class="actions"><button class="primary" type="button" data-sports-next="validate" id="next-validate" hidden>繼續驗證預測</button></div>
+    </section>
+    <section class="stage sports-stage" id="validate" aria-labelledby="validate-title" hidden>
+      <h2 id="validate-title" tabindex="-1">3. 用留出記錄驗證</h2>
+      <p id="validation-locked">先完成選線，才能揭曉這場運動會的實際用水量。</p>
+      <div id="validation-body" hidden>
+        <p>這場運動會沒有參與選線。當天氣溫 <strong>27℃</strong>，實際用水 <strong>151 公升</strong>。A 線在 26℃ 預測 136 公升，氣溫每升高 1℃，預測增加 6 公升。</p>
+        <form id="validate-form" class="panel sports-form">
+          <div class="answer-grid"><label>預測用水量（公升）<input name="prediction" type="number" min="0" required></label><label>絕對誤差（公升）<input name="error" type="number" min="0" required></label></div>
+          <div class="actions"><button class="primary">核對驗證結果</button></div><p class="status" id="validate-status" role="status" hidden></p>
+        </form>
+        <div class="actions"><button class="primary" type="button" data-sports-next="recommend" id="next-recommend" hidden>繼續填寫備水建議單</button></div>
+      </div>
+    </section>
+    <section class="stage sports-stage" id="recommend" aria-labelledby="recommend-title" hidden>
+      <h2 id="recommend-title" tabindex="-1">4. 提交備水建議單</h2>
+      <p id="recommend-locked">先驗證預測線，再用它來做備水決定。</p>
+      <div id="recommend-body" hidden>
+        <p>今年預計 29℃，也可能升到 34℃。用 A 線預測這兩種情況，再想想哪個溫度在往年記錄的 20–30℃ 範圍內。</p>
+        <form id="recommend-form" class="panel sports-form">
+          <div class="answer-grid"><label>29℃ 預測用水量（公升）<input name="inside" type="number" min="0" required></label><label>34℃ 預測用水量（公升）<input name="outside" type="number" min="0" required></label><label>29℃ 建議備水量（公升）<input name="stock" type="number" min="1" required></label></div>
+          <label>選線及預留理由<textarea name="reason" required maxlength="500" placeholder="哪條線較合適？你準備預留多少水？為什麼？"></textarea></label>
+          <label>34℃ 時，你對這次預測有多大把握？<textarea name="confidence" required maxlength="500" placeholder="比較 29℃ 和 34℃，說明你的判斷。"></textarea></label>
+          <div class="actions"><button class="primary">提交建議單</button></div><p class="status" id="recommend-status" role="status" hidden></p>
+        </form>
+        <article class="finish sports-sheet" id="sheet" hidden aria-labelledby="sheet-title">
+          <h3 id="sheet-title">我的備水建議單</h3><p id="sheet-values"></p>
+          <dl><dt>選線及預留理由</dt><dd id="sheet-reason" data-user-content></dd><dt>對 34℃ 的預測把握</dt><dd id="sheet-confidence" data-user-content></dd></dl>
+        </article>
+        <div class="actions"><button class="primary" type="button" data-sports-next="formulas" id="next-formulas" hidden>繼續學習公式</button></div>
+      </div>
+    </section>
+    <section class="stage sports-stage" id="formulas" aria-labelledby="formulas-title" hidden>
+      <h2 id="formulas-title" tabindex="-1">5. 用公式說清楚模型</h2>
+      <p id="formula-locked">提交備水建議單後，解鎖本節的公式學習。</p>
+      <div id="formula-body" class="sports-formula" hidden>
+        <p>令 x 為氣溫，y 為實際用水量，ŷ 為預測用水量。直線模型可以寫成：</p>
+        <p class="formula-expression">ŷ = kx + b</p>
+        <p>k 是斜率，表示每升高 1℃ 時預測用水量的變化。b 是截距，代表 x = 0 時模型的預測值。在本題中，0℃ 超出歷史資料範圍，所以不拿這個值做備水決定。</p>
+        <p class="formula-expression">A 線：ŷ = 6(x − 20) + 100 = 6x − 20<br>B 線：ŷ = 4(x − 20) + 106 = 4x + 26</p>
+        <p>殘差定義為預測值減去實際值。平均絕對誤差（MAE）把每筆殘差取絕對值再求平均。</p>
+        <p class="formula-expression">eᵢ = ŷᵢ − yᵢ<br>MAE = (|e₁| + |e₂| + … + |eₙ|) ÷ n</p>
+        <details><summary>延伸：最小二乘法在最小化什麼？</summary><p>最小二乘法用殘差平方的平均，也就是均方誤差 MSE = (e₁² + … + eₙ²) ÷ n，來找合適的 k 和 b。本活動用 MAE 比較兩條已提供的候選線，兩種評估方式可能選出不同的線。</p><p>若要直接用最小二乘法求出一條直線，令 x̄、ȳ 分別為氣溫與實際用水量的平均值，便可用：</p><p class="formula-expression">k* = Σ[(xᵢ − x̄)(yᵢ − ȳ)] ÷ Σ(xᵢ − x̄)²<br>b* = ȳ − k*x̄</p></details>
+        <form id="formula-form" class="panel sports-form">
+          <div class="answer-grid"><label>A 線的斜率 k<input name="slope" type="number" required></label><label>27℃ 驗證記錄的有正負號殘差<input name="residual" type="number" required></label></div>
+          <div class="actions"><button class="primary">完成線性回歸課程</button></div><p class="status" id="formula-status" role="status" hidden></p>
+        </form>
+        <div class="actions" id="finish-actions" hidden><a class="primary" href="./DeepLearning101-桌面三页预览.html?grade=56&amp;courseResult=linreg-56#me">查看我的知識地圖</a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

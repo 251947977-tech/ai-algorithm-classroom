@@ -1,0 +1,8 @@
+.platform-tools{display:flex;justify-self:end;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.platform-tools>.top-guide{padding:6px 8px;color:#315b8c;font-size:14px;font-weight:700;text-decoration:none}
+.platform-language{display:flex;gap:3px;padding:3px;border:1px solid #fff;border-radius:999px;background:#d9e9fb}
+.platform-language button{color:#315781;border:0;border-radius:999px;padding:4px 8px;background:transparent;font:700 12px/1.4 system-ui,sans-serif;cursor:pointer}
+.platform-language button[aria-pressed=true]{background:#fff;color:#214f98;box-shadow:0 1px 3px #365d9526}
+@media(max-width:730px){.desk-nav+.platform-tools{grid-column:2;grid-row:1}.platform-tools{gap:4px}.platform-tools>.top-guide{padding:3px;font-size:12px}.platform-language button{padding-inline:6px}}
+@media(max-width:540px){.top-inner>.platform-tools{grid-column:2;grid-row:1}}
+@media(max-width:440px){.platform-tools{justify-content:flex-end}.platform-language{flex:none}.top-inner .brand{font-size:13px}}
