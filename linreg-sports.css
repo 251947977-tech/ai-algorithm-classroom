@@ -1,9 +1,12 @@
 .sports-steps{grid-template-columns:repeat(5,minmax(0,1fr))}
-.sports-panels{display:grid}
-.sports-panels>.sports-stage{grid-area:1/1;min-width:0}
-.sports-panels>.sports-stage[hidden]{display:block!important;visibility:hidden}
-.sports-stage{margin-top:14px;scroll-margin-top:16px}
+.sports-steps .step{text-decoration:none;align-content:center}
+.sports-steps .step:hover,.sports-steps .step:focus-visible{background:#e3efff;border-color:#89afe1}
+.sports-panels{display:grid;gap:18px}
+.sports-stage{min-width:0;scroll-margin-top:calc(var(--sports-header-height,72px) + 12px)}
+.sports-stage p[id$="-locked"]{margin-top:6px;font-size:.92rem}
+#validation-record{margin-top:10px}
 .sports-stage caption{text-align:left;color:var(--muted)}
+.sports-stage .stage-grid>div{min-width:0}
 .sports-stage .table-wrap{margin-top:0}
 .sports-stage .chart{overflow:hidden}
 .line-options label{display:flex;align-items:center;gap:5px}
@@ -28,6 +31,7 @@
 .sports-scene .intro-prop{right:8%;top:10%}
 @media(max-width:560px){
   .sports-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sports-stage thead th{white-space:normal;padding-inline:5px}
   .sports-mascot{width:42%;height:40%;left:0;bottom:27%}
   .sports-scene .intro-tickets{inset:19% 3% auto auto;transform:none;width:58%;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 }

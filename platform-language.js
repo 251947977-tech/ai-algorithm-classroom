@@ -14,9 +14,9 @@
   if(lang!=='en')return;
 
   const terms = new Map(`
-元模型AI探究課 · 登入入口|Yuanmodel AI Inquiry Course · Entry
+元模型 AI 探究課 · 登入入口|Yuanmodel AI Inquiry Course · Entry
 登入入口|Platform entry
-元模型AI探究課 · 登入|Yuanmodel AI Inquiry Course · Sign in
+元模型 AI 探究課 · 登入|Yuanmodel AI Inquiry Course · Sign in
 登入平台|Sign in
 登入身分|Sign-in role
 姓名|Name
@@ -119,10 +119,10 @@ C. 全部在線上方|C. All above the line
 四題挑戰參考答案|Challenge answer key
 投屏打開本環節|Project this lesson step
 最小擬合差值|Smallest fit difference
-元模型AI探究課|Yuanmodel AI Inquiry Course
-元模型AI探究課 · 教師端|Yuanmodel AI Inquiry Course · Teacher
-元模型AI探究課 · 教師備課工作台|Yuanmodel AI Inquiry Course · Teacher Workspace
-元模型AI探究課 · 學習桌面|Yuanmodel AI Inquiry Course
+元模型 AI 探究課|Yuanmodel AI Inquiry Course
+元模型 AI 探究課 · 教師端|Yuanmodel AI Inquiry Course · Teacher
+元模型 AI 探究課 · 教師備課工作台|Yuanmodel AI Inquiry Course · Teacher Workspace
+元模型 AI 探究課 · 學習桌面|Yuanmodel AI Inquiry Course
 主導航|Main navigation
 首頁|Home
 課程|Courses
@@ -416,11 +416,10 @@ AI 學習嚮導|AI Learning Guide
 模型的學習步幅|How Big a Step Should a Model Take?
 模型的泛化能力|How Models Handle New Situations
 模型訓練的穩定性|Keeping Model Training Stable
-元模型AI探究課|Yuanmodel AI Inquiry Course
+元模型 AI 探究課|Yuanmodel AI Inquiry Course
 規劃中|Planned
 已完成示範課|Sample lesson completed
-AI 怎樣用過去的記錄預測明天？在雪糕店試一試。|How can AI use past records to predict tomorrow? Try it at the ice-cream shop.
-AI 怎樣用過去的記錄預測明天？在運動會備水任務中試一試。|How can AI use past records to predict tomorrow? Try it in the sports-day water challenge.
+AI 怎樣用過去的記錄預測明天？|How can AI use past records to predict tomorrow?
 怎樣看出哪一種預測更接近實際結果？|How can we tell which prediction is closer to what happened?
 AI 猜錯了，下一次怎樣改進？|When AI guesses wrong, how can it improve next time?
 每次調整多一點或少一點，AI 會學得怎樣？|How does a model learn when it makes bigger or smaller adjustments?
@@ -469,14 +468,14 @@ AI 的預測可信嗎？|Can we trust the AI prediction?
 已完成課程。你可以再看看自己寫下的資料。|Lesson completed. You can revisit what you decided to check.
 查看我的知識地圖|View my knowledge map
 老師與小學生一起在課堂比較圖表和記錄|A teacher and primary pupils compare charts with classroom records
-元模型AI探究課 · 學習桌面|Yuanmodel AI Inquiry Course · Learning Dashboard
-元模型AI探究課 · 登入|Yuanmodel AI Inquiry Course · Sign in
-元模型AI探究課 · 教師備課工作台|Yuanmodel AI Inquiry Course · Teacher Workspace
-元模型AI探究課 · 預測模型：雪糕店備貨|Yuanmodel AI Inquiry Course · Prediction Models: Stocking an Ice-Cream Shop
-元模型AI探究課 · 預測模型：校園運動會補水計畫|Yuanmodel AI Inquiry Course · Prediction Models: Sports-Day Water Plan
-元模型AI探究課 · 預測模型教案：雪糕店備貨|Yuanmodel AI Inquiry Course · Ice-Cream Shop Lesson Plan
-元模型AI探究課 · 預測模型教案：校園運動會補水計畫|Yuanmodel AI Inquiry Course · Sports-Day Lesson Plan
-元環智能|Yuanhuan Intelligence
+藍白機器人陪四位小學生一起看桌上的記錄圖和表格|A blue-and-white robot joins four pupils as they study a chart and a table.
+元模型 AI 探究課 · 學習桌面|Yuanmodel AI Inquiry Course · Learning Dashboard
+元模型 AI 探究課 · 登入|Yuanmodel AI Inquiry Course · Sign in
+元模型 AI 探究課 · 教師備課工作台|Yuanmodel AI Inquiry Course · Teacher Workspace
+AI 怎樣用過去的記錄預測明天？ · 小三至小四學生課件|How can AI use past records to predict tomorrow? · Primary 3–4 Student Lesson
+AI 怎樣用過去的記錄預測明天？ · 小五至小六學生課件|How can AI use past records to predict tomorrow? · Primary 5–6 Student Lesson
+AI 怎樣用過去的記錄預測明天？ · 小三至小四教案|How can AI use past records to predict tomorrow? · Primary 3–4 Lesson Plan
+AI 怎樣用過去的記錄預測明天？ · 小五至小六教案|How can AI use past records to predict tomorrow? · Primary 5–6 Lesson Plan
 調整預測|Adjust the prediction
 看看歷史記錄|Explore the records
 預測相差多少？|How far off is the prediction?

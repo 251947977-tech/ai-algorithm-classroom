@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>元模型AI探究課 · 預測模型：校園運動會補水計畫</title>
+  <title>AI 怎樣用過去的記錄預測明天？ · 小五至小六學生課件</title>
   <link rel="stylesheet" href="./linreg-classroom.css">
-  <link rel="stylesheet" href="./platform-mark.css">
+  <script defer src="./course-topics.js"></script>
   <link rel="stylesheet" href="./platform-language.css">
-  <link rel="stylesheet" href="./linreg-sports.css">
+  <link rel="stylesheet" href="./linreg-sports.css?v=single-page">
   <script defer src="./linreg-sports-data.js"></script>
-  <script defer src="./linreg-sports-student.js"></script>
+  <script defer src="./linreg-sports-student.js?v=single-page"></script>
   <script defer src="./platform-language.js"></script>
+  <link rel="stylesheet" href="./platform-mark.css">
 </head>
 <body class="sports-classroom">
   <dialog id="sports-intro" class="shop-intro" aria-labelledby="sports-intro-title">
-    <div class="intro-heading"><h2 id="sports-intro-title">校園運動會補水計畫</h2><button class="plain" id="skip-intro" type="button">跳過動畫</button></div>
+    <div class="intro-heading"><h2 id="sports-intro-title" data-course-question="linreg">AI 怎樣用過去的記錄預測明天？</h2><button class="plain" id="skip-intro" type="button">跳過動畫</button></div>
     <div class="intro-scene sports-scene" id="intro-scene" data-beat="0">
       <img src="./sports-day-track.png" class="sports-camera" alt="">
       <img src="./desktop-mascot-refined.png" alt="" class="sports-mascot">
@@ -31,21 +32,24 @@
       </div>
     </div>
   </dialog>
-  <header class="top"><div class="top-inner">
-    <a class="brand yuanhuan-brand" href="./index.html"><img class="yuanhuan-mark" src="./yuanhuan-icon.png" alt="元環智能"><span class="yuanhuan-title">元模型AI探究課</span></a>
-    <div class="platform-tools"><a class="top-guide" href="./DeepLearning101-桌面三页预览.html?grade=56#courses">返回課程</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
-  </div></header>
+  <header class="top platform-header">
+    <div class="platform-bar">
+      <a class="brand course-brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span><span data-en="Yuanmodel AI Inquiry Course">元模型 AI 探究課</span></a>
+      <nav class="platform-nav" aria-label="主導航"><a href="./DeepLearning101-桌面三页预览.html?grade=56#home">首頁</a><a href="./DeepLearning101-桌面三页预览.html?grade=56#courses" aria-current="location">課程</a><a href="./DeepLearning101-桌面三页预览.html?grade=56#me">我的</a></nav>
+      <div class="platform-tools"><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
+    </div>
+  </header>
   <main class="shell">
     <section class="hero">
-      <div class="hero-info"><span class="tag">小學 5–6 年級 · 預測模型</span><h1>校園運動會補水計畫</h1><p>你是運動會籌備組成員。用往年記錄預測今年的用水量，為籌備組寫一張備水建議單。</p><div class="actions"><button class="plain" id="open-intro" type="button">播放開場動畫</button></div></div>
+      <div class="hero-info"><span class="tag">小學 5–6 年級 · 預測模型</span><h1 data-course-question="linreg">AI 怎樣用過去的記錄預測明天？</h1><p>你是運動會籌備組成員。用往年記錄預測今年的用水量，為籌備組寫一張備水建議單。</p><div class="actions"><button class="plain" id="open-intro" type="button">播放開場動畫</button></div></div>
       <img src="./desktop-mascot-refined.png" alt="">
     </section>
     <nav class="steps sports-steps" aria-label="學習步驟">
-      <button class="step" type="button" data-sports-step="observe" aria-controls="observe" aria-current="step"><span aria-hidden="true">1</span>觀察數據</button>
-      <button class="step" type="button" data-sports-step="compare" aria-controls="compare"><span aria-hidden="true">2</span>比較預測方案</button>
-      <button class="step" type="button" data-sports-step="validate" aria-controls="validate"><span aria-hidden="true">3</span>驗證預測</button>
-      <button class="step" type="button" data-sports-step="recommend" aria-controls="recommend"><span aria-hidden="true">4</span>備水建議單</button>
-      <button class="step" type="button" data-sports-step="trust" aria-controls="trust"><span aria-hidden="true">5</span>AI 的預測可信嗎？</button>
+      <a class="step" href="#observe" aria-current="step"><span aria-hidden="true">1</span>觀察數據</a>
+      <a class="step" href="#compare"><span aria-hidden="true">2</span>比較預測方案</a>
+      <a class="step" href="#validate"><span aria-hidden="true">3</span>驗證預測</a>
+      <a class="step" href="#recommend"><span aria-hidden="true">4</span>備水建議單</a>
+      <a class="step" href="#trust"><span aria-hidden="true">5</span>AI 的預測可信嗎？</a>
     </nav>
     <div class="sports-panels">
     <section class="stage sports-stage" id="observe" aria-labelledby="observe-title">
@@ -63,9 +67,8 @@
           <div class="panel observation"><p>兩場 24℃ 的運動會各用了多少水？想一想，除了氣溫，參賽人數和比賽時長會怎麼影響用水量？</p></div>
         </div>
       </div>
-      <div class="actions"><button class="primary" type="button" data-sports-next="compare">繼續比較預測方案</button></div>
     </section>
-    <section class="stage sports-stage" id="compare" aria-labelledby="compare-title" hidden>
+    <section class="stage sports-stage" id="compare" aria-labelledby="compare-title">
       <h2 id="compare-title" tabindex="-1">2. 選出較接近實際的預測</h2>
       <p>看看預測和實際用水量相差多少。例如 24℃、實際用水 119 公升那場，A 方案預測 124 公升，多估了 5 公升。把七場相差的公升數加起來，再除以 7，四捨五入到小數點後一位。</p>
       <form id="compare-form" class="panel sports-form">
@@ -74,50 +77,42 @@
         <div class="actions"><button class="primary">核對答案</button></div>
         <p class="status" id="compare-status" role="status" hidden></p>
       </form>
-      <div class="actions"><button class="primary" type="button" data-sports-next="validate" id="next-validate" hidden>繼續驗證預測</button></div>
     </section>
-    <section class="stage sports-stage" id="validate" aria-labelledby="validate-title" hidden>
+    <section class="stage sports-stage" id="validate" aria-labelledby="validate-title">
       <h2 id="validate-title" tabindex="-1">3. 用新記錄驗證預測</h2>
+      <p data-en="A separate sports day was held at 27°C. Use your chosen line to predict how much water was needed, then compare it with the actual amount.">另有一場運動會在 27℃ 舉行。用所選的預測線估計用水量，再與這場的實際記錄比較。</p>
       <p id="validation-locked">先選好預測方案，才能揭曉這場運動會的實際用水量。</p>
-      <div id="validation-body" hidden>
-        <p>這場運動會沒有用來選方案。當天是 27℃，實際用水 151 公升。A 方案在 26℃ 和 28℃ 分別預測 136 和 148 公升。用中間值估計 27℃ 的用水量。</p>
-        <form id="validate-form" class="panel sports-form">
-          <div class="answer-grid"><label>預測用水量（公升）<input name="prediction" type="number" min="0" required></label><label>預測相差多少（公升）<input name="error" type="number" min="0" required></label></div>
-          <div class="actions"><button class="primary">核對驗證結果</button></div><p class="status" id="validate-status" role="status" hidden></p>
-        </form>
-        <div class="actions"><button class="primary" type="button" data-sports-next="recommend" id="next-recommend" hidden>繼續填寫備水建議單</button></div>
-      </div>
+      <p id="validation-record" hidden>這場運動會沒有用來選方案。當天是 27℃，實際用水 151 公升。A 方案在 26℃ 和 28℃ 分別預測 136 和 148 公升。用中間值估計 27℃ 的用水量。</p>
+      <form id="validate-form" class="panel sports-form">
+        <div class="answer-grid"><label>預測用水量（公升）<input name="prediction" type="number" min="0" required></label><label>預測相差多少（公升）<input name="error" type="number" min="0" required></label></div>
+        <div class="actions"><button class="primary" disabled>核對驗證結果</button></div><p class="status" id="validate-status" role="status" hidden></p>
+      </form>
     </section>
-    <section class="stage sports-stage" id="recommend" aria-labelledby="recommend-title" hidden>
+    <section class="stage sports-stage" id="recommend" aria-labelledby="recommend-title">
       <h2 id="recommend-title" tabindex="-1">4. 提交備水建議單</h2>
+      <p data-en="This year’s forecast is 29°C, with a chance of 34°C. Use your chosen line to predict water use in each case. Which temperature lies within the recorded range of 20–30°C?">今年預計 29℃，也可能升到 34℃。用所選方案預測這兩種情況，再想想哪個溫度在往年記錄的 20–30℃ 範圍內。</p>
       <p id="recommend-locked">先驗證模型預測，再用它來做備水決定。</p>
-      <div id="recommend-body" hidden>
-        <p>今年預計 29℃，也可能升到 34℃。用 A 方案預測這兩種情況，再想想哪個溫度在往年記錄的 20–30℃ 範圍內。</p>
-        <form id="recommend-form" class="panel sports-form">
-          <div class="answer-grid"><label>29℃ 預測用水量（公升）<input name="inside" type="number" min="0" required></label><label>34℃ 預測用水量（公升）<input name="outside" type="number" min="0" required></label><label>29℃ 建議備水量（公升）<input name="stock" type="number" min="1" required></label></div>
-          <label>選擇預測方案及預留理由<textarea name="reason" required maxlength="500" placeholder="哪種方案較合適？你準備預留多少水？為什麼？"></textarea></label>
-          <label>34℃ 時，你對這次預測有多大把握？<textarea name="confidence" required maxlength="500" placeholder="比較 29℃ 和 34℃，說明你的判斷。"></textarea></label>
-          <div class="actions"><button class="primary">提交建議單</button></div><p class="status" id="recommend-status" role="status" hidden></p>
-        </form>
-        <article class="finish sports-sheet" id="sheet" hidden aria-labelledby="sheet-title">
-          <h3 id="sheet-title">我的備水建議單</h3><p id="sheet-values"></p>
-          <dl><dt>選擇預測方案及預留理由</dt><dd id="sheet-reason" data-user-content></dd><dt>對 34℃ 的預測把握</dt><dd id="sheet-confidence" data-user-content></dd></dl>
-        </article>
-        <div class="actions"><button class="primary" type="button" data-sports-next="trust" id="next-trust" hidden>檢查 AI 的預測</button></div>
-      </div>
+      <form id="recommend-form" class="panel sports-form">
+        <div class="answer-grid"><label>29℃ 預測用水量（公升）<input name="inside" type="number" min="0" required></label><label>34℃ 預測用水量（公升）<input name="outside" type="number" min="0" required></label><label>29℃ 建議備水量（公升）<input name="stock" type="number" min="1" required></label></div>
+        <label>選擇預測方案及預留理由<textarea name="reason" required maxlength="500" placeholder="哪種方案較合適？你準備預留多少水？為什麼？"></textarea></label>
+        <label>34℃ 時，你對這次預測有多大把握？<textarea name="confidence" required maxlength="500" placeholder="比較 29℃ 和 34℃，說明你的判斷。"></textarea></label>
+        <div class="actions"><button class="primary" disabled>提交建議單</button></div><p class="status" id="recommend-status" role="status" hidden></p>
+      </form>
+      <article class="finish sports-sheet" id="sheet" hidden aria-labelledby="sheet-title">
+        <h3 id="sheet-title">我的備水建議單</h3><p id="sheet-values"></p>
+        <dl><dt>選擇預測方案及預留理由</dt><dd id="sheet-reason" data-user-content></dd><dt>對 34℃ 的預測把握</dt><dd id="sheet-confidence" data-user-content></dd></dl>
+      </article>
     </section>
-    <section class="stage sports-stage" id="trust" aria-labelledby="trust-title" hidden>
+    <section class="stage sports-stage" id="trust" aria-labelledby="trust-title">
       <h2 id="trust-title" tabindex="-1">5. AI 的預測可信嗎？</h2>
+      <p>過往記錄的氣溫是 20–30℃。今年預計 29℃，但有可能升到 34℃。當實際情況和過往不同，應該怎樣使用模型給出的數字？</p>
       <p id="trust-locked">先提交備水建議單，再想一想哪些預測值得採用。</p>
-      <div id="trust-body" hidden>
-        <p>過往記錄的氣溫是 20–30℃。今年預計 29℃，但有可能升到 34℃。當實際情況和過往不同，應該怎樣使用模型給出的數字？</p>
-        <form id="trust-form" class="panel sports-form">
-          <label>哪個預測比較有把握？<select name="choice" required><option value="">請選擇</option><option value="29">29℃ 的預測</option><option value="34">34℃ 的預測</option><option value="same">兩個預測一樣有把握</option></select></label>
-          <label>還需要查哪些資料？<textarea name="evidence" maxlength="500" required data-user-content></textarea></label>
-          <div class="actions"><button class="primary">完成課程</button></div><p class="status" id="trust-status" role="status" hidden></p>
-        </form>
-        <div class="actions" id="finish-actions" hidden><a class="primary" href="./DeepLearning101-桌面三页预览.html?grade=56&amp;courseResult=linreg-56#me">查看我的知識地圖</a></div>
-      </div>
+      <form id="trust-form" class="panel sports-form">
+        <label>哪個預測比較有把握？<select name="choice" required><option value="">請選擇</option><option value="29">29℃ 的預測</option><option value="34">34℃ 的預測</option><option value="same">兩個預測一樣有把握</option></select></label>
+        <label>還需要查哪些資料？<textarea name="evidence" maxlength="500" required data-user-content></textarea></label>
+        <div class="actions"><button class="primary" disabled>完成課程</button></div><p class="status" id="trust-status" role="status" hidden></p>
+      </form>
+      <div class="actions" id="finish-actions" hidden><a class="primary" href="./DeepLearning101-桌面三页预览.html?grade=56&amp;courseResult=linreg-56#me">查看我的知識地圖</a></div>
     </section>
     </div>
   </main>

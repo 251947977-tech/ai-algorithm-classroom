@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>元模型AI探究課 · 預測模型：雪糕店備貨</title>
+  <title>AI 怎樣用過去的記錄預測明天？ · 小三至小四學生課件</title>
   <link rel="stylesheet" href="./linreg-classroom.css">
-  <link rel="stylesheet" href="./platform-mark.css">
+  <script defer src="./course-topics.js"></script>
   <script defer src="./linreg-classroom-data.js"></script>
   <script defer src="./linreg-student.js"></script>
-<link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script></head>
+<link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script>  <link rel="stylesheet" href="./platform-mark.css">
+</head>
 <body>
   <dialog id="shop-intro" class="shop-intro" aria-labelledby="intro-title">
-    <div class="intro-heading"><h2 id="intro-title">雪糕店的小參謀</h2><button class="plain" id="skip-intro" type="button">跳過動畫</button></div>
+    <div class="intro-heading"><h2 id="intro-title" data-course-question="linreg">AI 怎樣用過去的記錄預測明天？</h2><button class="plain" id="skip-intro" type="button">跳過動畫</button></div>
     <div class="intro-scene" id="intro-scene" data-beat="0">
       <div class="intro-camera" aria-hidden="true">
         <img class="intro-exterior" src="./ice-shop-outside.png" alt="">
@@ -31,15 +32,18 @@
       </div>
     </div>
   </dialog>
-  <header class="top"><div class="top-inner">
-    <a class="brand yuanhuan-brand" href="./index.html"><img class="yuanhuan-mark" src="./yuanhuan-icon.png" alt="元環智能"><span class="yuanhuan-title">元模型AI探究課</span></a>
-    <div class="platform-tools"><a id="back-course" href="./DeepLearning101-桌面三页预览.html#courses">返回課程</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
-  </div></header>
+  <header class="top platform-header">
+    <div class="platform-bar">
+      <a class="brand course-brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span><span data-en="Yuanmodel AI Inquiry Course">元模型 AI 探究課</span></a>
+      <nav class="platform-nav" aria-label="主導航"><a href="./DeepLearning101-桌面三页预览.html#home">首頁</a><a id="back-course" href="./DeepLearning101-桌面三页预览.html#courses" aria-current="location">課程</a><a href="./DeepLearning101-桌面三页预览.html#me">我的</a></nav>
+      <div class="platform-tools"><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
+    </div>
+  </header>
   <main class="shell">
     <section class="hero">
       <div class="hero-info">
         <span class="tag">預測模型 · 第 1 課時</span>
-        <h1>找到最會預測的那條線</h1>
+        <h1 data-course-question="linreg">AI 怎樣用過去的記錄預測明天？</h1>
         <p>明天有 30℃，店長該準備多少杯雪糕？來當小店參謀，用過去 7 天的記錄幫店長出主意！</p>
       </div>
       <img src="./desktop-mascot-refined.png" alt="">

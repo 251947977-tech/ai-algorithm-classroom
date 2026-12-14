@@ -25,42 +25,44 @@ function feedback(id,text,success=false) {
   status.dataset.success = String(success);
   status.hidden = false;
 }
-const stepBar = document.querySelector('.sports-steps');
-const stepButtons = [...stepBar.querySelectorAll('[data-sports-step]')];
-const stepIds = stepButtons.map(button=>button.dataset.sportsStep);
+const stepLinks = [...document.querySelectorAll('.sports-steps a')];
+const stages = stepLinks.map(link=>get(link.hash.slice(1)));
+const header = document.querySelector('.platform-header');
 function updateSteps() {
   const done = [state.observed || state.compared,state.compared,state.validated,state.sheet,state.reflection];
-  stepButtons.forEach((button,index)=>{
-    button.dataset.done = String(Boolean(done[index]));
-    if(button.dataset.sportsStep===state.step)button.setAttribute('aria-current','step');
-    else button.removeAttribute('aria-current');
-  });
-  get('next-validate').hidden = !state.compared;
-  get('next-recommend').hidden = !state.validated;
-  get('next-trust').hidden = !state.sheet;
-}
-function showStep(id, focus=false) {
-  if(!stepIds.includes(id))id='observe';
-  state.step = id;
-  for(const step of stepIds)get(step).hidden = step!==id;
-  updateSteps();
-  if(focus) {
-    if(location.hash && location.hash!=='#'+id) {
-      try { history.replaceState(null,'','#'+id); } catch {}
-    }
-    get(id+'-title').focus({preventScroll:true});
-    stepBar.scrollIntoView({block:'nearest'});
+  stepLinks.forEach((link,index)=>{ link.dataset.done = String(Boolean(done[index])); });
+  get('validation-record').hidden = !state.compared;
+  for(const [form,note,ready] of [
+    [validate,'validation-locked',state.compared],
+    [recommend,'recommend-locked',state.validated],
+    [trust,'trust-locked',state.sheet]
+  ]) {
+    form.querySelector('button').disabled = !ready;
+    get(note).hidden = Boolean(ready);
   }
-  save();
 }
-for(const button of stepButtons)button.addEventListener('click',()=>showStep(button.dataset.sportsStep,true));
-for(const button of document.querySelectorAll('[data-sports-next]')) {
-  button.addEventListener('click',()=>{
-    if(button.dataset.sportsNext==='compare')state.observed=true;
-    showStep(button.dataset.sportsNext,true);
-  });
+function focusStep(id) {
+  const stage = stages.find(section=>section.id===id) || stages[0];
+  stage.querySelector('h2').focus({preventScroll:true});
+  stage.scrollIntoView({block:'start'});
 }
-window.addEventListener('hashchange',()=>showStep(location.hash.slice(1)));
+function trackReadingPosition() {
+  if(intro.open) return;
+  const boundary = header.offsetHeight + 16;
+  let current = stages[0];
+  for(const stage of stages) {
+    if(stage.getBoundingClientRect().top <= boundary) current = stage;
+  }
+  if(Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) current = stages.at(-1);
+  for(const link of stepLinks) {
+    if(link.hash === '#'+current.id) link.setAttribute('aria-current','step');
+    else link.removeAttribute('aria-current');
+  }
+  if(current.id !== state.step) {
+    state.step = current.id;
+    save();
+  }
+}
 function insertRecords() {
   for (const [x,actual] of sportsRecords) {
     const row = get('sports-data').insertRow();
@@ -119,10 +121,6 @@ insertRecords();
 drawChart();
 for (const id of ['show-line-a','show-line-b']) get(id).addEventListener('change',drawChart);
 
-function unlock(validation, next) {
-  get(validation+'-locked').hidden = true;
-  get(next+'-body').hidden = false;
-}
 function showSheet(sheet) {
   get('sheet-values').textContent = '29℃ 預測 '+sheet.inside+' 公升 · 建議準備 '+sheet.stock+' 公升 · 34℃ 預測 '+sheet.outside+' 公升';
   get('sheet-reason').textContent = sheet.reason;
@@ -144,11 +142,11 @@ compare.addEventListener('submit',event=>{
   state.compared = true;
   save();
   feedback('compare-status','正確。A 方案的預測平均與實際相差較少。',true);
-  unlock('validation','validation');
   updateSteps();
 });
 validate.addEventListener('submit',event=>{
   event.preventDefault();
+  if (!state.compared) return;
   if (Number(validate.elements.prediction.value)!==heldPrediction || Number(validate.elements.error.value)!==Math.abs(residual)) {
     feedback('validate-status','試試取 26℃ 和 28℃ 預測值的中間值，再比較和實際的 151 公升差多少。');
     return;
@@ -156,11 +154,11 @@ validate.addEventListener('submit',event=>{
   state.validated = true;
   save();
   feedback('validate-status','正確。這場少估了 9 公升，比過往記錄中的平均差距大。',true);
-  unlock('recommend','recommend');
   updateSteps();
 });
 recommend.addEventListener('submit',event=>{
   event.preventDefault();
+  if (!state.validated) return;
   const sheet = Object.fromEntries(new FormData(recommend));
   if (Number(sheet.inside)!==expectedPrediction || Number(sheet.outside)!==hotPrediction) {
     feedback('recommend-status','再核對 29℃ 和 34℃ 時的預測用水量。A 方案每升高 1℃ 增加 6 公升。');
@@ -180,11 +178,11 @@ recommend.addEventListener('submit',event=>{
   const saved = save();
   showSheet(sheet);
   feedback('recommend-status',saved?'建議單已保存在這個瀏覽器。':'建議單已顯示。此瀏覽器無法保存，請先複製你的建議。',true);
-  unlock('trust','trust');
   updateSteps();
 });
 trust.addEventListener('submit',event=>{
   event.preventDefault();
+  if (!state.sheet) return;
   const {choice,evidence} = Object.fromEntries(new FormData(trust));
   if(choice!=='29') {
     feedback('trust-status','先想想，哪個溫度在過往 20–30℃ 的記錄範圍內？');
@@ -205,17 +203,14 @@ if (state.compared) {
   compare.elements.a.value = meanA;
   compare.elements.b.value = meanB;
   compare.elements.line.value = 'A';
-  unlock('validation','validation');
 }
 if (state.validated) {
   validate.elements.prediction.value = heldPrediction;
   validate.elements.error.value = Math.abs(residual);
-  unlock('recommend','recommend');
 }
 if (state.sheet && typeof state.sheet.reason==='string' && typeof state.sheet.confidence==='string') {
   for (const field of ['inside','outside','stock','reason','confidence']) recommend.elements[field].value = state.sheet[field];
   showSheet(state.sheet);
-  unlock('trust','trust');
 }
 if (state.reflection) {
   trust.elements.choice.value = '29';
@@ -260,12 +255,12 @@ function playIntro() {
 }
 function closeIntro() {
   intro.close();
-  showStep('observe',true);
+  focusStep('observe');
 }
 get('open-intro').addEventListener('click',playIntro);
 get('skip-intro').addEventListener('click',()=>{
   intro.close();
-  showStep(state.step,true);
+  focusStep(state.step === 'formulas' ? 'trust' : state.step);
 });
 get('enter-prediction').addEventListener('click',closeIntro);
 get('next-intro').addEventListener('click',()=>showBeat(beat+1));
@@ -273,7 +268,15 @@ get('replay-intro').addEventListener('click',()=>{
   showBeat(0);
   get('next-intro').focus();
 });
-const requestedStep = location.hash.slice(1) || state.step;
-const initialStep = requestedStep==='formulas' ? 'trust' : requestedStep;
-showStep(initialStep);
+updateSteps();
+new ResizeObserver(()=>{
+  document.documentElement.style.setProperty('--sports-header-height',header.offsetHeight+'px');
+  trackReadingPosition();
+}).observe(header);
+window.addEventListener('scroll',trackReadingPosition,{passive:true});
+function followLegacyLink() {
+  if(location.hash === '#formulas') focusStep('trust');
+}
+window.addEventListener('hashchange',followLegacyLink);
+window.addEventListener('load',followLegacyLink);
 if (!location.hash) playIntro();

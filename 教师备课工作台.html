@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>元模型AI探究課 · 教師備課工作台</title>
+  <title>元模型 AI 探究課 · 教師備課工作台</title>
   <link rel="stylesheet" href="./linreg-classroom.css">
-  <link rel="stylesheet" href="./platform-mark.css">
   <style>
     .top{position:sticky;top:0;z-index:2;background:linear-gradient(110deg,#edf8ffd9,#f0edffee);backdrop-filter:blur(14px);box-shadow:0 3px 16px #43649920}
     .top-inner,.desk-shell{width:min(100%,calc(1680px + 2 * clamp(16px,3.4vw,68px)));padding-inline:clamp(16px,3.4vw,68px)}
@@ -30,21 +29,25 @@
     .prep-save-status{font-size:14px}
     @media(max-width:730px){.top-inner{grid-template-columns:1fr auto;padding-block:8px}.desk-nav{grid-column:1/-1;grid-row:2}.prep-grid,.prep-course-list{grid-template-columns:1fr}}
   </style>
-<link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script></head>
+<link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script>  <link rel="stylesheet" href="./platform-mark.css">
+</head>
 <body>
-  <header class="top"><div class="top-inner">
-    <a class="brand yuanhuan-brand" href="./index.html"><img class="yuanhuan-mark" src="./yuanhuan-icon.png" alt="元環智能"><span class="yuanhuan-title">元模型AI探究課</span></a>
-    <nav class="desk-nav" aria-label="備課工作台">
+  <header class="top platform-header">
+    <div class="platform-bar">
+      <a class="brand course-brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span><span data-en="Yuanmodel AI Inquiry Course">元模型 AI 探究課</span></a>
+      <nav class="platform-nav desk-nav" aria-label="備課工作台">
       <a href="#prep-34" aria-current="page">3–4 年級備課</a><a href="#prep-56">5–6 年級備課</a><a href="#notes">備課筆記</a>
     </nav>
-    <div class="platform-tools"><a class="top-guide" href="./DeepLearning101-桌面三页预览.html">學生端</a><a class="top-guide" href="https://www.deeplearning101.ai/guide">AI 學習嚮導</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
-  </div></header>
+      <div class="platform-tools"><a class="top-guide" href="./DeepLearning101-桌面三页预览.html">學生端</a><a class="top-guide" href="https://www.deeplearning101.ai/guide">AI 學習嚮導</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
+    </div>
+  </header>
   <main class="desk-shell">
     <section id="desk-prep" aria-labelledby="desk-prep-title">
       <header class="desk-head"><h1 id="desk-prep-title">3–4 年級備課</h1><p id="course-summary">四個主題，每週一課。</p></header>
       <div class="prep-course-list" id="teacher-courses">
         <article class="card prep-course" data-ready="true">
           <span class="tag">第 1 週 · 從數據到預測</span><h2>預測模型</h2>
+          <p data-course-question="linreg"></p>
           <p id="prep-duration">教案可用 · 40–45 分鐘</p>
           <div class="actions"><a class="primary" id="prep-plan" href="./线性回归-教师端.html">打開教師教案</a><a class="plain desk-btn" id="prep-preview" href="./线性回归-学生端.html" target="_blank" rel="noopener">預覽學生課件</a></div>
         </article>
@@ -75,19 +78,14 @@
       </div>
     </section>
   </main>
+  <script src="./course-topics.js"></script>
   <script>
-    const otherCourses = [
-      ['模型的預測評估','從數據到預測'],
-      ['模型的訓練與優化','模型怎麼學習'],
-      ['模型的學習步幅','模型怎麼學習'],
-      ['模型的泛化能力','讓模型學得更穩'],
-      ['模型訓練的穩定性','讓模型學得更穩'],
-      ['課時待定','進階主題'],
-      ['課時待定','進階主題']
-    ];
-    document.getElementById('teacher-courses').insertAdjacentHTML('beforeend',otherCourses.map(([name,theme],i)=>`
+    const themesByFortnight = ['從數據到預測','模型怎麼學習','讓模型學得更穩','進階主題'];
+    const otherCourses = [...courseTopics.slice(1), {name:'課時待定'}, {name:'課時待定'}];
+    document.getElementById('teacher-courses').insertAdjacentHTML('beforeend',otherCourses.map((course,i)=>`
       <article class="card prep-course">
-        <span class="tag">第 ${i+2} 週 · ${theme}</span><h2>${name}</h2>
+        <span class="tag">第 ${i+2} 週 · ${themesByFortnight[Math.floor((i+1)/2)]}</span><h2>${course.name}</h2>
+        ${course.question ? '<p>'+course.question+'</p>' : ''}
         <p>規劃中</p>
       </article>`).join(''));
     const legacyGrade = new URLSearchParams(location.search).get('grade');
