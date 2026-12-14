@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf6ff">
   <title>元模型AI探究課</title>
-  <meta name="description" content="跟着機器人走進兩節小學 AI 探究課。試做雪糕店備貨及運動會備水任務，或查看配套教案。">
-  <link rel="stylesheet" href="./course-intro.css?v=hero-full-scene">
+  <meta name="description" content="香港小三至小六 AI 探究課。從雪糕店備貨及運動會備水認識數據與預測，查看分齡學習重點、課程參考和教師資源。">
+  <link rel="stylesheet" href="./course-intro.css?v=curriculum-guide">
   <link rel="stylesheet" href="./platform-language.css">
   <script defer src="./platform-language.js"></script>
 </head>
@@ -18,6 +18,7 @@
       <nav class="landing-nav" aria-label="頁面導覽">
         <a href="#samples" data-en="Sample lessons">示範課</a>
         <a href="#curriculum" data-en="How children learn">學習路線</a>
+        <a href="#alignment" data-en="Curriculum links">課程連結</a>
         <a href="#teachers" data-en="For teachers">教師資源</a>
       </nav>
       <div class="platform-tools">
@@ -46,7 +47,7 @@
     <section id="samples" class="frame lesson-section" aria-labelledby="sample-title">
       <header class="section-heading">
         <h2 id="sample-title" data-en="Two sample lessons">兩節示範課</h2>
-        <p data-en="Choose a task and try it without signing in. Both lessons explore how AI uses records to make predictions.">選一個任務，無須登入即可體驗。兩節課都從「AI 怎樣用記錄做預測？」出發。</p>
+        <p data-en="Try either lesson without signing in. Both 40-minute lessons ask how a model uses past records to make a prediction, with activities suited to different year groups.">兩節各 40 分鐘的示範課，從「模型怎樣用過往記錄做預測？」出發，按年級安排不同的探究任務。無須登入即可體驗。</p>
       </header>
       <div class="lesson-grid">
         <article class="lesson-card ice-card">
@@ -56,8 +57,8 @@
           </div>
           <div class="lesson-body">
             <h3 data-en="Stocking an Ice-Cream Shop">雪糕店備貨</h3>
-            <p data-en="Predict tomorrow’s sales, check seven days of records, adjust the prediction, and advise the shopkeeper.">先猜明天能賣多少杯，再翻看七天的記錄，調整預測，給店長提建議。</p>
-            <p class="takeaway" data-en="Primary 3 learns what AI predictions are used for. Primary 4 explains the evidence behind a judgement.">小三認識 AI 預測的用途。小四能說出自己的判斷依據。</p>
+            <p data-en="Guess tomorrow’s sales, read seven days of simulated temperature and sales records, and compare which line is closer to the points overall.">先猜明天能賣多少杯，再讀七天的模擬氣溫和銷量記錄，比較哪條預測線整體較貼近數據點。</p>
+            <p class="takeaway"><strong data-en="Student work">學習成果</strong><span data-en="A stock-planning record sheet showing the initial guess, the revised recommendation, and the evidence behind it.">一張備貨記錄單，寫下第一次猜測、修訂後的備貨量及所用的資料依據。</span></p>
             <div class="sample-links"><a class="action primary" href="./线性回归-学生端.html" data-en="Try the lesson">體驗樣課</a><a class="action secondary" href="./线性回归-教师端.html" data-en="View lesson plan">查看教案</a></div>
           </div>
         </article>
@@ -68,8 +69,8 @@
           </div>
           <div class="lesson-body">
             <h3 data-en="Planning Water for Sports Day">運動會備水</h3>
-            <p data-en="Compare two predictions, test them with a new sports-day record, and write a water-supply recommendation.">比較兩種預測方案，用一場未看過的運動會記錄檢驗，寫出備水建議。</p>
-            <p class="takeaway" data-en="Primary 5 practises testing predictions. Primary 6 explains the limits of a prediction and why a reserve is needed.">小五學會驗證預測。小六能說明預測的局限和預留用水的理由。</p>
+            <p data-en="Compare two prediction lines on the same simulated data by calculating their mean absolute errors. Then test the chosen line against a sports-day record held back until after the comparison.">用同一批模擬記錄計算兩條線的平均絕對誤差，再揭曉一場留作驗證的運動會記錄，檢查所選的預測線。</p>
+            <p class="takeaway"><strong data-en="Student work">學習成果</strong><span data-en="A water-supply recommendation with the model’s prediction, the proposed amount, reasons for keeping a reserve, and confidence beyond the range of past records.">一張備水建議單，交代模型預測、建議備水量、預留理由，以及超出以往記錄範圍時有多大把握。</span></p>
             <div class="sample-links"><a class="action primary" href="./线性回归-学生端-5-6年级.html" data-en="Try the lesson">體驗樣課</a><a class="action secondary" href="./线性回归-教师端-5-6年级.html" data-en="View lesson plan">查看教案</a></div>
           </div>
         </article>
@@ -80,14 +81,57 @@
       <div class="frame">
         <header class="section-heading">
           <h2 id="curriculum-title" data-en="Four questions to explore">跟着四個問題探索 AI</h2>
-          <p data-en="Children start with a guess, test it, explain the evidence, and then discover how AI learns.">每節課從一個生活問題出發。孩子先猜、再試、說出依據，最後理解 AI 怎樣學習。</p>
+          <p data-en="Begin with a real-life decision. Make a guess, try a model, check the result, and revise the recommendation using evidence.">從一個生活決定出發。學生先自己猜，再試用模型、核對結果，最後用證據修訂建議。</p>
         </header>
         <ul class="route-grid">
-          <li><span class="route-icon route-predict" aria-hidden="true"></span><h3 data-en="How does AI use records to make predictions?">AI 怎樣從記錄做出預測？</h3></li>
-          <li><span class="route-icon route-improve" aria-hidden="true"></span><h3 data-en="How does it improve with feedback?">AI 怎樣根據回饋改進？</h3></li>
-          <li><span class="route-icon route-test" aria-hidden="true"></span><h3 data-en="How well does it predict in new situations?">遇到新情況還能預測得準嗎？</h3></li>
-          <li><span class="route-icon route-apply" aria-hidden="true"></span><h3 data-en="How can predictions help solve an everyday problem?">怎樣用預測解決實際問題？</h3></li>
+          <li><span class="route-icon route-predict" aria-hidden="true"></span><h3 data-en="What do the records show?">記錄有甚麼規律？</h3><p data-en="Read the chart and describe how temperature may be related to sales or water use.">讀圖找規律，說出氣溫和銷量或用水量可能有甚麼關係。</p></li>
+          <li><span class="route-icon route-improve" aria-hidden="true"></span><h3 data-en="Which line fits better?">哪條預測線較合適？</h3><p data-en="Compare both lines on the same records and explain how far each prediction is from the observed values.">用同一批記錄比較兩條線，說明預測值與實際值相差多少。</p></li>
+          <li><span class="route-icon route-test" aria-hidden="true"></span><h3 data-en="Does it hold up on a new record?">遇到新記錄還準嗎？</h3><p data-en="Check a simulated outcome or a held-back record. Discuss what other factors could explain the difference.">對照模擬結果或留起的新記錄，討論還有哪些因素可能造成差距。</p></li>
+          <li><span class="route-icon route-apply" aria-hidden="true"></span><h3 data-en="What would you recommend?">最後應怎樣決定？</h3><p data-en="Make a recommendation, explain the evidence, and say what you would check before relying on the prediction.">提出自己的建議，說出證據，以及採用預測前還需要查證甚麼。</p></li>
         </ul>
+      </div>
+    </section>
+
+    <section id="alignment" class="frame curriculum-section" aria-labelledby="alignment-title">
+      <header class="section-heading">
+        <h2 id="alignment-title" data-en="Links to the Hong Kong curriculum">香港課程連結</h2>
+        <p data-en="The lessons draw on the Information and Innovation Technology Curriculum Framework for Primary Schools (Draft). They bring the Blueprint for Digital Education Development’s AI literacy and cross-curricular goals into everyday tasks.">課程參考《小學資訊與創新科技課程框架（擬定稿）》的「人工智能初探」。兩節示範課以生活任務實踐《中小學數字教育發展藍圖》的人工智能素養及「人工智能＋課程」方向。</p>
+      </header>
+      <div class="literacy-grid">
+        <article class="literacy-card">
+          <h3 data-en="Learn about AI">學習人工智能</h3>
+          <p data-en="Trace the process from data input through model processing to a prediction. Explain why a change in the data can affect the prediction.">從數據輸入、模型處理到輸出預測，理解模型如何利用過往記錄，以及資料改變如何影響結果。</p>
+        </article>
+        <article class="literacy-card">
+          <h3 data-en="Apply AI">應用人工智能</h3>
+          <p data-en="Use charts and predictions to help solve a real-life problem. Discuss the evidence with classmates and explain the group’s recommendation.">借助圖表和預測解決生活問題，與同學比較依據，說清楚小組為甚麼這樣建議。</p>
+        </article>
+        <article class="literacy-card">
+          <h3 data-en="Use AI with care">慎用人工智能</h3>
+          <p data-en="Check predictions against new evidence. Protect personal data when working with records and use human judgement to make the final decision.">用新資料查證結果，使用記錄時保護個人資料，並由人綜合證據作最後決定。</p>
+        </article>
+      </div>
+
+      <div class="grade-map" aria-labelledby="grade-map-title">
+        <h3 id="grade-map-title" data-en="Learning focus by year group">各年級學習重點</h3>
+        <dl>
+          <div>
+            <dt><span data-en="Primary 3">小三</span><span class="focus-code">AI-B2</span></dt>
+            <dd data-en="Recognise prediction as one use of AI. Explain how estimating sales can help the shopkeeper prepare stock.">認識預測是 AI 的一種用途，能說出估計銷量怎樣幫助店長備貨。</dd>
+          </div>
+          <div>
+            <dt><span data-en="Primary 4">小四</span><span class="focus-code">AI-E1</span></dt>
+            <dd data-en="Connect using past experience to learning from data. Support a stock recommendation with a pattern in the records.">從「憑經驗作判斷」連結到模型從數據找規律，能用記錄解釋備貨建議。</dd>
+          </div>
+          <div>
+            <dt><span data-en="Primary 5">小五</span><span class="focus-code">AI-E2</span></dt>
+            <dd data-en="Explore part of the model training and testing process by comparing lines on past records and checking the selected line on a separate record.">用過往數據比較預測線，再用一筆獨立記錄檢驗所選方案，體驗模型訓練和測試的部分流程。</dd>
+          </div>
+          <div>
+            <dt><span data-en="Primary 6">小六</span><span class="focus-code">AI-G1 · AI-G2</span></dt>
+            <dd data-en="Identify why predictions can be wrong, explain the uncertainty beyond the range of the records, and justify a water reserve.">指出預測可能出錯的原因，說明超出記錄範圍時的把握，並提出有依據的備水餘量。</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -96,22 +140,61 @@
       <div class="approach-copy">
         <h2 id="approach-title" data-en="Yuanhuan’s approach to education">元環的教育理念</h2>
         <p data-en="Yuanhuan Intelligence turns questions from AI model research into hands-on classroom tasks. Children learn how AI learns, when it can help, and when they should check the answer themselves.">元環智能把研究 AI 模型時遇到的問題拆成孩子可以親手嘗試的課堂任務。我們希望孩子從小理解 AI 怎樣學習，懂得甚麼時候可以借助它，甚麼時候需要自己再查一查。</p>
-        <h3 data-en="Skills children can use beyond the classroom">孩子將來用得上的能力</h3>
-        <p data-en="When AI gives an answer, children can ask what it is based on and what it missed. In science, group work, and everyday decisions, they can use evidence, explain their choices, and revise them after feedback.">將來面對 AI 給出的答案，孩子能追問它依據甚麼、還漏了甚麼。在科學探究、小組合作和日常決策中，他們也能用證據作判斷、解釋自己的選擇，再聽取回饋作出修正。</p>
+        <h3 data-en="Ideas for other subjects">跨科延伸活動</h3>
+        <dl class="subject-list">
+          <div><dt data-en="Mathematics">數學</dt><dd data-en="Read and plot points, compare distances, and use averages to judge how closely each model fits the records.">讀圖、標點和比較差距，再用平均值判斷兩種方案哪一種整體較貼近記錄。</dd></div>
+          <div><dt data-en="Science and STEAM">科學與 STEAM</dt><dd data-en="Use the sports-day case to ask how participant numbers and event duration might affect water use, and decide what else to record.">從備水案例探究參賽人數、活動時長等因素，討論下次應多記錄哪些資料。</dd></div>
+          <div><dt data-en="Language">語文</dt><dd data-en="Explain a recommendation in writing or in a group presentation. Revise it after considering classmates’ questions.">以短文或小組匯報說明建議和證據，再根據同學的提問修訂。</dd></div>
+        </dl>
       </div>
     </section>
 
     <section id="teachers" class="teacher-section" aria-labelledby="teacher-title">
-      <div class="frame teacher-panel">
-        <div>
-          <h2 id="teacher-title" data-en="Ready-to-use teaching resources">可直接帶進課堂的教師資源</h2>
-          <p data-en="Teach the same theme at different levels with 40-minute lesson plans, a timer, printable student materials, and screen-free activities.">用同一個主題開展分齡教學。兩份教案各 40 分鐘，附課堂計時、可列印的學生材料和無屏幕活動。</p>
-          <div class="teacher-links">
-            <a class="action secondary" href="./线性回归-教师端.html" data-en="Primary 3–4 lesson plan">小三至小四教案</a>
-            <a class="action secondary" href="./线性回归-教师端-5-6年级.html" data-en="Primary 5–6 lesson plan">小五至小六教案</a>
+      <div class="frame">
+        <div class="teacher-panel">
+          <div>
+            <h2 id="teacher-title" data-en="Lesson plans and classroom materials">教師備課資源</h2>
+            <p data-en="Teach the same theme at different levels with 40-minute lesson plans, a timer, printable student materials, and screen-free activities.">用同一個主題開展分齡教學。兩份教案各 40 分鐘，附課堂計時、可列印的學生材料和無屏幕活動。</p>
+            <div class="teacher-links">
+              <a class="action secondary" href="./线性回归-教师端.html" data-en="Primary 3–4 lesson plan">小三至小四教案</a>
+              <a class="action secondary" href="./线性回归-教师端-5-6年级.html" data-en="Primary 5–6 lesson plan">小五至小六教案</a>
+            </div>
           </div>
+          <img src="./desktop-mascot-lesson.png" alt="" loading="lazy">
         </div>
-        <img src="./desktop-mascot-lesson.png" alt="" loading="lazy">
+        <div class="teacher-use" aria-labelledby="teacher-use-title">
+          <h3 id="teacher-use-title" data-en="What to look for during the lesson">如何觀察學生的學習</h3>
+          <dl>
+            <div>
+              <dt data-en="Before the activity">活動前</dt>
+              <dd data-en="Invite an individual guess, then choose the interactive lesson or the paper version. Use simulated records or remove identifying details from school data.">先請學生獨立猜測，再選用互動課件或紙本方案。使用模擬記錄，或先移除校本資料中可辨識個人的資訊。</dd>
+            </div>
+            <div>
+              <dt data-en="During the activity">活動中</dt>
+              <dd data-en="Listen for whether pupils explain what a point means, compare both lines using the same records, and say what changed after checking the result.">聽學生能否解釋每一點代表甚麼、是否用同一批記錄比較兩條線，以及查證後有甚麼發現。</dd>
+            </div>
+            <div>
+              <dt data-en="After the activity">活動後</dt>
+              <dd data-en="Use the stock record sheet or water recommendation to discuss pupils’ evidence and their understanding of the model’s limits. Give feedback on their reasoning.">用備貨記錄單或備水建議單檢視選擇依據及對模型局限的理解，針對學生的推理過程給予回饋。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="reference-section" aria-labelledby="reference-title">
+      <div class="frame">
+        <h2 id="reference-title" data-en="Curriculum references">課程參考文件</h2>
+        <ul class="reference-list">
+          <li>
+            <a href="https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/technology-edu/primary-iit/IIT_Curriculum_Framework.pdf" data-en="Information and Innovation Technology Curriculum Framework for Primary Schools (Draft)">《小學資訊與創新科技課程框架（擬定稿）》</a>
+            <p data-en="Curriculum Development Council, October 2026. See pp. 18–21 for the Preliminary Study of Artificial Intelligence strand, and sections 3 and 4 for learning, teaching and assessment.">課程發展議會，2026 年 10 月。參閱第 18–21 頁「人工智能初探」，以及第 3、4 章的學與教及評估建議。</p>
+          </li>
+          <li>
+            <a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/applicable-to-primary-secondary/it-in-edu/debp.html" data-en="Blueprint for Digital Education Development in Primary and Secondary Schools">《中小學數字教育發展藍圖》</a>
+            <p data-en="Education Bureau, 2026. See Supplement I for the AI Literacy Learning Framework and Supplement II for guidance on using AI in teaching and assessment.">教育局，2026 年。參閱附篇一《中小學人工智能素養學習架構》及附篇二《中小學應用人工智能教學指南》。</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
