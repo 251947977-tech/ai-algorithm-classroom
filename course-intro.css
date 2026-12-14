@@ -24,16 +24,29 @@ h3{font-size:clamp(1.25rem,2.1vw,1.85rem);letter-spacing:-.02em}
 .landing-nav a:hover{background:#fff}
 .sign-in{display:inline-flex;align-items:center;justify-content:center;min-height:37px;padding:5px 14px;border-radius:99px;color:#fff;background:var(--blue);text-decoration:none;font-weight:800;white-space:nowrap}
 .sign-in:hover{background:var(--blue-hover)}
-.course-hero{position:relative;isolation:isolate;overflow:hidden;background:#d5eafd}
-.hero-scene{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 49%}
-.course-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#dbefff00 91%,#e9f3ff55 100%)}
-.hero-frame{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1fr);align-items:center;min-height:clamp(575px,53vw,760px);padding-block:clamp(28px,5vw,78px)}
+.course-hero{
+  --hero-radius:clamp(20px,2.5vw,34px);
+  background:radial-gradient(ellipse at 15% 42%,#d5eaff,transparent 52%),
+    radial-gradient(ellipse at 90% 65%,#e6dfff,transparent 55%),linear-gradient(180deg,#ebf4ff,#f1f6ff);
+  border-bottom:1px solid #dbe8f9
+}
+.hero-frame{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:stretch;
+  gap:clamp(18px,2.2vw,30px);padding-block:clamp(28px,4.5vw,66px)
+}
+.hero-art{
+  display:grid;align-content:center;overflow:hidden;border:1px solid #ffffffeb;
+  border-radius:var(--hero-radius);background:linear-gradient(145deg,#d5e9ff,#e0dfff);box-shadow:0 18px 52px #344d6e24
+}
+.hero-scene{display:block;width:100%;height:auto}
 .hero-copy{
-  grid-column:2;padding:clamp(24px,4.2vw,64px);border:1px solid #ffffffed;border-radius:clamp(22px,3vw,42px);
-  background:linear-gradient(140deg,#fbfdfff7,#e3f2ffd9);box-shadow:0 28px 70px #22426644
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:clamp(24px,3.6vw,54px);border:1px solid #ffffffed;border-radius:var(--hero-radius);
+  background:radial-gradient(ellipse at 100% 100%,#e0dcfc,transparent 70%),linear-gradient(145deg,#fbfdff,#e5efff);
+  box-shadow:0 18px 52px #344d6e24
 }
 .audience,.year-label{display:inline-flex;align-items:center;min-height:29px;padding:.23rem .64rem;background:#e3efff;color:#224e85;border-radius:9px;font-weight:800;font-size:.88rem}
-.hero-copy h1{margin-top:13px;font-size:clamp(2.6rem,4.65vw,5rem);font-weight:900;letter-spacing:-.055em}
+.hero-copy h1{margin-top:13px;font-size:clamp(2.1rem,4.4vw,4.45rem);font-weight:900;letter-spacing:-.055em;text-wrap:balance}
 .hero-line{margin-top:14px;color:#274c80;font-size:clamp(1.13rem,2.2vw,1.65rem);font-weight:800;line-height:1.4}
 .hero-summary{margin-top:14px;max-width:49ch;font-size:clamp(1rem,1.33vw,1.17rem)}
 .hero-actions,.sample-links,.teacher-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -84,19 +97,17 @@ section[id]{scroll-margin-top:22px}
 @media(max-width:860px){
   .top-inner{grid-template-columns:1fr auto}
   .landing-nav{display:none}
-  .hero-frame{grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
+}
+@media(max-width:740px){
+  .hero-frame{width:min(560px,calc(100% - 32px));grid-template-columns:minmax(0,1fr);gap:16px;padding-block:20px 28px}
+  .hero-copy h1{font-size:clamp(2rem,8.3vw,3.12rem)}
+  .hero-actions{margin-top:18px}
 }
 @media(max-width:640px){
   .frame{width:calc(100% - 32px)}
   .top-inner{min-height:61px}
   .intro-mark{height:25px}
-  .course-hero{background:linear-gradient(180deg,#d9ecff,#e6f0ff 82%,#f3f8ff)}
-  .hero-scene{height:clamp(244px,72vw,370px);object-position:22% 45%}
-  .course-hero::after{display:none}
-  .hero-frame{display:block;min-height:0;padding-top:clamp(214px,63vw,335px);padding-bottom:28px}
-  .hero-copy{padding:21px;border-radius:22px}
-  .hero-copy h1{font-size:clamp(2.05rem,8.3vw,3.12rem)}
-  .hero-actions{margin-top:18px}
+  .hero-copy{padding:21px}
   .action{font-size:.93rem;padding-inline:.85rem}
   .lesson-grid,.approach-section{grid-template-columns:1fr}
   .route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
