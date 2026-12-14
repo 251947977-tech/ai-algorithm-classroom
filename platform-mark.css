@@ -13,3 +13,11 @@
     radial-gradient(circle at 50% 49%,#fff 0 2px,transparent 2.7px),
     radial-gradient(circle at 72% 30%,#a4ffe9 0 2.7px,transparent 3.4px);
 }
+
+.yuanhuan-brand{flex-wrap:wrap;line-height:1.2}
+.yuanhuan-mark{display:block;width:28px;height:28px;object-fit:contain;flex:none}
+.yuanhuan-title{padding-left:9px;border-left:1px solid #9db4cf}
+@media print{.print-materials{break-inside:avoid}.print-materials ol{margin:8px 0;padding-left:1.5em}.print-materials li{margin:7px 0}}
+
+.classroom-reference{font-size:.92rem;margin-top:12px}.classroom-reference a{text-underline-offset:.16em}
+@media print{body.print-student .shell>:not(.teacher-details),body.print-student .teacher-details>:not(.print-materials){display:none!important}body.print-student .teacher-details{display:block}body.print-student .print-materials{border:0;background:#fff;padding:20px 0}}

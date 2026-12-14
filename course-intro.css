@@ -1,0 +1,51 @@
+:root{color-scheme:light;--ink:#142a42;--text:#374b5a;--line:#dce5e7;--accent:#126362;--paper:#fff;font:16px/1.65 "Microsoft JhengHei","PingFang HK",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text)}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #147976;outline-offset:4px}
+.frame{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.intro-top{background:#fff;border-bottom:1px solid var(--line)}
+.top-inner{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:10px}
+.intro-brand{text-decoration:none;color:var(--ink)}
+.intro-mark{display:block;width:auto;height:30px;max-width:44vw;object-fit:contain}
+.platform-tools{align-items:center}
+.sign-in{background:var(--ink);color:white;padding:.43rem .9rem;border-radius:7px;text-decoration:none;font-weight:700;white-space:nowrap}
+.sign-in:hover{background:#264861}
+.skip-link{position:absolute;top:10px;left:16px;padding:8px 12px;background:white;transform:translateY(-150%)}
+.skip-link:focus{transform:translateY(0)}
+.course-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,68px);padding:clamp(32px,6vw,76px) 0 clamp(28px,5vw,56px)}
+h1,h2{line-height:1.18;color:var(--ink);margin:0}
+h1{font-size:clamp(2rem,4.4vw,3.55rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.45rem,2.7vw,2rem)}
+.hero-copy .hero-line{font-size:clamp(1.12rem,2.3vw,1.47rem);font-weight:750;color:#255d60;margin:14px 0}
+.hero-copy p{max-width:42ch;margin:12px 0 15px}
+.jump-link{font-weight:750}
+.class-illustration{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:13px;background:#faf6ec}
+.reading-section{padding:clamp(25px,4vw,42px) 0;border-top:1px solid var(--line)}
+.reading-section>p{max-width:78ch;margin:12px 0 0}
+.sample-table-wrap{margin-top:24px;scroll-margin-top:16px}
+.sample-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sample-table :is(td,th){padding:13px 16px;text-align:left;vertical-align:top}
+.sample-table thead th{background:#edf6f5;color:var(--ink);font-weight:750}
+.sample-table tbody tr+tr>*{border-top:1px solid var(--line)}
+.sample-table tbody th{min-width:13rem;color:var(--ink)}
+.year-label{display:block;font-size:.87rem;color:#426071;font-weight:650}
+.sample-links{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:.92rem;margin-top:6px}
+@media(max-width:700px){
+ .frame{width:calc(100% - 32px)}
+ .course-hero{grid-template-columns:1fr;gap:20px}
+ .class-illustration{aspect-ratio:5/3}
+ .sample-table tbody th{min-width:0}
+ .sample-table :is(td,th){padding:9px;font-size:.88rem}
+ .sample-links{flex-direction:column;gap:1px}
+}
+@media(max-width:360px){.sample-table{table-layout:fixed}.sample-table :is(td,th){overflow-wrap:anywhere}}
+
+@media(max-width:700px){
+ .sample-table{table-layout:fixed}
+ .sample-table thead th:first-child{width:30%}
+ .sample-table thead th:nth-child(2){width:36%}
+ .sample-table :is(td,th){overflow-wrap:anywhere}
+ .sample-links a{width:fit-content}
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>找到最會預測的那條線 · 教師端</title>
+  <title>元模型AI探究課 · 預測模型教案：雪糕店備貨</title>
   <link rel="stylesheet" href="./linreg-classroom.css">
   <link rel="stylesheet" href="./platform-mark.css">
   <script defer src="./linreg-classroom-data.js"></script>
@@ -11,14 +11,15 @@
 <link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script></head>
 <body>
   <header class="top"><div class="top-inner">
-    <a class="brand" href="./教师备课工作台.html#prep-34"><span class="brand-icon" aria-hidden="true"></span>AI 演算法教學平台 · 教師端</a>
+    <a class="brand yuanhuan-brand" href="./index.html"><img class="yuanhuan-mark" src="./yuanhuan-icon.png" alt="元環智能"><span class="yuanhuan-title">元模型AI探究課</span></a>
     <div class="platform-tools"><a href="./线性回归-学生端.html" target="_blank" rel="noopener">打開學生課件</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
   </div></header>
   <main class="shell">
     <section class="hero">
-      <div class="hero-info"><span class="tag">教師端 · 數據與預測</span><h1>找到最會預測的那條線</h1><p>小學 3—4 年級 · 完整探究版 · 40 分鐘</p></div>
+      <div class="hero-info"><span class="tag">教師端 · 預測模型</span><h1>找到最會預測的那條線</h1><p>小學 3—4 年級 · 完整探究版 · 40 分鐘</p></div>
       <img src="./desktop-mascot-refined.png" alt="">
     </section>
+    <p class="classroom-reference"><strong>香港課程參考：</strong>小三參考 AI-B2，小四參考 AI-E1。 <a href="https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/technology-edu/primary-iit/IIT_Curriculum_Framework.pdf" target="_blank" rel="noopener">教育局課程框架</a>、<a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/applicable-to-primary-secondary/it-in-edu/debp.html" target="_blank" rel="noopener">人工智能素養學習架構與教學指南</a>。</p>
     <div class="teacher-layout">
       <nav class="phase-nav" id="phase-nav" aria-label="課堂環節"></nav>
       <section class="card" aria-labelledby="plan-title">
@@ -26,7 +27,7 @@
         <div id="phase-content"></div>
         <div class="timer">
           <div>本環節剩餘時間 <output id="phase-clock" aria-label="本環節剩餘時間">05:00</output></div>
-          <div class="actions"><button type="button" class="primary" id="timer-toggle">開始計時</button><button type="button" class="plain" id="timer-reset">重置計時</button><button type="button" class="plain" id="phase-next">下一環節</button><button type="button" class="plain" id="print-plan">列印教案</button></div>
+          <div class="actions"><button type="button" class="primary" id="timer-toggle">開始計時</button><button type="button" class="plain" id="timer-reset">重置計時</button><button type="button" class="plain" id="phase-next">下一環節</button><button type="button" class="plain" id="print-plan">列印教案</button><button type="button" class="plain" id="print-materials">列印學生材料</button></div>
           <p id="timer-note" role="status"></p>
         </div>
       </section>
@@ -39,11 +40,7 @@
           <li>能說出要找整體貼近的線，並用豎直距離比較兩條線。</li>
           <li>能用線讀出新氣溫對應的大概銷量，說明自己的備貨理由。</li>
         </ul>
-        <p>小學階段不推導公式、不手算斜率截距。提醒孩子同時變化不等於互為因果。</p>
-        <details><summary>查看教師參考公式</summary>
-          <p>預測線可寫作 <code>y = kx + b</code>。課件顯示的是平均絕對誤差，把每個真實銷量和預測銷量之差取絕對值，再求平均。</p>
-          <p>遊戲以平均猜錯不超過 3 杯作為過關閾值。它鼓勵找到一條足夠貼近的線。平均絕對誤差與常見的最小二乘目標各有定義。</p>
-        </details>
+        <p>討論時讓學生指出記錄提供了甚麼依據，再問「還需要查哪些資料？」如果遇上更熱的天氣或附近有活動，可以先查以往相似日子的銷量。</p>
       </section>
       <section class="card">
         <h2>七天模擬數據</h2>
@@ -51,17 +48,22 @@
         <p id="sample-answer"></p>
       </section>
       <section class="card" id="offline-plan">
-        <h2>無屏備選</h2>
+        <h2>無屏幕備選</h2>
         <ol>
           <li>用白板畫氣溫和銷量坐標，貼上 7 張數據貼。</li>
-          <li>各組用毛線或長直尺擺出預測線，留意整體離點的距離。</li>
+          <li>各組用毛線或長直尺試出兩種預測，看看哪一種較接近記錄圖上的點。</li>
           <li>拿小紙條量每個點到線的豎直距離，比較兩條線。</li>
-          <li>用另一張顏色的貼紙標出 30℃，沿預測線讀出大概銷量，再說出備貨建議。</li>
+          <li>用另一張顏色的貼紙標出 30℃，沿模型預測讀出大概銷量，再說出備貨建議。</li>
         </ol>
+      </section>
+      <section class="card print-materials" aria-labelledby="materials-title">
+        <h2 id="materials-title">預測模型：雪糕店備貨記錄單</h2>
+        <p>姓名或小組：____________________　日期：____________________</p>
+        <ol><li>我第一次猜明天會賣：________ 杯。</li><li>看完記錄後，我建議準備：________ 杯。</li><li>我這樣建議的依據：________________________________</li><li>要是明天比以往更熱，我還要查：____________________</li></ol>
       </section>
       <section class="card" id="group-records">
         <h2>小組記錄</h2>
-        <p>用編號記錄每組的最佳誤差和解釋。記錄保存在當前瀏覽器，跨設備不自動同步。</p>
+        <p>用編號記錄每組的最接近實際的預測和解釋。記錄保存在當前瀏覽器，跨設備不自動同步。</p>
         <form class="teacher-form" id="group-form">
           <label>小組編號 <select id="group-id"><option value="第 1 組">第 1 組</option><option value="第 2 組">第 2 組</option><option value="第 3 組">第 3 組</option><option value="第 4 組">第 4 組</option><option value="第 5 組">第 5 組</option><option value="第 6 組">第 6 組</option><option value="第 7 組">第 7 組</option><option value="第 8 組">第 8 組</option></select></label>
           <label>平均猜錯（杯）<input id="group-error" type="number" min="0" max="80" step="0.1" required></label>
@@ -69,7 +71,7 @@
           <button class="primary" type="submit">記錄</button>
         </form>
         <p id="group-feedback" role="status"></p>
-        <div class="table-wrap"><table><thead><tr><th scope="col">小組</th><th scope="col">最佳誤差</th><th scope="col">觀察記錄</th></tr></thead><tbody id="group-table"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">小組</th><th scope="col">最接近實際的預測</th><th scope="col">觀察記錄</th></tr></thead><tbody id="group-table"></tbody></table></div>
       </section>
     </div>
   </main>

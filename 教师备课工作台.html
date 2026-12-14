@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 演算法教學平台 · 教師備課工作台</title>
+  <title>元模型AI探究課 · 教師備課工作台</title>
   <link rel="stylesheet" href="./linreg-classroom.css">
   <link rel="stylesheet" href="./platform-mark.css">
   <style>
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script></head>
 <body>
   <header class="top"><div class="top-inner">
-    <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span>AI 演算法教學平台</a>
+    <a class="brand yuanhuan-brand" href="./index.html"><img class="yuanhuan-mark" src="./yuanhuan-icon.png" alt="元環智能"><span class="yuanhuan-title">元模型AI探究課</span></a>
     <nav class="desk-nav" aria-label="備課工作台">
       <a href="#prep-34" aria-current="page">3–4 年級備課</a><a href="#prep-56">5–6 年級備課</a><a href="#notes">備課筆記</a>
     </nav>
@@ -44,7 +44,7 @@
       <header class="desk-head"><h1 id="desk-prep-title">3–4 年級備課</h1><p id="course-summary">四個主題，每週一課。</p></header>
       <div class="prep-course-list" id="teacher-courses">
         <article class="card prep-course" data-ready="true">
-          <span class="tag">第 1 週 · 從數據到預測</span><h2>線性回歸</h2>
+          <span class="tag">第 1 週 · 從數據到預測</span><h2>預測模型</h2>
           <p id="prep-duration">教案可用 · 40–45 分鐘</p>
           <div class="actions"><a class="primary" id="prep-plan" href="./线性回归-教师端.html">打開教師教案</a><a class="plain desk-btn" id="prep-preview" href="./线性回归-学生端.html" target="_blank" rel="noopener">預覽學生課件</a></div>
         </article>
@@ -58,7 +58,7 @@
         <div class="prep-grid">
           <section class="card"><h2>開課前確認</h2>
             <div class="prep-checklist">
-              <label><input type="checkbox" data-prep-check="preview"> 試玩學生端，確認彈窗、拖線和備貨按鈕能用</label>
+              <label><input type="checkbox" data-prep-check="preview"> 試玩學生端，確認彈窗、調整預測和備貨按鈕能用</label>
               <label><input type="checkbox" data-prep-check="timing"> 看過 40 分鐘教案，確定需要重點討論的環節</label>
               <label><input type="checkbox" data-prep-check="groups"> 分好小組，明確每組的記錄員和講解員</label>
               <label><input type="checkbox" data-prep-check="offline"> 備好白板、數據貼紙和毛線</label>
@@ -77,18 +77,18 @@
   </main>
   <script>
     const otherCourses = [
-      ['損失函數','從數據到預測'],
-      ['梯度下降','模型怎麼學習'],
-      ['學習率','模型怎麼學習'],
-      ['過擬合與欠擬合','讓模型學得更穩'],
-      ['L2 正則化','讓模型學得更穩'],
+      ['模型的預測評估','從數據到預測'],
+      ['模型的訓練與優化','模型怎麼學習'],
+      ['模型的學習步幅','模型怎麼學習'],
+      ['模型的泛化能力','讓模型學得更穩'],
+      ['模型訓練的穩定性','讓模型學得更穩'],
       ['課時待定','進階主題'],
       ['課時待定','進階主題']
     ];
     document.getElementById('teacher-courses').insertAdjacentHTML('beforeend',otherCourses.map(([name,theme],i)=>`
       <article class="card prep-course">
         <span class="tag">第 ${i+2} 週 · ${theme}</span><h2>${name}</h2>
-        <p>${i<5?'教案待準備 · 計劃 40–45 分鐘':'課時待上線'}</p>
+        <p>規劃中</p>
       </article>`).join(''));
     const legacyGrade = new URLSearchParams(location.search).get('grade');
     let grade = legacyGrade==='56' ? '56' : '34';
@@ -99,7 +99,7 @@
     const defaultChecks = checks.map(input => input.nextSibling.textContent.trim());
     const upperChecks = [
       '試播運動會開場動畫，確認學生課件可以開啟',
-      '用七筆記錄試算兩條線的平均絕對誤差',
+      '用七筆記錄比較兩種預測平均相差多少',
       '把 27℃ 的驗證記錄留到選線後才揭曉',
       '備好建議單，讓學生解釋預留理由和 34℃ 的預測把握'
     ];

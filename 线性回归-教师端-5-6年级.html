@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>5–6 年級 · 校園運動會補水計畫 · 教師端</title>
+  <title>元模型AI探究課 · 預測模型教案：校園運動會補水計畫</title>
   <link rel="stylesheet" href="./linreg-classroom.css">
   <link rel="stylesheet" href="./platform-mark.css">
   <script defer src="./linreg-classroom-data.js"></script>
@@ -12,14 +12,15 @@
 <link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script></head>
 <body data-grade="56">
   <header class="top"><div class="top-inner">
-    <a class="brand" href="./教师备课工作台.html#prep-56"><span class="brand-icon" aria-hidden="true"></span>AI 演算法教學平台 · 教師端</a>
+    <a class="brand yuanhuan-brand" href="./index.html"><img class="yuanhuan-mark" src="./yuanhuan-icon.png" alt="元環智能"><span class="yuanhuan-title">元模型AI探究課</span></a>
     <div class="platform-tools"><a href="./线性回归-学生端-5-6年级.html" target="_blank" rel="noopener">打開學生課件</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
   </div></header>
   <main class="shell">
     <section class="hero">
-      <div class="hero-info"><span class="tag">教師端 · 數據與預測</span><h1>校園運動會補水計畫</h1><p>小學 5–6 年級 · 完整探究版 · 40 分鐘</p></div>
+      <div class="hero-info"><span class="tag">教師端 · 預測模型</span><h1>校園運動會補水計畫</h1><p>小學 5–6 年級 · 完整探究版 · 40 分鐘</p></div>
       <img src="./desktop-mascot-refined.png" alt="">
     </section>
+    <p class="classroom-reference"><strong>香港課程參考：</strong>小五部分對應 AI-E2；小六參考 AI-G1、AI-G2。 <a href="https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/technology-edu/primary-iit/IIT_Curriculum_Framework.pdf" target="_blank" rel="noopener">教育局課程框架</a>、<a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/applicable-to-primary-secondary/it-in-edu/debp.html" target="_blank" rel="noopener">人工智能素養學習架構與教學指南</a>。</p>
     <div class="teacher-layout">
       <nav class="phase-nav" id="phase-nav" aria-label="課堂環節"></nav>
       <section class="card" aria-labelledby="plan-title">
@@ -27,7 +28,7 @@
         <div id="phase-content"></div>
         <div class="timer">
           <div>本環節剩餘時間 <output id="phase-clock" aria-label="本環節剩餘時間">05:00</output></div>
-          <div class="actions"><button type="button" class="primary" id="timer-toggle">開始計時</button><button type="button" class="plain" id="timer-reset">重置計時</button><button type="button" class="plain" id="phase-next">下一環節</button><button type="button" class="plain" id="print-plan">列印教案</button></div>
+          <div class="actions"><button type="button" class="primary" id="timer-toggle">開始計時</button><button type="button" class="plain" id="timer-reset">重置計時</button><button type="button" class="plain" id="phase-next">下一環節</button><button type="button" class="plain" id="print-plan">列印教案</button><button type="button" class="plain" id="print-materials">列印學生材料</button></div>
           <p id="timer-note" role="status"></p>
         </div>
       </section>
@@ -37,48 +38,50 @@
         <h2>學習目標與觀察重點</h2>
         <ul>
           <li>說出兩場同溫度的運動會用水量不同的可能原因。</li>
-          <li>用兩條線在同一組數據上的平均絕對誤差解釋選線。</li>
-          <li>用留出的記錄驗證，並說明補水預留量和外插風險。</li>
+          <li>比較兩種方案平均與實際相差多少，說明為甚麼選其中一種。</li>
+          <li>用新記錄驗證預測，並說明為甚麼要預留水量，以及超出以往記錄範圍時有多大把握。</li>
         </ul>
-        <details><summary>查看教師參考公式</summary>
-          <p>直線模型 ŷ = kx + b。A 線為 ŷ = 6x − 20，B 線為 ŷ = 4x + 26。</p>
-          <p>殘差 eᵢ = ŷᵢ − yᵢ。MAE = Σ|eᵢ| ÷ n。最小二乘法最小化 Σeᵢ²，也等價於最小化 MSE = Σeᵢ² ÷ n。</p>
-        </details>
+        <p>引導問題：「還需要查哪些資料？」請學生把可信程度和資料是否適用連起來，說出可查的具體記錄。</p>
       </section>
       <section class="card">
         <h2>七場運動會模擬記錄</h2>
-        <div class="table-wrap"><table><thead><tr><th scope="col">氣溫（℃）</th><th scope="col">實際用水（公升）</th><th scope="col">A 線</th><th scope="col">B 線</th></tr></thead><tbody id="lesson-data"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">氣溫（℃）</th><th scope="col">實際用水（公升）</th><th scope="col">A 方案</th><th scope="col">B 方案</th></tr></thead><tbody id="lesson-data"></tbody></table></div>
         <p id="sample-answer"></p>
-        <p>留出記錄：27℃、實際 151 公升。A 線預測 142 公升，殘差 −9 公升，絕對誤差 9 公升。</p>
+        <p>新記錄：27℃、實際用了 151 公升。A 方案預測 142 公升，少估了 9 公升。</p>
       </section>
       <section class="card" id="offline-plan">
-        <h2>無屏備選</h2>
+        <h2>無屏幕備選</h2>
         <ol>
           <li>把七筆資料和 A、B 的預測值發給各組，用方格紙標點和畫線。</li>
-          <li>各組算出兩條線的平均絕對誤差。選線後再揭開 27℃ 的記錄卡。</li>
+          <li>各組比較兩種方案平均相差多少。選定方案後再揭開 27℃ 的記錄卡。</li>
           <li>用紙本建議單記下模型預測、備水量、預留理由和對 34℃ 預測的判斷。</li>
         </ol>
       </section>
       <section class="card">
         <h2>備水建議單與評量</h2>
         <ul>
-          <li>選線：要用 MAE 的比較支持選擇。追問為什麼要用同一組資料比較。</li>
-          <li>預留：29℃ 預測 154 公升，例如建議備 170 公升，預留 16 公升。請學生連結驗證誤差、參賽人數或賽程說明理由。</li>
+          <li>選擇方案：要說出兩種預測平均與實際相差多少，並用同一組資料公平比較。</li>
+          <li>預留：29℃ 預測 154 公升，例如建議備 170 公升，預留 16 公升。請學生用驗證時少估的水量、參賽人數或賽程說明理由。</li>
           <li>限制：34℃ 預測 184 公升，但超出 20–30℃ 的歷史範圍。請學生說出還想查哪些資料。</li>
-          <li>公式練習：A 線斜率為 6，留出記錄的有號殘差為 −9。</li>
+          <li>還需要查哪些資料？可以再找更熱日子的用水記錄，核對參賽人數、活動時長和校方的高溫安排。</li>
         </ul>
+      </section>
+      <section class="card print-materials" aria-labelledby="materials-title">
+        <h2 id="materials-title">預測模型：運動會備水建議單</h2>
+        <p>姓名或小組：____________________　日期：____________________</p>
+        <ol><li>我選的方案及理由：________________________________</li><li>29℃ 預測用水量：________ 公升；建議備水：________ 公升。</li><li>預留用水的理由：________________________________</li><li>34℃ 的預測有多大把握？還需要查哪些資料？________________</li></ol>
       </section>
       <section class="card" id="group-records">
         <h2>小組記錄</h2>
-        <p>用編號記錄每組的平均絕對誤差和備水理由。記錄保存在當前瀏覽器，跨設備不自動同步。</p>
+        <p>用編號記錄每組的平均差距和備水理由。記錄保存在當前瀏覽器，跨設備不自動同步。</p>
         <form class="teacher-form" id="group-form">
           <label>小組編號 <select id="group-id"><option value="第 1 組">第 1 組</option><option value="第 2 組">第 2 組</option><option value="第 3 組">第 3 組</option><option value="第 4 組">第 4 組</option><option value="第 5 組">第 5 組</option><option value="第 6 組">第 6 組</option><option value="第 7 組">第 7 組</option><option value="第 8 組">第 8 組</option></select></label>
-          <label>平均絕對誤差（公升）<input id="group-error" type="number" min="0" max="80" step="0.1" required></label>
-          <label>觀察記錄 <input id="group-note" maxlength="45" placeholder="例如：按 A 線預測，再多備 16 公升"></label>
+          <label>平均相差多少（公升）<input id="group-error" type="number" min="0" max="80" step="0.1" required></label>
+          <label>觀察記錄 <input id="group-note" maxlength="45" placeholder="例如：按 A 方案預測，再多備 16 公升"></label>
           <button class="primary" type="submit">記錄</button>
         </form>
         <p id="group-feedback" role="status"></p>
-        <div class="table-wrap"><table><thead><tr><th scope="col">小組</th><th scope="col">平均絕對誤差</th><th scope="col">觀察記錄</th></tr></thead><tbody id="group-table"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">小組</th><th scope="col">平均相差多少</th><th scope="col">觀察記錄</th></tr></thead><tbody id="group-table"></tbody></table></div>
       </section>
     </div>
   </main>

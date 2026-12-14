@@ -3,158 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI 演算法教學平台 · 登入</title>
-  <link rel="stylesheet" href="./linreg-classroom.css">
-  <link rel="stylesheet" href="./platform-mark.css">
+  <title>元模型AI探究課</title>
+  <meta name="description" content="小三至小六的人工智能探究課。體驗兩節互動樣課，查看可直接用於課堂的教案。">
+  <link rel="stylesheet" href="./course-intro.css">
   <link rel="stylesheet" href="./platform-language.css">
   <script defer src="./platform-language.js"></script>
-  <style>
-    .login-page{display:grid;grid-template-rows:auto 1fr;min-height:100vh;min-height:100svh;background:
-      linear-gradient(180deg,#dbeaff26,#dbeaff52),
-      url("desktop-login-observatory-background.png") center center/cover no-repeat,#dceeff;background-attachment:fixed}
-    .login-page::before,.login-page::after{content:"";position:fixed;z-index:0;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);
-      width:max(100vw,177.68vh);height:max(100vh,56.28vw)}
-    .login-page::before{
-      background:url("desktop-login-pilot.png") 16.5% 61%/auto 54% no-repeat}
-    .login-page::after{background:#ffffff18;mask:url("desktop-login-pilot.png") 16.5% 61%/auto 54% no-repeat}
-    .login-page .top,.login-shell{position:relative;z-index:1}
-    .login-page .top{background:#edf7ffb8;backdrop-filter:blur(12px)}
-    .login-shell{display:grid;place-items:center;padding-block:clamp(22px,5vh,68px)}
-    .login-main{width:min(100%,460px);padding:clamp(20px,4vw,40px);border:1px solid #fff;border-radius:26px;background:#eef7ffea;
-      box-shadow:inset 0 1px 0 #fff,0 16px 55px #304d8040}
-    @supports (backdrop-filter:blur(1px)){
-      .login-main{background:linear-gradient(147deg,#f7fcffce,#ebf4ff9c);backdrop-filter:blur(24px) saturate(1.15)}
-    }
-    .login-main h1{font-size:clamp(29px,4.5vw,44px);letter-spacing:-.04em;margin-bottom:8px;text-align:center}
-    .role-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:13px;background:#f4f9ffab;margin:18px 0}
-    .role-tabs button{min-height:38px;padding:4px;border:0;border-radius:9px;background:transparent;color:#405e85;font-weight:750}
-    .role-tabs [aria-selected=true]{background:#fff;color:#2559a8;box-shadow:0 2px 5px #23497620}
-    .login-fields{display:grid;gap:11px}
-    .login-fields label,.change-fields label{display:grid;gap:4px;font-weight:730}
-    .login-fields input,.change-fields input{min-width:0;width:100%;min-height:42px;border:1px solid #bed3ea;border-radius:10px;padding:8px 10px;background:#ffffffcf;color:var(--ink);font:inherit}
-    .login-main .login-submit{width:100%;margin-top:14px}
-    .change-toggle{margin:8px 0 0;border:0;background:none;padding:6px 0;color:#265baf;font-weight:750;text-decoration:underline;text-underline-offset:3px}
-    .change-fields{display:grid;gap:10px;margin-top:10px}
-    .change-fields .actions{margin-top:0}
-    .login-hint{margin-top:8px}
-    .login-main .status{margin-top:8px}
-    @media(max-width:730px){
-      .login-page{background-position:center,36% center,center}
-      .login-page::before,.login-page::after{left:36%;transform:translate(-36%,-50%)}
-      .login-main{border-radius:20px}
-    }
-  </style>
 </head>
-<body class="login-page">
-  <header class="top"><div class="top-inner">
-    <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span>AI 演算法教學平台</a>
-    <div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div>
+<body>
+  <a href="#main" class="skip-link" data-en="Skip to content">跳至主要內容</a>
+  <header class="intro-top"><div class="frame top-inner">
+    <a class="intro-brand" href="./index.html"><img class="intro-mark" src="./yuanhuan-logo.png" data-en-src="./yuanhuan-logo-en.png" alt="元環智能"></a>
+    <div class="platform-tools">
+      <div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div>
+      <a class="sign-in" href="./login.html" data-en="Sign in">登入</a>
+    </div>
   </div></header>
-  <main class="shell login-shell">
-    <section class="login-main" aria-labelledby="login-title">
-        <h1 id="login-title">登入平台</h1>
-        <div class="role-tabs" role="tablist" aria-label="登入身分">
-          <button type="button" role="tab" id="tab-34" aria-selected="true" aria-controls="login-panel" data-role="34">3–4 年級</button>
-          <button type="button" role="tab" id="tab-56" aria-selected="false" aria-controls="login-panel" data-role="56" tabindex="-1">5–6 年級</button>
-          <button type="button" role="tab" id="tab-teacher" aria-selected="false" aria-controls="login-panel" data-role="teacher" tabindex="-1">教師</button>
-        </div>
-        <div id="login-panel" role="tabpanel" aria-labelledby="tab-34">
-          <form id="login-form" method="post" autocomplete="off">
-            <div class="login-fields">
-              <label for="login-name">姓名<input id="login-name" type="text"></label>
-              <label for="login-id"><span id="student-id-label">學號</span><span id="teacher-id-label" hidden>教師編號</span><input id="login-id" type="text"></label>
-              <label for="login-password">密碼<input id="login-password" type="password"></label>
-            </div>
-            <button class="change-toggle" id="change-toggle" type="button" aria-expanded="false" aria-controls="change-fields">修改密碼</button>
-            <button class="primary login-submit" type="submit">登入</button>
-          </form>
-          <div class="panel change-fields" id="change-fields" hidden>
-            <p>目前為試用模式，密碼只會帶回本頁的登入欄位。</p>
-            <label for="new-password">新密碼<input id="new-password" type="password" autocomplete="new-password"></label>
-            <label for="confirm-password">確認新密碼<input id="confirm-password" type="password" autocomplete="new-password"></label>
-            <div class="actions"><button class="plain" id="apply-password" type="button">套用密碼</button></div>
-            <p class="status" id="change-error" role="status" hidden></p>
-          </div>
-          <p class="status" id="change-status" role="status" hidden></p>
-          <p class="foot login-hint">目前可直接登入，欄位可留空。</p>
-        </div>
+  <main id="main" class="frame">
+    <section class="course-hero" aria-labelledby="course-title">
+      <div class="hero-copy">
+        <h1 id="course-title" data-en="Yuanmodel AI Inquiry Course">元模型AI探究課</h1>
+        <p class="hero-line" data-en="Help children understand AI, learn how it works, and put it to use.">讓孩子聽得懂、學得會、用得上 AI</p>
+        <p data-en="How many cups of ice cream should the shop prepare tomorrow? How much water will sports day need? Children in Primary 3 to 6 start with familiar questions, look for patterns in past records, and test their judgement with new evidence.">明天要準備多少杯雪糕？運動會要備多少水？老師帶着小三至小六的孩子，從身邊的問題出發，像 AI 一樣從過往記錄中找規律，再用新記錄檢驗自己的判斷。</p>
+        <a class="jump-link" href="#samples" data-en="Explore the sample lessons">查看兩節示範課</a>
+      </div>
+      <img class="class-illustration" src="./hk-classroom-illustration.png" width="1402" height="1122" alt="老師與小學生一起在課堂比較圖表和記錄">
+    </section>
+    <section class="reading-section" aria-labelledby="philosophy-title">
+      <h2 id="philosophy-title" data-en="Yuanhuan’s approach to education">元環的教育理念</h2>
+      <p data-en="Yuanhuan Intelligence turns questions from AI model research into hands-on classroom tasks. Each lesson starts with one question. Children make a guess, test it, explain their evidence, and then discover the AI principle behind it. They learn how AI learns, when it can help, and when to check the answer themselves.">元環智能把研究 AI 模型時遇到的問題拆成孩子可以親手嘗試的課堂任務。每節課圍繞一個問題，讓孩子先猜、再試、說出依據，最後揭開背後的 AI 原理。我們希望孩子從小理解 AI 怎樣學習，懂得甚麼時候可以借助它，甚麼時候需要自己再查一查。</p>
+    </section>
+    <section class="reading-section" aria-labelledby="curriculum-title">
+      <h2 id="curriculum-title" data-en="What the course teaches">課程主要教甚麼</h2>
+      <p data-en="How does AI use records to make predictions? How does it improve with feedback? How well does it predict in new situations? How can we use predictions to solve everyday problems?">課程圍繞四個問題展開。AI 怎樣從記錄中做出預測？怎樣根據回饋改進？遇到新情況還能預測得準嗎？我們怎樣用預測解決實際問題？</p>
+      <div id="samples" class="sample-table-wrap">
+        <table class="sample-table">
+          <thead><tr><th scope="col" data-en="Sample lesson">示範課</th><th scope="col" data-en="Classroom activity">孩子在課堂上做甚麼</th><th scope="col" data-en="What children learn">學會甚麼</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="year-label" data-en="Primary 3–4">小三至小四</span><strong data-en="Stocking an Ice-Cream Shop">雪糕店備貨</strong>
+              <div class="sample-links"><a href="./线性回归-学生端.html" data-en="Try the lesson">體驗樣課</a><a href="./线性回归-教师端.html" data-en="View lesson plan">查看教案</a></div></th>
+              <td data-en="Predict tomorrow’s sales, check seven days of records, adjust the prediction, and advise the shopkeeper.">先猜明天能賣多少杯，再翻看七天的記錄，調整預測，給店長提建議。</td>
+              <td data-en="Primary 3 learns what AI predictions are used for. Primary 4 explains the evidence behind a judgement.">小三認識 AI 預測的用途。小四能說出自己的判斷依據。</td></tr>
+            <tr><th scope="row"><span class="year-label" data-en="Primary 5–6">小五至小六</span><strong data-en="Planning Water for Sports Day">運動會備水</strong>
+              <div class="sample-links"><a href="./线性回归-学生端-5-6年级.html" data-en="Try the lesson">體驗樣課</a><a href="./线性回归-教师端-5-6年级.html" data-en="View lesson plan">查看教案</a></div></th>
+              <td data-en="Compare two predictions, test them with a new sports-day record, and write a water-supply recommendation.">比較兩種預測方案，用一場未看過的運動會記錄檢驗，寫出備水建議。</td>
+              <td data-en="Primary 5 practises testing predictions. Primary 6 explains the limits of a prediction and why a reserve is needed.">小五學會驗證預測。小六能說明預測的局限和預留用水的理由。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="reading-section" aria-labelledby="skills-title">
+      <h2 id="skills-title" data-en="Skills children can use beyond the classroom">孩子將來用得上的能力</h2>
+      <p data-en="When AI gives an answer, children can ask what it is based on, what it missed, and whether the evidence is good enough to use it. In scientific inquiry, group work, and everyday decisions, they can explain their choices and revise them after feedback.">將來面對 AI 給出的答案，孩子能追問它依據甚麼、還漏了甚麼，並用證據決定是否採納。在科學探究、小組合作和日常決策中，也能解釋自己的選擇，聽取回饋後修正方案。</p>
+    </section>
+    <section class="reading-section" aria-labelledby="advantages-title">
+      <h2 id="advantages-title" data-en="What the course offers">課程優勢</h2>
+      <p data-en="Story-led experiments show children how each change affects a prediction. Teachers can teach the same theme at different levels with 40-minute lesson plans, a timer, printable materials, and screen-free activities.">孩子跟着故事做實驗，每次調整都能看到預測怎樣變化。老師可以用同一主題開展分齡教學，配有 40 分鐘教案、課堂計時、可列印材料和無屏活動。</p>
     </section>
   </main>
-  <script>
-    const routes = {
-      34:'./DeepLearning101-桌面三页预览.html#home',
-      56:'./DeepLearning101-桌面三页预览.html?grade=56#home',
-      teacher:'./教师备课工作台.html#prep-34'
-    };
-    const byId = id => document.getElementById(id);
-    const tabs = [...document.querySelectorAll('[role=tab]')];
-    const login = byId('login-form');
-    const changeToggle = byId('change-toggle');
-    const changeFields = byId('change-fields');
-    const newPassword = byId('new-password');
-    const confirmPassword = byId('confirm-password');
-    const changeError = byId('change-error');
-    const changeStatus = byId('change-status');
-    let role = '34';
-
-    function showPasswordChange(open) {
-      changeFields.hidden = !open;
-      changeToggle.setAttribute('aria-expanded',String(open));
-      changeError.hidden = true;
-      if (open) {
-        changeStatus.hidden = true;
-        newPassword.focus();
-      } else {
-        newPassword.value = '';
-        confirmPassword.value = '';
-      }
-    }
-    function selectRole(tab) {
-      if (role===tab.dataset.role) return;
-      role = tab.dataset.role;
-      for (const item of tabs) {
-        item.setAttribute('aria-selected',String(item===tab));
-        item.tabIndex = item===tab ? 0 : -1;
-      }
-      byId('login-panel').setAttribute('aria-labelledby',tab.id);
-      byId('student-id-label').hidden = role==='teacher';
-      byId('teacher-id-label').hidden = role!=='teacher';
-      login.reset();
-      changeStatus.hidden = true;
-      showPasswordChange(false);
-    }
-    tabs.forEach((tab,index)=>{
-      tab.addEventListener('click',()=>selectRole(tab));
-      tab.addEventListener('keydown',event=>{
-        const offsets = {ArrowLeft:-1,ArrowRight:1};
-        if (!(event.key in offsets) && event.key!=='Home' && event.key!=='End') return;
-        event.preventDefault();
-        const next = event.key==='Home' ? 0 : event.key==='End' ? tabs.length-1 : (index+offsets[event.key]+tabs.length)%tabs.length;
-        tabs[next].focus();
-        selectRole(tabs[next]);
-      });
-    });
-    changeToggle.addEventListener('click',()=>showPasswordChange(changeFields.hidden));
-    byId('apply-password').addEventListener('click',()=>{
-      if (!newPassword.value || newPassword.value!==confirmPassword.value) {
-        changeError.hidden = false;
-        changeError.textContent = '請輸入相同的新密碼與確認密碼。';
-        return;
-      }
-      byId('login-password').value = newPassword.value;
-      showPasswordChange(false);
-      changeStatus.textContent = '已套用至登入欄位。';
-      changeStatus.hidden = false;
-      byId('login-password').focus();
-    });
-    login.addEventListener('submit',event=>{
-      event.preventDefault();
-      const target = new URL(routes[role],location.href);
-      if (new URLSearchParams(location.search).get('lang')==='en') target.searchParams.set('lang','en');
-      login.reset();
-      showPasswordChange(false);
-      location.href = target.href;
-    });
-  </script>
 </body>
 </html>

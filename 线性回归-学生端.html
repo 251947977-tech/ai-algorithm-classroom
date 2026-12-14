@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>找到最會預測的那條線 · 學生端</title>
+  <title>元模型AI探究課 · 預測模型：雪糕店備貨</title>
   <link rel="stylesheet" href="./linreg-classroom.css">
   <link rel="stylesheet" href="./platform-mark.css">
   <script defer src="./linreg-classroom-data.js"></script>
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script></head>
 <body>
   <dialog id="shop-intro" class="shop-intro" aria-labelledby="intro-title">
-    <div class="intro-heading"><h2 id="intro-title">冰淇淋店的小參謀</h2><button class="plain" id="skip-intro" type="button">跳過動畫</button></div>
+    <div class="intro-heading"><h2 id="intro-title">雪糕店的小參謀</h2><button class="plain" id="skip-intro" type="button">跳過動畫</button></div>
     <div class="intro-scene" id="intro-scene" data-beat="0">
       <div class="intro-camera" aria-hidden="true">
         <img class="intro-exterior" src="./ice-shop-outside.png" alt="">
@@ -32,15 +32,15 @@
     </div>
   </dialog>
   <header class="top"><div class="top-inner">
-    <a class="brand" href="./DeepLearning101-桌面三页预览.html"><span class="brand-icon" aria-hidden="true"></span>AI 演算法教學平台</a>
+    <a class="brand yuanhuan-brand" href="./index.html"><img class="yuanhuan-mark" src="./yuanhuan-icon.png" alt="元環智能"><span class="yuanhuan-title">元模型AI探究課</span></a>
     <div class="platform-tools"><a id="back-course" href="./DeepLearning101-桌面三页预览.html#courses">返回課程</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
   </div></header>
   <main class="shell">
     <section class="hero">
       <div class="hero-info">
-        <span class="tag">線性回歸 · 第 1 課時</span>
+        <span class="tag">預測模型 · 第 1 課時</span>
         <h1>找到最會預測的那條線</h1>
-        <p>明天有 30℃，店長該準備多少杯冰淇淋？來當小店參謀，用過去 7 天的記錄幫店長出主意！</p>
+        <p>明天有 30℃，店長該準備多少杯雪糕？來當小店參謀，用過去 7 天的記錄幫店長出主意！</p>
       </div>
       <img src="./desktop-mascot-refined.png" alt="">
     </section>
@@ -56,47 +56,47 @@
     </section>
     <nav class="steps" aria-label="遊戲進度" id="shop-steps">
       <button class="step" type="button" data-step="0"><span aria-hidden="true">1</span>看看數據</button>
-      <button class="step" type="button" data-step="1"><span aria-hidden="true">2</span>畫預測線</button>
-      <button class="step" type="button" data-step="2"><span aria-hidden="true">3</span>看看誤差</button>
+      <button class="step" type="button" data-step="1"><span aria-hidden="true">2</span>調整預測</button>
+      <button class="step" type="button" data-step="2"><span aria-hidden="true">3</span>看看預測相差多少</button>
       <button class="step" type="button" data-step="3"><span aria-hidden="true">4</span>預測一下</button>
       <button class="step" type="button" data-step="4"><span aria-hidden="true">5</span>生活預測</button>
-      <button class="step" type="button" data-step="5"><span aria-hidden="true">6</span>總結</button>
+      <button class="step" type="button" data-step="5"><span aria-hidden="true">6</span>AI 的預測可信嗎？</button>
     </nav>
     <div class="lesson-stages">
       <section class="stage" data-stage="0" aria-labelledby="step-title-0">
-        <h2 id="step-title-0" tabindex="-1">點點的秘密</h2>
+        <h2 id="step-title-0" tabindex="-1">看看歷史記錄</h2>
         <p>一個點就是店裡一天的記錄。點開至少 3 個點，找找它們的規律。</p>
         <div class="stage-grid">
-          <svg class="chart" id="data-chart" viewBox="0 0 580 318" role="group" aria-label="氣溫與銷量的七個數據點"></svg>
+          <svg class="chart" id="data-chart" viewBox="0 0 580 318" role="group" aria-label="氣溫與銷量的七筆記錄"></svg>
           <div class="panel"><h3>翻翻七天的小票</h3><div id="day-buttons" class="points"></div>
             <div id="day-note" class="status" role="status">點開圖上的圓點，或者選一個溫度。</div>
             <button id="find-trend" class="primary" type="button">發現規律</button>
             <div id="trend-note" class="status" role="status" hidden></div>
           </div>
         </div>
-        <div class="actions"><button class="primary" id="next-from-data" type="button" data-step="1" hidden>繼續畫預測線</button></div>
+        <div class="actions"><button class="primary" id="next-from-data" type="button" data-step="1" hidden>繼續調整預測</button></div>
       </section>
       <section class="stage" data-stage="1" aria-labelledby="step-title-1" hidden>
-        <h2 id="step-title-1" tabindex="-1">拉線大挑戰</h2>
+        <h2 id="step-title-1" tabindex="-1">調整預測</h2>
         <p>紫色直線像一根預測繩。拖動整條線，或拖它的兩個圓把手。橙色豎線越短，說明猜得越接近。</p>
         <div class="stage-grid">
-          <svg class="chart" id="fit-chart" viewBox="0 0 580 318" role="img" aria-label="可以上下拖動的預測線與數據點。也可用旁邊的滑塊。"></svg>
+          <svg class="chart" id="fit-chart" viewBox="0 0 580 318" role="img" aria-label="用拖動圖上的線或旁邊的滑塊來調整模型預測。"></svg>
           <div class="panel">
             <output class="metric" id="fit-metric"></output>
             <label>左邊把手 <input id="fit-left" type="range" min="12" max="74" value="40"></label>
             <label>右邊把手 <input id="fit-right" type="range" min="12" max="74" value="40"></label>
             <div id="fit-note" class="status" role="status">讓線整體貼近這些點。穿過一個點還不夠哦。</div>
-            <div class="actions"><button class="primary" id="check-fit" type="button">檢查預測線</button><button class="plain" id="reset-fit" type="button">再試一次</button></div>
+            <div class="actions"><button class="primary" id="check-fit" type="button">檢查目前的預測</button><button class="plain" id="reset-fit" type="button">再試一次</button></div>
             <details><summary>給我一點提示</summary><p>先讓左邊靠近 18℃ 的點，再把右邊往熱天銷量多的方向抬高。</p></details>
           </div>
         </div>
-        <div class="actions"><button class="primary" id="next-from-fit" type="button" data-step="2" hidden>繼續比較誤差</button></div>
+        <div class="actions"><button class="primary" id="next-from-fit" type="button" data-step="2" hidden>繼續比較預測</button></div>
       </section>
       <section class="stage" data-stage="2" aria-labelledby="step-title-2" hidden>
-        <h2 id="step-title-2" tabindex="-1">誤差小能手</h2>
-        <p>誤差就是猜錯的距離。切換兩條線，看看哪條線的橙色豎線整體更短。</p>
+        <h2 id="step-title-2" tabindex="-1">預測相差多少？</h2>
+        <p>切換兩種預測。橙色豎線表示預測和實際銷量相差多少。看看哪一種預測的橙線整體更短。</p>
         <div class="stage-grid">
-          <svg class="chart" id="compare-chart" viewBox="0 0 580 318" role="img" aria-label="兩條候選線與數據點的距離對比"></svg>
+          <svg class="chart" id="compare-chart" viewBox="0 0 580 318" role="img" aria-label="比較兩種預測和以往記錄相差多少"></svg>
           <div class="panel">
             <div class="actions" role="group" aria-label="切換查看候選線"><button class="plain" type="button" data-line="A" aria-pressed="true">看看線 A</button><button class="plain" type="button" data-line="B" aria-pressed="false">看看線 B</button></div>
             <output id="compare-metric" class="metric"></output>
@@ -126,7 +126,7 @@
       </section>
       <section class="stage" data-stage="4" aria-labelledby="step-title-4" hidden>
         <h2 id="step-title-4" tabindex="-1">換個問題再試試</h2>
-        <p>把冰淇淋店的預測方法用在閱讀記錄上。看看閱讀時間和頁數之間有什麼規律。</p>
+        <p>把雪糕店的預測方法用在閱讀記錄上。看看閱讀時間和頁數之間有什麼規律。</p>
         <div class="stage-grid">
           <div class="panel reading-records">
             <h3 id="reading-data-title">三次閱讀記錄</h3>
@@ -145,26 +145,26 @@
             <div id="reading-note" class="status" role="status">先找出 25 分鐘介於哪兩筆記錄之間。</div>
           </div>
         </div>
-        <div class="actions"><button class="primary" id="next-from-reading" type="button" data-step="5" hidden>總結與通關</button></div>
+        <div class="actions"><button class="primary" id="next-from-reading" type="button" data-step="5" hidden>AI 的預測可信嗎？</button></div>
       </section>
       <section class="stage" data-stage="5" aria-labelledby="step-title-5" hidden>
-        <h2 id="step-title-5" tabindex="-1">總結與通關</h2>
+        <h2 id="step-title-5" tabindex="-1">AI 的預測可信嗎？</h2>
         <p>試著用自己的話回答這三個問題，再核對重點。</p>
         <ol class="review-cards" role="list">
           <li class="panel">
             <div class="review-illustration" aria-hidden="true"><span class="review-plot review-plot-point"></span></div>
-            <div><h3>一個數據點代表什麼？</h3><p>一筆記錄包含兩個數值，例如一天的氣溫和冰淇淋銷量。</p></div>
+            <div><h3>一條記錄代表什麼？</h3><p>一筆記錄包含兩個數值，例如一天的氣溫和雪糕銷量。</p></div>
           </li>
           <li class="panel">
             <div class="review-illustration" aria-hidden="true"><span class="review-plot review-plot-fit"></span></div>
-            <div><h3>怎麼選預測線？</h3><p>比較整體誤差，找一條整體更貼近數據點的直線。</p></div>
+            <div><h3>怎樣選預測方案？</h3><p>比較各種預測和實際銷量相差多少，選出整體更接近的方案。</p></div>
           </li>
           <li class="panel">
             <div class="review-illustration" aria-hidden="true"><span class="review-plot review-plot-prediction"></span></div>
-            <div><h3>預測線能幫你做什麼？</h3><p>用已知的規律估計新情況，例如 25 分鐘大概能讀幾頁。</p></div>
+            <div><h3>模型預測能幫你做什麼？</h3><p>用已知的規律估計新情況，例如 25 分鐘大概能讀幾頁。</p></div>
           </li>
         </ol>
-        <p>用直線描述數據的整體趨勢，再據此做估計，就是這堂課練習的線性回歸。</p>
+        <p>模型可以用以往記錄來估計明天，但預測還要跟實際情況核對。如果明天比記錄中的日子更熱，或附近有大型活動，你還需要查哪些資料？</p>
         <div class="actions"><button class="primary" id="complete-review" type="button">完成課程</button></div>
         <div id="review-note" class="status" role="status" hidden></div>
       </section>

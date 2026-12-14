@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepLearning101 · 學習桌面</title>
+<title>元模型AI探究課 · 學習桌面</title>
 <style>
 :root{color-scheme:light;--ink:#20305b;--muted:#536184;--blue:#414fd5;--violet:#6454d8;--line:#dce5f7;--surface:#fff;--back:#edf3ff;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -781,7 +781,7 @@ main[data-page=home]{position:relative;z-index:1}
 <link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script></head>
 <body>
 <header class="top"><div class="wrap top-inner">
- <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true"></span>AI 演算法教學平台</a>
+ <a class="brand yuanhuan-brand" href="./index.html"><img class="yuanhuan-mark" src="./yuanhuan-icon.png" alt="元環智能"><span class="yuanhuan-title">元模型AI探究課</span></a>
  <nav aria-label="主導航"><a href="#home">首頁</a><a href="#courses">課程</a><a href="#me">我的</a></nav>
  <div class="platform-tools"><a class="top-guide" href="https://www.deeplearning101.ai/guide">AI 學習嚮導</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
 </div></header>
@@ -794,26 +794,23 @@ main[data-page=home]{position:relative;z-index:1}
 <dialog id="detail" aria-labelledby="lesson-title"><form method="dialog" class="dialog-top"><button aria-label="關閉課程詳情">關閉</button></form><div id="detail-content"></div></dialog>
 <script>
 const lessons = [
-  {name:'線性回歸', goal:'做冰淇淋店的小參謀，找一條最會預測的線。', icon:'↗', slug:'linreg', url:'./线性回归-学生端.html'},
-  {name:'損失函數', goal:'量化模型預測得準不準。', icon:'Δ', slug:'loss'},
-  {name:'梯度下降', goal:'觀察模型如何一步步減小誤差。', icon:'↘', slug:'gd'},
-  {name:'學習率', goal:'判斷模型每一步該邁多大。', icon:'η', slug:'lr'},
-  {name:'過擬合與欠擬合', goal:'分辨模型是學得太少，還是記得太死。', icon:'≈', slug:'overfit'},
-  {name:'L2 正則化', goal:'限制參數過大，幫助模型應對新數據。', icon:'L²', slug:'l2'}
+  {name:'預測模型', goal:'AI 怎樣用過去的記錄預測明天？在雪糕店試一試。', icon:'↗', slug:'linreg', url:'./线性回归-学生端.html'},
+  {name:'模型的預測評估', goal:'怎樣看出哪一種預測更接近實際結果？', icon:'Δ', slug:'loss'},
+  {name:'模型的訓練與優化', goal:'AI 猜錯了，下一次怎樣改進？', icon:'↘', slug:'gd'},
+  {name:'模型的學習步幅', goal:'每次調整多一點或少一點，AI 會學得怎樣？', icon:'η', slug:'lr'},
+  {name:'模型的泛化能力', goal:'AI 是沒學到規律，還是只記住了舊答案？', icon:'≈', slug:'overfit'},
+  {name:'模型訓練的穩定性', goal:'怎樣讓 AI 不過分依賴某一條線索？', icon:'L²', slug:'l2'}
 ];
 const advancedLesson = {
-  name:'線性回歸', goal:'校園運動會補水計畫。比較預測線，用記錄驗證並寫出備水建議。',
+  name:'預測模型', goal:'AI 怎樣用過去的記錄預測明天？在運動會備水任務中試一試。',
   icon:'↗', slug:'linreg', url:'./线性回归-学生端-5-6年级.html'
 };
 const query = new URLSearchParams(location.search);
 const upperGrade = query.get('grade') === '56';
 if (upperGrade) document.body.dataset.grade = '56';
 const trackLessons = upperGrade ? [advancedLesson, ...lessons.slice(1)] : lessons;
-const progressKey = upperGrade ? 'dl-local-linreg-56-sports' : 'dl-local-linreg';
+const progressKey = upperGrade ? 'dl-local-linreg-56-hk' : 'dl-local-linreg';
 const startedKey = upperGrade ? 'dl-desktop-started-56' : 'dl-desktop-started';
-function courseProgressKey(action, lesson) {
-  return 'dl-desktop-'+action+'-'+(upperGrade?'56-':'')+lesson.slug;
-}
 const courseDuration = '40–45 分鐘';
 const linregDuration = '40 分鐘';
 const app = document.querySelector('#app');
@@ -849,19 +846,17 @@ if(returnedPassed){
     history.replaceState(null,'',url);
   }catch{}
 }
-function lessonPath(lesson) {
-  return lesson.url ?? 'https://www.deeplearning101.ai/ku/' + lesson.slug + '?course=deep-learning-101';
-}
+function lessonPath(lesson) { return lesson.url; }
 function progress() {
   const passed = returnedPassed || read(progressKey) === 'passed';
   const started = passed || read(startedKey) === 'yes';
-  const completed = trackLessons.map((lesson,index)=>index===0 ? passed : read(courseProgressKey('done',lesson))==='yes');
-  return {passed, started, completed, next:completed.indexOf(false), count:completed.filter(Boolean).length};
+  const completed = trackLessons.map((_,index)=>index===0 && passed);
+  return {passed, started, completed, next:passed ? -1 : 0, count:completed.filter(Boolean).length};
 }
 function courseState(state,index) {
-  if (index===null) return '待上線';
+  if (index!==0) return '規劃中';
   if (state.completed[index]) return '已完成';
-  return index===state.next ? '開始上課' : '待上課';
+  return '開始上課';
 }
 function home({passed, started, count}) {
   const lesson = trackLessons[0];
@@ -878,7 +873,7 @@ function home({passed, started, count}) {
       </div>
       <div class="tiles">
         <a class="tile tile-topic" href="#extension">
-          <div><h2>拓展科普应用课程</h2><p>待上線</p></div><span class="tile-art clay-icon icon-topic" aria-hidden="true"></span>
+          <div><h2>拓展科普應用課程</h2><p>規劃中</p></div><span class="tile-art clay-icon icon-topic" aria-hidden="true"></span>
         </a>
         <a class="tile tile-map" href="#me">
           <div><h2>我的知識地圖</h2><p>已點亮 ${count} / ${trackLessons.length} 站</p></div><span class="tile-art clay-icon icon-map" aria-hidden="true"></span>
@@ -895,8 +890,8 @@ function lessonCover(lesson) {
 function lessonTimeline(lesson) {
   const classroom = !upperGrade && lesson.slug==='linreg';
   const fullPlan = classroom
-    ? [['情境導入',3],['猜猜賣多少',5],['數據點的秘密',6],['拉線大挑戰',10],['誤差小偵探',5],['預測新的一天',5],['換個問題再試試',4],['總結與通關',2]]
-    : upperGrade && lesson.slug==='linreg' ? [['觀察數據',7],['比較預測線',10],['驗證預測',7],['提交備水建議單',10],['公式學習',6]] : [['先預測',5],['動手實驗',15],['理解原理',12],['完成挑戰',8]];
+    ? [['情境導入',3],['猜猜賣多少',5],['看看歷史記錄',6],['調整預測',10],['預測相差多少？',5],['預測新的一天',5],['換個問題再試試',4],['AI 的預測可信嗎？',2]]
+    : upperGrade && lesson.slug==='linreg' ? [['觀察數據',7],['比較預測方案',10],['驗證預測',7],['提交備水建議單',10],['AI 的預測可信嗎？',6]] : [['先預測',5],['動手實驗',15],['理解原理',12],['完成挑戰',8]];
   function renderPlan(plan) {
     let start = 0;
     return '<ol>'+plan.map(([stage,minutes],i)=>{
@@ -910,9 +905,9 @@ function lessonTimeline(lesson) {
   return '<section class="class-timeline"><div class="timeline-heading"><h3>上課時間線</h3><span>'+fullLabel+'</span></div>'+renderPlan(fullPlan)+'</section>';
 }
 const themes = [
-  {name:'從數據到預測', icon:'linreg', description:'從畫一條直線開始，再學會判斷預測有多準。', units:[0,1]},
-  {name:'模型怎麼學習', icon:'gd', description:'看模型怎麼減少誤差，以及每一步應該邁多大。', units:[2,3]},
-  {name:'讓模型學得更穩', icon:'l2', description:'理解過擬合、欠擬合，以及如何用正則化改善模型。', units:[4,5]},
+  {name:'從數據到預測', icon:'linreg', description:'從過往記錄找規律，再判斷預測有多準。', units:[0,1]},
+  {name:'模型怎麼學習', icon:'gd', description:'看看 AI 怎樣根據結果改進，以及每次可以調整多少。', units:[2,3]},
+  {name:'讓模型學得更穩', icon:'l2', description:'了解模型面對新情況的表現，以及怎樣避免過分依賴單一線索。', units:[4,5]},
   {name:'進階主題', icon:'topic', description:'兩節進階課已預留，具體內容公布後會更新。', units:[null,null]}
 ];
 let selectedWeek = null;
@@ -938,7 +933,7 @@ function courses(state) {
           <div class="lesson unit-${i}" id="course-week-${weekIndex}" tabindex="-1" data-next="${highlight}">
             <div class="lesson-cover"><span class="clay-icon icon-topic" aria-hidden="true"></span></div>
             <div class="lesson-card-copy"><strong>課時待定</strong><span class="lesson-goal">課名和學習內容待公布。</span>
-              <span class="lesson-footer"><span class="lesson-action is-muted">待上線</span></span></div>
+              <span class="lesson-footer"><span class="lesson-action is-muted">規劃中</span></span></div>
           </div>
         </article>`;
       const complete = status==='已完成';
@@ -986,11 +981,11 @@ function courses(state) {
 }
 function profile({completed,started,next,count}) {
   const stations = trackLessons.map((lesson,i)=>`
-    <button class="station unit-${i}" type="button" data-lesson="${i}" data-next="${i===next}" data-complete="${completed[i]}" aria-label="第 ${i+1} 站：${lesson.name}，${completed[i]?'已點亮':i===next?'下一站':'待學習'}">
+    <button class="station unit-${i}" type="button" data-lesson="${i}" data-next="${i===next}" data-complete="${completed[i]}" aria-label="第 ${i+1} 站：${lesson.name}，${i!==0?'規劃中':completed[i]?'已點亮':'下一站'}">
       <span class="station-dot" aria-hidden="true">${completed[i] ? '✓' : '0'+(i+1)}</span><strong>${lesson.name}</strong>
-      <small>${completed[i] ? '已點亮' : i===next ? (i===0 && started ? '學習中' : '下一站') : '待學習'}</small>
+      <small>${i!==0?'規劃中':completed[i]?'已點亮':started?'學習中':'下一站'}</small>
     </button>`).join('');
-  const badgeTiles = trackLessons.map((lesson,i)=>`<li class="medal unit-${i}" data-earned="${completed[i]}">${lessonCover(lesson)}<strong>${lesson.name}</strong><small>${completed[i]?'已獲得':'待解鎖'}</small></li>`).join('');
+  const badgeTiles = trackLessons.map((lesson,i)=>`<li class="medal unit-${i}" data-earned="${completed[i]}">${lessonCover(lesson)}<strong>${lesson.name}</strong><small>${i!==0?'規劃中':completed[i]?'已獲得':'待解鎖'}</small></li>`).join('');
   return `
     <div class="profile-layout" data-layout="awards">
     <section class="student-card" aria-labelledby="student-card-title">
@@ -1000,7 +995,7 @@ function profile({completed,started,next,count}) {
     </section>
       <section class="medals"><h2>學習勳章</h2><ul>${badgeTiles}</ul></section>
     <section class="map-panel">
-      <div class="map-header"><div><h2>我的知識地圖</h2><p class="map-next">${next<0?'全部站點已點亮':`下一站 <strong>${trackLessons[next].name}</strong>`}</p></div><p class="map-count">已點亮 ${count} / ${trackLessons.length} 站</p></div>
+      <div class="map-header"><div><h2>我的知識地圖</h2><p class="map-next">${next<0?'已完成示範課':`下一站 <strong>${trackLessons[next].name}</strong>`}</p></div><p class="map-count">已點亮 ${count} / ${trackLessons.length} 站</p></div>
       <div class="map-route">${stations}</div>
     </section>
     </div>`;
@@ -1013,7 +1008,7 @@ function projectTabs(current) {
 }
 function extension() {
   return `<section class="extension-course" aria-labelledby="extension-title">
-    <div><h2 id="extension-title">拓展科普应用课程</h2><span class="extension-status">待上線</span></div>
+    <div><h2 id="extension-title">拓展科普應用課程</h2><span class="extension-status">規劃中</span></div>
     <img src="desktop-clay-hero.png" alt="" width="640" height="520">
   </section>`;
 }
@@ -1037,15 +1032,12 @@ function openLesson(index) {
   const state = progress();
   const status = courseState(state,index);
   const complete = status==='已完成';
-  const waiting = status==='待上課';
-  const canMark = index>0 && status==='開始上課' && read(courseProgressKey('visited',lesson))==='yes';
+  const available = Boolean(lesson.url);
   detailContent.innerHTML = `<div class="class-detail-cover unit-${index}">${lessonCover(lesson)}</div>
-    <h2 id="lesson-title">${lesson.name}</h2>
-    <p>${lesson.goal}</p><dl><div><dt>講師</dt><dd>${lesson.teacher ?? '待確認'}</dd></div><div><dt>預計用時</dt><dd>${lesson.slug==='linreg' ? linregDuration : courseDuration}</dd></div></dl>
-    ${lessonTimeline(lesson)}
-    ${waiting ? '<p class="locked-course-note">完成前面的課時後即可開始上課。</p>'
-      : `<a class="cta" href="${lessonPath(lesson)}" ${index===0?'data-start':`data-online-start="${index}" target="_blank" rel="noopener"`}>${complete?'複習課時':'開始上課'}</a>`}
-    ${canMark?`<button class="mark-course" type="button" data-course-complete="${index}">標記已完成</button>`:''}`;
+    <h2 id="lesson-title">${lesson.name}</h2><p>${lesson.goal}</p>
+    ${available ? `<dl><div><dt>預計用時</dt><dd>${linregDuration}</dd></div></dl>${lessonTimeline(lesson)}
+      <a class="cta" href="${lessonPath(lesson)}" data-start>${complete?'複習課時':'開始上課'}</a>`
+      : '<p class="locked-course-note">規劃中</p>'}`;
   if (!detail.open) detail.showModal();
 }
 function selectWeek(index) {
@@ -1074,7 +1066,7 @@ function updateWeekOnScroll() {
 }
 window.addEventListener('scroll',updateWeekOnScroll,{passive:true});
 document.addEventListener('click',event=>{
-  const target = event.target.closest('[data-start],[data-lesson],[data-week-index],[data-online-start],[data-course-complete],[data-edit-avatar],[data-pick-avatar]');
+  const target = event.target.closest('[data-start],[data-lesson],[data-week-index],[data-edit-avatar],[data-pick-avatar]');
   if (!target) return;
   if (target.hasAttribute('data-edit-avatar')) { openAvatarPicker(); return; }
   if (target.dataset.pickAvatar !== undefined) {
@@ -1088,23 +1080,6 @@ document.addEventListener('click',event=>{
     return;
   }
   if (target.hasAttribute('data-start')) { markStarted(); return; }
-  if (target.dataset.onlineStart !== undefined) {
-    const index = Number(target.dataset.onlineStart);
-    if (courseState(progress(),index)==='開始上課') {
-      try { localStorage.setItem(courseProgressKey('visited',trackLessons[index]),'yes'); } catch {}
-      setTimeout(()=>{ if (detail.open) openLesson(index); },0);
-    }
-    return;
-  }
-  if (target.dataset.courseComplete !== undefined) {
-    const index = Number(target.dataset.courseComplete);
-    if (index>0 && courseState(progress(),index)==='開始上課' && read(courseProgressKey('visited',trackLessons[index]))==='yes') {
-      try { localStorage.setItem(courseProgressKey('done',trackLessons[index]),'yes'); } catch {}
-      render();
-      openLesson(index);
-    }
-    return;
-  }
   if (target.dataset.weekIndex !== undefined) {
     selectWeek(Number(target.dataset.weekIndex));
     const lessonCard = document.getElementById('course-week-'+selectedWeek);

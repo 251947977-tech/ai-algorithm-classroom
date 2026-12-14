@@ -2,11 +2,11 @@
 
 const get = id => document.getElementById(id);
 const stateKey = 'dl-student-linreg-56-sports-v1';
-const finishKey = 'dl-local-linreg-56-sports';
+const finishKey = 'dl-local-linreg-56-hk';
 const compare = get('compare-form');
 const validate = get('validate-form');
 const recommend = get('recommend-form');
-const formulas = get('formula-form');
+const trust = get('trust-form');
 const meanA = sportsMeanAbsoluteError('A').toFixed(1);
 const meanB = sportsMeanAbsoluteError('B').toFixed(1);
 const heldPrediction = sportsPredict('A',sportsHoldout.temperature);
@@ -29,7 +29,7 @@ const stepBar = document.querySelector('.sports-steps');
 const stepButtons = [...stepBar.querySelectorAll('[data-sports-step]')];
 const stepIds = stepButtons.map(button=>button.dataset.sportsStep);
 function updateSteps() {
-  const done = [state.observed || state.compared,state.compared,state.validated,state.sheet,state.completed];
+  const done = [state.observed || state.compared,state.compared,state.validated,state.sheet,state.reflection];
   stepButtons.forEach((button,index)=>{
     button.dataset.done = String(Boolean(done[index]));
     if(button.dataset.sportsStep===state.step)button.setAttribute('aria-current','step');
@@ -37,7 +37,7 @@ function updateSteps() {
   });
   get('next-validate').hidden = !state.compared;
   get('next-recommend').hidden = !state.validated;
-  get('next-formulas').hidden = !state.sheet;
+  get('next-trust').hidden = !state.sheet;
 }
 function showStep(id, focus=false) {
   if(!stepIds.includes(id))id='observe';
@@ -134,28 +134,28 @@ compare.addEventListener('submit',event=>{
   event.preventDefault();
   const answers = new FormData(compare);
   if (Number(answers.get('a'))!==Number(meanA) || Number(answers.get('b'))!==Number(meanB)) {
-    feedback('compare-status','再核對兩條線各自的七筆絕對誤差，平均值保留一位小數。');
+    feedback('compare-status','再核對兩種預測各自與實際相差多少，平均值保留一位小數。');
     return;
   }
   if (answers.get('line')!=='A') {
-    feedback('compare-status','平均值算對了。哪一條線的平均絕對誤差比較小？');
+    feedback('compare-status','平均值算對了。哪種預測平均與實際相差較少？');
     return;
   }
   state.compared = true;
   save();
-  feedback('compare-status','正確。A 線的平均絕對誤差較小。',true);
+  feedback('compare-status','正確。A 方案的預測平均與實際相差較少。',true);
   unlock('validation','validation');
   updateSteps();
 });
 validate.addEventListener('submit',event=>{
   event.preventDefault();
   if (Number(validate.elements.prediction.value)!==heldPrediction || Number(validate.elements.error.value)!==Math.abs(residual)) {
-    feedback('validate-status','先把 26℃ 的預測值加 6，再比較和實際的 151 公升差多少。');
+    feedback('validate-status','試試取 26℃ 和 28℃ 預測值的中間值，再比較和實際的 151 公升差多少。');
     return;
   }
   state.validated = true;
   save();
-  feedback('validate-status','正確。這場的誤差是 9 公升，比選線時的平均誤差更大。',true);
+  feedback('validate-status','正確。這場少估了 9 公升，比過往記錄中的平均差距大。',true);
   unlock('recommend','recommend');
   updateSteps();
 });
@@ -163,7 +163,7 @@ recommend.addEventListener('submit',event=>{
   event.preventDefault();
   const sheet = Object.fromEntries(new FormData(recommend));
   if (Number(sheet.inside)!==expectedPrediction || Number(sheet.outside)!==hotPrediction) {
-    feedback('recommend-status','再核對 29℃ 和 34℃ 時的預測用水量。A 線每升高 1℃ 增加 6 公升。');
+    feedback('recommend-status','再核對 29℃ 和 34℃ 時的預測用水量。A 方案每升高 1℃ 增加 6 公升。');
     return;
   }
   if (Number(sheet.stock)<=expectedPrediction) {
@@ -173,26 +173,31 @@ recommend.addEventListener('submit',event=>{
   sheet.reason = sheet.reason.trim();
   sheet.confidence = sheet.confidence.trim();
   if (!sheet.reason || !sheet.confidence) {
-    feedback('recommend-status','請補上選線、備水理由和你對 34℃ 預測的判斷。');
+    feedback('recommend-status','請補上選擇預測方案、備水理由和你對 34℃ 預測的判斷。');
     return;
   }
   state.sheet = sheet;
   const saved = save();
   showSheet(sheet);
   feedback('recommend-status',saved?'建議單已保存在這個瀏覽器。':'建議單已顯示。此瀏覽器無法保存，請先複製你的建議。',true);
-  unlock('formula','formula');
+  unlock('trust','trust');
   updateSteps();
 });
-formulas.addEventListener('submit',event=>{
+trust.addEventListener('submit',event=>{
   event.preventDefault();
-  if (Number(formulas.elements.slope.value)!==sportsLines.A.slope || Number(formulas.elements.residual.value)!==residual) {
-    feedback('formula-status','先讀出 A 線的斜率，再用預測值減去實際值。留意殘差的正負號。');
+  const {choice,evidence} = Object.fromEntries(new FormData(trust));
+  if(choice!=='29') {
+    feedback('trust-status','先想想，哪個溫度在過往 20–30℃ 的記錄範圍內？');
     return;
   }
-  state.completed = true;
+  if(!evidence.trim()) {
+    feedback('trust-status','請寫下一項作決定前還想查的資料。');
+    return;
+  }
+  state.reflection = evidence.trim();
   save();
   try { localStorage.setItem(finishKey,'passed'); } catch {}
-  feedback('formula-status','已完成公式練習和補水計畫。',true);
+  feedback('trust-status','完成了。29℃ 在過往記錄的範圍內，比 34℃ 的預測更有把握。真正備水前，還可以查參賽人數、比賽時長和較熱日子的用水量。',true);
   get('finish-actions').hidden = false;
   updateSteps();
 });
@@ -210,12 +215,12 @@ if (state.validated) {
 if (state.sheet && typeof state.sheet.reason==='string' && typeof state.sheet.confidence==='string') {
   for (const field of ['inside','outside','stock','reason','confidence']) recommend.elements[field].value = state.sheet[field];
   showSheet(state.sheet);
-  unlock('formula','formula');
+  unlock('trust','trust');
 }
-if (state.completed) {
-  formulas.elements.slope.value = sportsLines.A.slope;
-  formulas.elements.residual.value = residual;
-  feedback('formula-status','已完成公式練習和補水計畫。',true);
+if (state.reflection) {
+  trust.elements.choice.value = '29';
+  trust.elements.evidence.value = state.reflection;
+  feedback('trust-status','已完成課程。你可以再看看自己寫下的資料。',true);
   get('finish-actions').hidden = false;
 }
 
@@ -223,8 +228,8 @@ const intro = get('sports-intro');
 const beats = [
   ['','操場準備好了。運動會快開始，籌備組負責讓每位參賽者都有足夠的水。'],
   ['29℃','今年預計 29℃。水準備得太少可能不夠，準備得太多又難搬運。我們有什麼依據？'],
-  ['','我們找到了往年七場運動會的氣溫和用水記錄。你能用這些數據選出一條預測線嗎？'],
-  ['34℃？','還有一場記錄先保留驗證。如果氣溫升到 34℃，你還敢用同一條線做決定嗎？']
+  ['','我們找到了往年七場運動會的氣溫和用水記錄。你能用這些資料找出較接近實際的預測方案嗎？'],
+  ['34℃？','還有一場記錄先保留驗證。如果氣溫升到 34℃，你還會用同一種預測來做決定嗎？']
 ];
 let beat = 0;
 for (const [temperature,actual] of sportsRecords) {
@@ -268,6 +273,7 @@ get('replay-intro').addEventListener('click',()=>{
   showBeat(0);
   get('next-intro').focus();
 });
-const initialStep = location.hash.slice(1) || state.step;
+const requestedStep = location.hash.slice(1) || state.step;
+const initialStep = requestedStep==='formulas' ? 'trust' : requestedStep;
 showStep(initialStep);
 if (!location.hash) playIntro();

@@ -301,10 +301,10 @@ if(!linkedStep && state.firstGuess===null && !state.seen.size && !state.done.som
 
 const intro = byId('shop-intro');
 const introBeats = [
-  {prop:'', text:'歡迎來到我的冰淇淋店！每天開門前，我都要決定準備多少杯冰淇淋。'},
+  {prop:'', text:'歡迎來到我的雪糕店！每天開門前，我都要決定準備多少杯雪糕。'},
   {prop:'？', text:'天氣預報說明天有 30℃。備少了可能不夠賣，備多了又會浪費。唉，到底該備多少杯呢？'},
   {prop:'', text:'先進店看看吧。我把過去 7 天的氣溫和賣出的杯數記在了小票上。每一張，都是一天的記錄。'},
-  {prop:'', text:'你們能用這些記錄幫我預測一下嗎？我想知道，明天 30℃，店裡該準備多少杯冰淇淋。'}
+  {prop:'', text:'你們能用這些記錄幫我預測一下嗎？我想知道，明天 30℃，店裡該準備多少杯雪糕。'}
 ];
 byId('intro-tickets').innerHTML=iceCreamDays.map(([temperature,cups],i)=>`<li style="--ticket-delay:${i*210}ms"><small>第 ${i+1} 天</small><strong>${temperature}℃</strong><span>${cups} 杯</span></li>`).join('');
 let currentIntroBeat = 0;
