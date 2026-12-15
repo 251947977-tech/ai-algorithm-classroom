@@ -1,288 +1,807 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>元模型 AI 探究課</title>
-  <meta name="description" content="元模型AI探究課面向小三至小六。孩子在冰淇淋店備貨和運動會備水兩節示範課中，從過往記錄找規律，再用新記錄檢驗自己的判斷。">
-  <link rel="stylesheet" href="./platform-language.css">
-  <script defer src="./platform-language.js"></script>
-  <link rel="stylesheet" href="./platform-mark.css">
-  <link rel="stylesheet" href="./course-intro.css?v=handbook-buttons">
-</head>
-<body id="top">
-  <a href="#main" class="skip-link" data-en="Skip to content">跳至主要內容</a>
-  <header class="top platform-header">
-    <div class="platform-bar">
-      <a class="brand course-brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span><span data-en="Yuanmodel AI Inquiry Course">元模型 AI 探究課</span></a>
-      <nav class="platform-nav site-nav" aria-label="主導航">
-        <a href="#curriculum" data-en="Benefits">學習收穫</a>
-        <a href="#samples" data-en="Lessons">體驗課堂</a>
-        <a href="#alignment" data-en="Curriculum">課程連結</a>
-        <a href="#teachers" data-en="For teachers">教師資源</a>
-      </nav>
-      <div class="platform-tools"><a href="./login.html" class="sign-in" data-en="Sign in">登入</a><div class="platform-language" role="group" aria-label="語言"><button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button><button type="button" data-platform-lang="en" lang="en">English</button></div></div>
-    </div>
-  </header>
-  <main id="main">
-    <section class="wrap hero" aria-labelledby="course-title">
-      <div class="cover-line">
-        <p class="course-name" data-en="Yuanmodel AI Inquiry Course">元模型AI探究課</p>
-        <p class="course-facts"><span data-en="Hong Kong · Primary 3–6">香港小三至小六</span><span data-en="40 minutes per lesson">每節 40 分鐘</span></p>
-      </div>
-      <h1 id="course-title" data-en="Helping children understand, learn and use AI"><span>讓孩子聽得懂、</span><span>學得會、</span><span>用得上 AI</span></h1>
-      <p class="hero-lead"><strong data-en="How many cups of ice cream should we prepare for tomorrow? How much water will we need for sports day?">明天要準備多少杯冰淇淋？運動會要備多少水？</strong><span data-en=" Teachers guide pupils in Primary 3 to 6 as they explore these everyday questions. Like AI, pupils look for patterns in past records, then use new records to test their predictions.">老師帶著小三至小六的孩子，從身邊的問題出發，像 AI 一樣從過往記錄中找規律，再用新記錄檢驗自己的判斷。</span></p>
-      <a href="#samples" class="action-button primary cover-link" data-en="Explore the sample lessons">查看示範課</a>
-      <img class="hero-scene" src="./hk-robot-classroom.png" alt="藍白機器人陪四位小學生一起看桌上的記錄圖和表格" width="1402" height="1122" fetchpriority="high">
-    </section>
-
-    <section id="curriculum" class="wrap benefits" aria-labelledby="benefits-title">
-      <header class="section-head">
-        <h2 id="benefits-title" data-en="Skills children can use beyond the classroom">孩子將來用得上的能力</h2>
-        <p data-en="When AI gives them an answer, children can ask what it is based on, consider what it might have missed and use evidence to decide whether to accept it. In science investigations, group work and everyday decisions, they can explain their choices and revise a plan after hearing feedback.">將來面對 AI 給出的答案，孩子能追問它依據甚麼、還漏了甚麼，並用證據決定是否採納。在科學探究、小組合作和日常決策中，也能解釋自己的選擇，聽取回饋後修正方案。</p>
-      </header>
-      <div class="benefit-grid">
-        <article>
-          <div><h3 data-en="Find evidence">找出依據</h3><p data-en="Which days support your estimate of tomorrow’s sales? Point to one record and explain what it tells you.">哪幾天的銷量支持你對明天的估計？指出其中一條記錄，說說你從中看到了甚麼。</p></div>
-        </article>
-        <article>
-          <div><h3 data-en="Notice what is missing">察覺遺漏</h3><p data-en="Two sports days had similar temperatures but used different amounts of water. What else would you check before deciding how much to order?">兩場運動會的氣溫相近，用水量卻不同。決定訂多少水之前，你還想查哪些資料？</p></div>
-        </article>
-        <article>
-          <div><h3 data-en="Revise a plan">修訂方案</h3><p data-en="A classmate finds out that more pupils have entered this year. Decide together whether to change the water order, and explain your decision on the recommendation sheet.">同學查到今年的參賽人數增加了。一起商量要不要改動備水量，並在建議單上寫下理由。</p></div>
-        </article>
-      </div>
-      <div class="reading-example">
-        <h3 data-en="Taking the idea beyond the lesson">把這個方法帶出課堂</h3>
-        <p data-en="Suppose the class is setting up a reading corner. Animal books were borrowed most often last month. Before buying more, pupils could ask the librarian two questions.">假如班上要佈置閱讀角，借閱記錄顯示上月最多人借動物圖書。要多買幾本嗎？孩子可以先向圖書管理員問兩件事。</p>
-        <ul class="discussion-questions">
-          <li data-en="Was the class studying animals that month?">上月班上剛好在做動物專題嗎？</li>
-          <li data-en="Did anyone ask for another book that was already on loan, leaving no trace in the borrowing record?">有沒有人想借別的書，卻因為書已借出而沒有留下記錄？</li>
-        </ul>
-        <p data-en="The group can use those answers to draw up a book list. After a week, pupils can check it against the books their classmates actually chose.">小組可以根據答覆擬定書單，開放閱讀角一星期後，再用同學的實際選擇檢驗當初的判斷。</p>
-      </div>
-      <div class="reading-example">
-        <h3 data-en="How can a child check a plant that AI identifies?">AI 認出這株植物，孩子怎樣查證？</h3>
-        <p data-en="In the upper-primary science example in Hong Kong’s AI literacy framework, pupils go outside before using an image recognition tool. They sketch a leaf, record where the plant grows and explain how they grouped it with other plants. Once the tool suggests a name, pupils compare its suggestion with what they saw. If the leaf shape does not match, they can check a field guide or ask a teacher to look at the plant with them.">香港的人工智能素養學習架構收錄了一個高小科學例子。學生走進校園，畫下葉形、記下植物生長的位置，按觀察所得為植物分類，說出理由。這時才用圖像識別工具看看 AI 認出甚麼。如果工具提出的植物名稱與眼前的葉形對不上，孩子可以翻查植物圖鑑，或請老師一起回到植株前核對。</p>
-        <p data-en="A pupil can use the same habit at the ice-cream shop. When a classmate asks why they trust an estimate, they can point to the sales record that supports it, just as they pointed to a leaf to explain an identification.">回到冰淇淋店，同學問「你為甚麼相信這個估計？」孩子也有辦法回答。就像辨認植物時能指出一片葉的特徵，現在判斷銷量，也能指出哪一天的記錄支持自己的估計。</p>
-        <p><small data-en="Science example adapted from the Blueprint for Digital Education Development in Primary and Secondary Schools, AI literacy framework, p. 1-12.">科學案例取自《中小學數字教育發展藍圖》所載人工智能素養學習架構，第 1-12 頁「學校植物小專家」。</small></p>
-      </div>
-    </section>
-
-    <section id="samples" class="wrap lessons" aria-labelledby="sample-title">
-      <header class="section-head">
-        <h2 id="sample-title" data-en="What does the course teach?">課程主要教甚麼？</h2>
-        <h3 class="grade-intro" data-en="The guiding question for each lesson">六門課的課堂引導語</h3>
-        <dl class="lesson-overview" id="course-questions"></dl>
-      </header>
-      <details class="reading-example">
-        <summary><span data-en="Four questions linking the sample activities">串連示範課活動的四個探究問題</span></summary>
-        <ul class="inquiry-questions">
-          <li data-en="How does AI use records to make predictions?">AI 怎樣從記錄中作出預測？</li>
-          <li data-en="How does it improve with feedback?">怎樣根據回饋改進？</li>
-          <li data-en="Can it still make accurate predictions in a new situation?">遇到新情況還能預測得準嗎？</li>
-          <li data-en="How can we use a prediction to solve a practical problem?">我們怎樣用預測解決實際問題？</li>
-        </ul>
-      </details>
-      <div class="lesson-grid">
-        <article class="lesson-card ice">
-          <p class="year" data-en="Primary 3–4">小三至小四</p>
-          <div class="lesson-content">
-            <h3 data-en="Stocking the ice-cream shop">冰淇淋店備貨</h3>
-            <dl class="lesson-overview">
-              <div><dt data-en="In class">孩子在課堂上做甚麼</dt><dd data-en="First, pupils guess how many cups the shop will sell tomorrow. They then look through seven days of records, adjust their prediction and advise the shopkeeper.">先猜明天能賣多少杯，再翻看七天的記錄，調整預測，給店長提建議。</dd></div>
-              <div><dt data-en="What pupils learn">學會甚麼</dt><dd data-en="Primary 3 pupils recognise a use for AI predictions. Primary 4 pupils can explain what they based their judgement on.">小三認識 AI 預測的用途。小四能說出自己的判斷依據。</dd></div>
-            </dl>
-            <div class="reading-example">
-              <h4 data-en="From a first guess to advice for the shopkeeper">從第一次猜測到給店長的建議</h4>
-              <ol class="lesson-steps">
-                <li><strong data-en="Make a first guess">先估杯數</strong> <span data-en="The shopkeeper is preparing for a 30°C day. Each pupil writes down a guess, then looks through the seven simulated days with a partner.">店長要為 30°C 的一天備貨。孩子先在紙上寫下一個杯數，再和同桌翻看七天的模擬記錄。</span></li>
-                <li><strong data-en="Read the pattern">讀圖找規律</strong> <span data-en="One pupil reads the temperatures while the other checks the sales. The shop sold 34 cups at 20°C and 57 at 28°C. Do the other five days follow a similar pattern?">一人報氣溫，一人找銷量。20°C 那天賣了 34 杯，28°C 那天賣了 57 杯。其餘五天也大致如此嗎？孩子回到圖上逐天查看。</span></li>
-                <li><strong data-en="Adjust and check">調整並核對</strong> <span data-en="Pupils adjust the model and check both cool and warm days. A change can improve one estimate and make another worse. Each pair recommends a stock level and names the days it used. When the simulated sales are revealed, the pair compares them with its first guess and final recommendation.">試調模型，留意較涼和較熱的日子。有時某一天估得更接近，另一天卻差得更遠。兩人向店長建議備貨量，指出參考了哪幾天。模擬銷量揭曉後，把實際銷量、最初的猜測和最後的建議放在一起看。</span></li>
-              </ol>
-            </div>
-            <div class="worksheet">
-              <h4 data-en="My stock-planning sheet">我的備貨記錄單</h4>
-              <p data-en="My first guess was ___ cups. After checking temperature and sales, I recommend stocking ___ cups because ___.">我原先估計賣出＿＿杯。看過氣溫和銷量記錄後，我建議備貨＿＿杯，因為＿＿。</p>
-            </div>
-            <div class="actions"><a class="action-button primary" href="./线性回归-学生端.html" data-en="Try the sample lesson">體驗樣課</a><a class="action-button" href="./线性回归-教师端.html" data-en="View lesson plan">查看教案</a></div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f8f9ff">
+    <title>元模型 AI 探究課</title>
+    <meta name="description" content="元模型AI探究課面向小三至小六。孩子在冰淇淋店備貨和運動會備水兩節示範課中，從過往記錄找規律，再用新記錄檢驗自己的判斷。">
+    <link rel="stylesheet" href="./platform-language.css">
+    <link rel="stylesheet" href="./course-intro.css?v=yahei-spacing">
+    <script defer src="./platform-language.js"></script>
+    <link rel="stylesheet" href="./platform-mark.css">
+  </head>
+  <body id="top">
+    <a href="#main" class="skip-link" data-en="Skip to content">跳至主要內容</a>
+    <header class="top platform-header">
+      <div class="platform-bar">
+        <a class="brand course-brand" href="./index.html">
+          <span class="brand-icon" aria-hidden="true"></span>
+          <span data-en="Yuanmodel AI Inquiry Course">元模型 AI 探究課</span>
+        </a>
+        <nav class="platform-nav site-nav" aria-label="主導航">
+          <a href="#curriculum" data-en="Benefits">學習收穫</a>
+          <a href="#samples" data-en="Lessons">體驗課堂</a>
+          <a href="#alignment" data-en="Curriculum">課程連結</a>
+          <a href="#teacher-resources" data-en="For teachers">教師資源</a>
+        </nav>
+        <div class="platform-tools">
+          <a href="./login.html" class="sign-in" data-en="Sign in">登入</a>
+          <div class="platform-language" role="group" aria-label="語言">
+            <button type="button" data-platform-lang="zh-Hant" lang="zh-Hant">繁體</button>
+            <button type="button" data-platform-lang="en" lang="en">English</button>
           </div>
-        </article>
-        <article class="lesson-card water">
-          <p class="year" data-en="Primary 5–6">小五至小六</p>
-          <div class="lesson-content">
-            <h3 data-en="Planning water supplies for sports day">運動會備水</h3>
-            <dl class="lesson-overview">
-              <div><dt data-en="In class">孩子在課堂上做甚麼</dt><dd data-en="Pupils compare two predictions, check their choice against a sports-day record they have not seen, and write a water-supply recommendation.">比較兩種預測方案，用一場未看過的運動會記錄檢驗，寫出備水建議。</dd></div>
-              <div><dt data-en="What pupils learn">學會甚麼</dt><dd data-en="Primary 5 pupils learn to check a prediction. Primary 6 pupils can explain its limits and give a reason for keeping extra water in reserve.">小五學會驗證預測。小六能說明預測的局限和預留用水的理由。</dd></div>
-            </dl>
-            <div class="reading-example">
-              <h4 data-en="Making a case to the organising team">替籌備組準備一個說得通的方案</h4>
-              <ol class="lesson-steps">
-                <li><strong data-en="Read the records">觀察記錄</strong> <span data-en="Two simulated sports days were both held at 24°C. One used 119 litres and the other 128. What might explain the nine-litre difference? Each group suggests a possible reason, such as attendance or event length, and says what it would need to check.">兩場模擬運動會都是 24°C，一場用了 119 公升水，另一場用了 128 公升。相差的 9 公升從哪裏來？各組提出一個可能原因，例如參賽人數或比賽時間，再說明需要查甚麼資料。</span></li>
-                <li><strong data-en="Compare the two lines">比較兩條線</strong> <span data-en="Each group compares both approaches on the same seven events. For each line, pupils add up the size of each miss in litres, counting both overestimates and underestimates, then divide by seven.">各組用同樣七場記錄比較兩種方案。逐場記下估多或估少了多少公升，把每次相差的公升數加起來，再除以七。</span></li>
-                <li><strong data-en="Test on a new record">用新記錄檢驗</strong> <span data-en="Groups write down their choice and the reason for it, then uncover the 27°C record. How far was their chosen estimate from actual water use?">選定方案、寫下理由後，才翻開 27°C 那場的記錄。這一次，所選方案和實際用水量相差多少？</span></li>
-                <li><strong data-en="Recommend an order">提出備水建議</strong> <span data-en="For a forecast of 29°C, pupils record the prediction and their proposed order separately, explaining the reserve. If the forecast rises to 34°C, above the recorded high of 30°C, what else would they check before ordering?">今年預計是 29°C。分開寫下模型預測和建議訂水量，解釋預留的理由。若預報改為 34°C，已超過記錄中最高的 30°C，下單前還想核實甚麼？</span></li>
-              </ol>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="course-title">
+        <img class="hero-scene" src="./ai-training-hero-full-scene.webp" alt="" width="1672" height="941" fetchpriority="high">
+        <div class="wrap hero-layout">
+          <div class="hero-copy">
+            <p class="course-name" data-en="Yuanmodel AI Inquiry Course">元模型AI探究課</p>
+            <h1 id="course-title">
+              <span data-en="Helping children understand,">讓孩子聽得懂、</span>
+              <span data-en="learn and use AI">學得會、用得上 AI</span>
+            </h1>
+            <p class="hero-lead">
+              <span data-en="How many cups of ice cream should we prepare for tomorrow? How much water will we need for sports day?">明天要準備多少杯冰淇淋？運動會要備多少水？</span>
+              <span data-en=" Teachers guide pupils in Primary 3 to 6 as they explore these everyday questions. Like AI, pupils look for patterns in past records, then use new records to test their predictions.">老師帶著小三至小六的孩子，從身邊的問題出發，像 AI 一樣從過往記錄中找規律，再用新記錄檢驗自己的判斷。</span>
+            </p>
+            <p class="course-facts">
+              <span data-en="Hong Kong · Primary 3–6">香港小三至小六</span>
+              <span data-en="40 minutes per lesson">每節 40 分鐘</span>
+            </p>
+            <div class="actions">
+              <a href="#samples" class="button primary" data-en="Explore the sample lessons">查看示範課</a>
+              <a href="#teacher-resources" class="text-link" data-en="Explore lesson plans">查看教案</a>
             </div>
-            <div class="worksheet">
-              <h4 data-en="My water-supply recommendation">我的備水建議單</h4>
-              <p data-en="The model predicts ___ litres. I would prepare ___ litres. If it is hotter than in our records, I would first check ___.">模型預測用水＿＿公升，我建議準備＿＿公升。假如氣溫超出往年範圍，我會先查＿＿。</p>
-            </div>
-            <div class="actions"><a class="action-button primary" href="./线性回归-学生端-5-6年级.html" data-en="Try the sample lesson">體驗樣課</a><a class="action-button" href="./线性回归-教师端-5-6年级.html" data-en="View lesson plan">查看教案</a></div>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="alignment" class="wrap progression" aria-labelledby="alignment-title">
-      <div class="section-intro">
-        <h2 id="alignment-title" data-en="Our approach to learning AI">我們的教育理念</h2>
-        <p data-en="We turn questions that arise when studying AI models into classroom tasks children can try for themselves. Each lesson centres on one question. Children make a guess, try it out and explain their reasoning before discovering the AI principle behind it. We want children to understand how AI learns, when it can help them and when they need to check for themselves.">我們把研究 AI 模型時遇到的問題，拆成孩子可以親手嘗試的課堂任務。每節課圍繞一個問題，讓孩子先猜、再試、說出依據，最後揭開背後的 AI 原理。我們希望孩子從小理解 AI 怎樣學習，懂得甚麼時候可以借助它，甚麼時候需要自己再查一查。</p>
-        <details>
-          <summary><span data-en="How the lessons relate to the Hong Kong curriculum">與香港課程的連結</span></summary>
-          <p data-en="The year-by-year examples below draw on the AI strand of the draft primary Information and Innovation Technology curriculum framework. In Primary 5, pupils compare two approaches on past events and check the one they choose on a new record. This addresses the testing part of AI-E2.">以下分齡活動參考《小學資訊與創新科技課程框架（擬定稿）》的「人工智能初探」。小五學生用過往記錄比較兩種方案，再用新記錄檢驗所選方案，對應 AI-E2 中測試成果的部分。</p>
-          <p data-en="The AI literacy framework and the teaching guide in the Blueprint for Digital Education Development emphasise pupils’ own judgement. In the sports-day lesson, pupils record the model’s prediction and their own recommended amount separately, then explain why they would accept or adjust the estimate.">《中小學數字教育發展藍圖》所載的人工智能素養學習架構及教學指南重視學生的自主判斷。在備水建議單上，學生分別記下模型預測和自己建議的水量，再解釋為甚麼採納或調整預測。</p>
-        </details>
-      </div>
-      <div class="reading-example">
-        <h3 data-en="Who will rely on our water order?">誰會用到我們訂的水？</h3>
-        <p data-en="The draft primary curriculum links technology learning to everyday life, hands-on investigation and using technology to help others. In our sports-day lesson, the class can take a decision one step further. Suppose the relay team finishes after everyone else. Ask the organisers how pupils will refill their bottles at the end of the day. Pupils can then mark on their recommendation sheet who the reserve is for and where to keep it. That gives classmates a practical way to judge whether the plan will work.">小學課程框架提出「連繫生活」、「動手動腦」和「科技向善」。在我們的運動會樣課，算完備水量，教師還可以請孩子想一想最後一場接力賽的同學。等他們跑完，哪個補水站仍然開放？小組可以向籌備組了解安排，在建議單上註明預留的水給誰、放在哪裏。其他組便能從參賽者的角度，看看這份方案是否可行。</p>
-        <p><small data-en="Curriculum principles drawn from the draft primary Information and Innovation Technology curriculum framework, section 1.3, p. 4.">課程理念見《小學資訊與創新科技課程框架（擬定稿）》第 1.3 節，第 4 頁。</small></p>
-      </div>
-      <div class="reading-example">
-        <h3 data-en="What does the computer do with a temperature?">把氣溫輸入電腦後，發生了甚麼？</h3>
-        <p data-en="Ask one pupil to give the forecast, a second to use the chosen line to read the estimated water use, and a third to report it in litres. The forecast is the input, reading the line is the processing step, and the estimate is the output. Now tell the group the relay has been moved to the afternoon. Which step used the race schedule? Pupils can trace the three steps to see why the estimate stayed the same even though their order might change.">請一位同學報出預計氣溫，另一位沿所選的預測線找出對應的水量，第三位報出多少公升。氣溫是「輸入」，按預測線找水量是「處理」，得出的公升數是「輸出」。現在告訴小組，接力賽改在下午舉行。剛才哪一步用到賽程？孩子可以逐步回看，解釋為甚麼模型的數字一樣，籌備組的訂水量卻可能要改。</p>
-        <p><small data-en="Adapted from the input–process–output concept for Key Stage 2 in the Blueprint’s AI literacy framework, p. 1-8.">活動取材自《中小學數字教育發展藍圖》人工智能素養學習架構第 1-8 頁，學習階段二的資訊處理概念。</small></p>
-      </div>
-      <h3 class="grade-intro" data-en="What pupils might say at each level">不同年級的學生可以怎樣解釋？</h3>
-      <dl class="grade-map">
-        <div>
-          <dt><span data-en="Primary 3">小三</span><small class="focus-code">AI-B2</small></dt>
-          <dd><strong data-en="Recognise a use of AI">認識 AI 的基本能力和應用</strong><p data-en="Pupils can use the shop as an example to explain how predicting sales helps someone decide how much stock to prepare.">學生能以冰淇淋店為例，說明預測銷量怎樣幫助店長決定備貨量。</p><p class="pupil-example" data-en="“If the shopkeeper knows tomorrow will be hot, the model can look at sales on other hot days and help them work out how many cups to get ready.”">「店長知道明天會很熱。模型可以參考以前天熱時賣了多少杯，幫店長想一想要備多少貨。」</p></dd>
         </div>
-        <div>
-          <dt><span data-en="Primary 4">小四</span><small class="focus-code">AI-E1</small></dt>
-          <dd><strong data-en="Use experience and records to make a judgement">運用經驗和記錄作判斷</strong><p data-en="Pupils can explain their first guess, then point to a day in the sales record that supports it or gives them a reason to change it.">學生能說出最初猜測的理由，再指出哪一天的銷量記錄支持自己的判斷，或令自己改變主意。</p><p class="pupil-example" data-en="“I guessed 40 cups at first. But the shop sold 57 cups at 28°C and 59 at 29°C. For tomorrow’s 30°C forecast I’d raise my guess.”">「我起初猜 40 杯。可是 28°C 那天賣了 57 杯，29°C 那天賣了 59 杯。明天預報有 30°C，我會把原來的估計調高。」</p></dd>
+      </section>
+      <section id="course-approach" class="wrap course-approach" aria-labelledby="approach-title">
+        <div class="approach-copy">
+          <h2 id="approach-title" data-en="Our approach to learning">我們的教育理念</h2>
+          <h3 data-en="What gives a child reason to trust an AI prediction?">孩子憑甚麼相信 AI 的預測？</h3>
+          <p data-en="Pupils explore how AI learns from examples by making a decision themselves. How much water should the school order? They make a first estimate, use past temperatures and water use to choose a prediction line, then test it on a sports day they haven’t seen.">我們把「AI 怎樣從例子中學習」變成孩子可以親手做的事。運動會要訂多少水？孩子先猜，再用往年的氣溫和用水量選出一條預測線，最後用一場未見過的記錄檢驗。</p>
+          <p data-en="Add an afternoon relay and the model still predicts 154 litres. Pupils can recommend a different order and explain to the organisers why they changed it.">如果下午加插一場接力賽，就算模型仍然估計要用 154 公升，孩子也可以提出不同的訂水量，並向籌備組解釋原因。</p>
+          <a href="#water-sheet-example" class="reading-link" data-en="See how a pupil decides how much to order">看看孩子怎樣決定備水量</a>
         </div>
-        <div>
-          <dt><span data-en="Primary 5">小五</span><small class="focus-code" data-en="AI-E2 (in part)">AI-E2（部分對應）</small></dt>
-          <dd><strong data-en="Check a prediction against a new record">用新記錄驗證預測</strong><p data-en="Pupils can compare how many litres each approach is off by on average. Once a new event’s water use is revealed, they can say how much their chosen approach overestimated or underestimated it.">學生能比較兩種方案平均相差多少公升。揭曉另一場運動會的用水量後，能說出所選方案多估或少估了多少。</p><p class="pupil-example" data-en="“Approach A predicted 124 litres for both 24°C days. It was five litres high on one day and four low on the other. I’ll do the same check on the remaining days before choosing.”">「兩場 24°C 的運動會，方案 A 都估了 124 公升。一場多估 5 公升，另一場少估 4 公升。我會用同樣的方法看完其餘幾場才選。」</p></dd>
+        <img class="classroom" src="./hk-robot-classroom.png" alt="" width="1402" height="1122" loading="lazy">
+      </section>
+      <section id="course-strengths" class="strength-band" aria-labelledby="teacher-title">
+        <div class="wrap">
+          <h2 id="teacher-title" data-en="What the course offers">課程優勢</h2>
+          <ol role="list" class="course-strengths">
+            <li>
+              <div class="strength-art" aria-hidden="true">
+                <span class="strength-number">01</span>
+                <img src="./desktop-mascot-lesson.png" alt="" width="1254" height="1254" loading="lazy">
+              </div>
+              <div class="strength-copy">
+                <h3 data-en="Learn AI through everyday decisions">從生活問題學 AI</h3>
+                <p data-en="How much water should the school order? Pupils use past temperatures and water use to advise the organisers.">運動會要訂多少水？孩子用往年的氣溫和用水記錄，替籌備組提出建議。</p>
+                <a href="./%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E5%AD%A6%E7%94%9F%E7%AB%AF-5-6%E5%B9%B4%E7%BA%A7.html" class="reading-link" data-en="Try the sports-day lesson">體驗備水課</a>
+              </div>
+            </li>
+            <li>
+              <div class="strength-art" aria-hidden="true">
+                <span class="strength-number">02</span>
+                <span class="strength-icon"></span>
+              </div>
+              <div class="strength-copy">
+                <h3 data-en="See each adjustment take effect">動手操作，即時回饋</h3>
+                <p data-en="Pupils drag the prediction line and see which days it overestimates or underestimates the shop’s sales.">孩子一拖動預測線，就能看出哪一天的雪糕銷量估高了，哪一天估低了。</p>
+                <a href="./%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E5%AD%A6%E7%94%9F%E7%AB%AF.html" class="reading-link" data-en="Try the ice-cream lesson">體驗雪糕店課堂</a>
+              </div>
+            </li>
+            <li>
+              <div class="strength-art" aria-hidden="true">
+                <span class="strength-number">03</span>
+                <span class="strength-icon"></span>
+              </div>
+              <div class="strength-copy">
+                <h3 data-en="Build skills from Primary 3 to 6">按年級逐步加深</h3>
+                <p data-en="Primary 3–4 pupils find patterns in sales charts. Primary 5–6 pupils compare average errors and test a line on a new record.">小三至小四讀銷量圖找規律。小五至小六比較兩條線的平均誤差，再用新記錄檢驗。</p>
+                <a href="#samples" class="reading-link" data-en="Compare the lessons">比較兩組樣課</a>
+              </div>
+            </li>
+            <li>
+              <div class="strength-art" aria-hidden="true">
+                <span class="strength-number">04</span>
+                <span class="strength-icon"></span>
+              </div>
+              <div class="strength-copy">
+                <h3 data-en="See pupils’ reasoning in their work">用建議單看見學習成果</h3>
+                <p data-en="On the order sheet, pupils distinguish the model’s estimate from their own order and explain the extra litres for the relay team.">孩子在建議單寫下模型預測和自己建議的水量，解釋為甚麼要為接力隊多留幾公升。</p>
+                <a href="#pupil-work" class="reading-link" data-en="Read sample work">讀學生建議單</a>
+              </div>
+            </li>
+            <li>
+              <div class="strength-art" aria-hidden="true">
+                <span class="strength-number">05</span>
+                <span class="strength-icon"></span>
+              </div>
+              <div class="strength-copy">
+                <h3 data-en="Teach with 40-minute lesson plans">附 40 分鐘分齡教案</h3>
+                <p data-en="Teachers get discussion prompts and a timer. Printable record sheets let the class run the activity with paper and pencils.">教師可直接使用課堂提問和計時工具，也可列印記錄表，帶學生用紙筆完成活動。</p>
+                <a href="#teacher-resources" class="reading-link" data-en="View teaching plans">查看分齡教案</a>
+              </div>
+            </li>
+          </ol>
         </div>
-        <div>
-          <dt><span data-en="Primary 6">小六</span><small class="focus-code">AI-G1 · AI-G2</small></dt>
-          <dd><strong data-en="Recognise limitations and make a decision">認識預測的局限，作出自己的決定</strong><p data-en="If the forecast is hotter than any event on record, pupils can explain why their estimate is less certain, what else they would check and how much water they would set aside.">當預計氣溫超出以往記錄的範圍，學生能說明為甚麼這次估計的把握較小、還要查哪些資料，以及自己建議預留多少水。</p><p class="pupil-example" data-en="“At 29°C we can look at the 28°C and 30°C events on either side. At 34°C we have no equally hot event to check against. I’d ask how many people are coming and whether there will be an extra afternoon race before confirming our order.”">「29°C 可以參考前後的 28°C 和 30°C。換成 34°C，我們連一場同樣熱的記錄也沒有。我會先問有多少人參加、下午會不會加賽，再確認訂多少水。」</p></dd>
+      </section>
+      <section id="samples" class="lessons" aria-labelledby="sample-title">
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="sample-title" data-en="What does the course teach?">課程主要教甚麼？</h2>
+            <button type="button" class="reading-link" aria-haspopup="dialog" aria-controls="lesson-questions" data-en="The guiding question for each lesson">六門課的課堂引導語</button>
+          </header>
+          <div class="lesson-grid">
+            <article class="lesson-card ice">
+              <header class="lesson-heading">
+                <span class="year" data-en="Primary 3–4">小三至小四</span>
+                <h3 data-en="Stocking the ice-cream shop">冰淇淋店備貨</h3>
+              </header>
+              <div class="lesson-photo">
+                <img src="./ice-shop-outside.png" alt="" width="1672" height="941" loading="lazy">
+              </div>
+              <div class="lesson-content">
+                <dl class="lesson-overview">
+                  <div>
+                    <dt data-en="In class">孩子在課堂上做甚麼</dt>
+                    <dd data-en="First, pupils guess how many cups the shop will sell tomorrow. They then look through seven days of records, adjust their prediction and advise the shopkeeper.">先猜明天能賣多少杯，再翻看七天的記錄，調整預測，給店長提建議。</dd>
+                  </div>
+                  <div>
+                    <dt data-en="What pupils learn">學會甚麼</dt>
+                    <dd data-en="Primary 3 pupils recognise a use for AI predictions. Primary 4 pupils can explain what they based their judgement on.">小三認識 AI 預測的用途。小四能說出自己的判斷依據。</dd>
+                  </div>
+                </dl>
+                <div class="actions">
+                  <a href="./%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E5%AD%A6%E7%94%9F%E7%AB%AF.html" class="button primary" data-en="Try the sample lesson">體驗樣課</a>
+                  <button type="button" class="reading-link" aria-haspopup="dialog" aria-controls="ice-steps" data-en="Lesson steps">課堂步驟</button>
+                  <a href="#ice-sheet-example" class="reading-link" data-en="Read a pupil’s recommendation">讀學生建議單</a>
+                </div>
+              </div>
+            </article>
+            <article class="lesson-card water">
+              <header class="lesson-heading">
+                <span class="year" data-en="Primary 5–6">小五至小六</span>
+                <h3 data-en="Planning water supplies for sports day">運動會備水</h3>
+              </header>
+              <div class="lesson-photo">
+                <img src="./sports-day-track.png" alt="" width="1672" height="941" loading="lazy">
+              </div>
+              <div class="lesson-content">
+                <dl class="lesson-overview">
+                  <div>
+                    <dt data-en="In class">孩子在課堂上做甚麼</dt>
+                    <dd data-en="Pupils compare two predictions, check their choice against a sports-day record they have not seen, and write a water-supply recommendation.">比較兩種預測方案，用一場未看過的運動會記錄檢驗，寫出備水建議。</dd>
+                  </div>
+                  <div>
+                    <dt data-en="What pupils learn">學會甚麼</dt>
+                    <dd data-en="Primary 5 pupils learn to check a prediction. Primary 6 pupils can explain its limits and give a reason for keeping extra water in reserve.">小五學會驗證預測。小六能說明預測的局限和預留用水的理由。</dd>
+                  </div>
+                </dl>
+                <div class="actions">
+                  <a href="./%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E5%AD%A6%E7%94%9F%E7%AB%AF-5-6%E5%B9%B4%E7%BA%A7.html" class="button primary" data-en="Try the sample lesson">體驗樣課</a>
+                  <button type="button" class="reading-link" aria-haspopup="dialog" aria-controls="water-steps" data-en="Lesson steps">課堂步驟</button>
+                  <a href="#water-sheet-example" class="reading-link" data-en="Read a pupil’s recommendation">讀學生建議單</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-      </dl>
-    </section>
-
-    <section id="teachers" class="wrap teacher-section" aria-labelledby="teacher-title">
-      <div class="teacher-copy">
-        <h2 id="teacher-title" data-en="What the course offers">課程優勢</h2>
-        <p data-en="Children follow a story and experiment. Each time they make an adjustment, they can see how the prediction changes. Teachers can teach the same theme at different levels with 40-minute lesson plans, a classroom timer, printable materials and screen-free activities.">孩子跟着故事做實驗，每次調整都能看到預測怎樣變化。老師可以用同一主題開展分齡教學，配有 40 分鐘教案、課堂計時、可列印材料和無屏幕活動。</p>
-        <div class="reading-example">
-          <h3 data-en="A follow-up question worth asking">一句可以接着問的話</h3>
-          <dl class="class-dialogue">
-            <div><dt data-en="Pupil">學生</dt><dd data-en="“I chose this approach because it was spot on for one sports day.”">「我選這個方案，因為有一場估得很準。」</dd></div>
-            <div><dt data-en="Teacher">教師</dt><dd data-en="“Show me the event you mean. Which event did it miss by the most? If you include that one, would you still recommend it?”">「指出你說的那一場。它在哪一場相差最多？把那一場也算進去，你還會推薦它嗎？」</dd></div>
+      </section>
+      <section id="pupil-work" class="pupil-work" aria-labelledby="pupil-work-title" data-nav="samples">
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="pupil-work-title" data-en="Inside a pupil’s recommendation">讀一讀孩子的建議單</h2>
+          </header>
+          <div class="pupil-sheets">
+            <article id="ice-sheet-example" tabindex="-1" class="pupil-sheet ice">
+              <p class="sheet-grade" data-en="Primary 3–4">小三至小四</p>
+              <h3 data-en="A note for the shopkeeper">給店長的便條</h3>
+              <figure class="evidence-chart">
+                <figcaption data-en="Sales on two warmer days">較暖兩天的實際銷量</figcaption>
+                <dl>
+                  <div>
+                    <dt data-en="28°C">28°C</dt>
+                    <dd>
+                      <span class="bar-track" aria-hidden="true">
+                        <span style="width:95.000%"></span>
+                      </span>
+                      <strong data-en="57 cups">57 杯</strong>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-en="29°C">29°C</dt>
+                    <dd>
+                      <span class="bar-track" aria-hidden="true">
+                        <span style="width:98.333%"></span>
+                      </span>
+                      <strong data-en="59 cups">59 杯</strong>
+                    </dd>
+                  </div>
+                </dl>
+              </figure>
+              <blockquote>
+                <p data-en="“Tomorrow’s forecast is 30°C. After looking at these sales, I’d get 60 cups ready. At closing time, please note how many were left and whether anyone missed out.”">「店長，明天預報 30°C。看過這兩天的銷量，我建議先備 60 杯。收舖時，請記下還剩多少杯，有沒有人買不到。」</p>
+              </blockquote>
+              <p data-en="If three more customers arrive after all 60 cups sell, which number should inform tomorrow’s order?">如果 60 杯賣光後又來了三位客人，明天備貨時該參考哪個數字？</p>
+            </article>
+            <article id="water-sheet-example" tabindex="-1" class="pupil-sheet water">
+              <p class="sheet-grade" data-en="Primary 5–6">小五至小六</p>
+              <h3 data-en="A water order for the organisers">給籌備組的備水建議</h3>
+              <figure class="evidence-chart">
+                <figcaption data-en="Mean absolute error across the same seven events">同樣七場運動會的平均絕對誤差</figcaption>
+                <dl>
+                  <div>
+                    <dt data-en="Line A">A 線</dt>
+                    <dd>
+                      <span class="bar-track" aria-hidden="true">
+                        <span style="width:34.286%"></span>
+                      </span>
+                      <strong data-en="2.4 L">2.4 公升</strong>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt data-en="Line B">B 線</dt>
+                    <dd>
+                      <span class="bar-track" aria-hidden="true">
+                        <span style="width:91.429%"></span>
+                      </span>
+                      <strong data-en="6.4 L">6.4 公升</strong>
+                    </dd>
+                  </div>
+                </dl>
+              </figure>
+              <blockquote>
+                <p data-en="“I chose line A because its average error was smaller. At 29°C it predicts 154 litres. I’d order sixteen 10-litre containers. That gives us 160 litres, with six to spare for the afternoon relay.”">「我選 A 線，因為七場的平均誤差較小。29°C 預計要用 154 公升。我建議訂 16 桶，每桶 10 公升，共 160 公升，多留 6 公升給下午的接力隊。」</p>
+              </blockquote>
+              <p data-en="What would you ask the organisers before deciding whether to order another container?">落單前，你會先問籌備組甚麼，才決定要不要多訂一桶？</p>
+            </article>
+          </div>
+          <p class="handbook-source">
+            <small data-en="The peer discussion draws on the draft primary Information and Innovation Technology curriculum framework, p. 42, on sharing work and using peer and self-assessment.">作品交流參考《小學資訊與創新科技課程框架（擬定稿）》第 42 頁有關展示學習成果、同儕互評和自評的建議。</small>
+          </p>
+        </div>
+      </section>
+      <section id="curriculum" class="wrap benefits" aria-label="學習成果" aria-labelledby="benefits-title">
+        <header class="section-head">
+          <div class="skills-intro">
+            <h2 id="benefits-title" data-en="Skills children can use beyond the classroom">孩子將來用得上的能力</h2>
+            <p data-en="Check a leaf against a field guide and a prediction against the records. Both are reasons to rethink a first guess.">看一片葉要對照圖鑑，聽一個預測也要查記錄。孩子學會用證據改變主意。</p>
+          </div>
+          <img src="./school-plant-inquiry.webp" alt="" width="1774" height="887" loading="lazy" class="plant-art">
+        </header>
+        <div class="benefit-grid">
+          <article>
+            <span class="skill-icon trend" aria-hidden="true"></span>
+            <div>
+              <h3 data-en="Find evidence">找出依據</h3>
+              <p data-en="Which day’s sales support your estimate? Point to the record.">哪一天的銷量支持你的估計？指出那條記錄。</p>
+              <button type="button" class="reading-link" aria-haspopup="dialog" aria-controls="reading-corner" data-en="Reading corner example">閱讀角案例</button>
+            </div>
+          </article>
+          <article>
+            <span class="skill-icon test" aria-hidden="true"></span>
+            <div>
+              <h3 data-en="Notice what is missing">察覺遺漏</h3>
+              <p data-en="Two equally hot sports days used different amounts of water. What else would you check?">兩場運動會同樣熱，用水卻不同。還要查甚麼？</p>
+              <button type="button" class="reading-link" aria-haspopup="dialog" aria-controls="plant-inquiry" data-en="School plant example">校園植物案例</button>
+            </div>
+          </article>
+          <article>
+            <span class="skill-icon explain" aria-hidden="true"></span>
+            <div>
+              <h3 data-en="Revise a plan">修訂方案</h3>
+              <p data-en="More pupils have entered this year. How would you change the water order?">今年多了參賽者，你會改訂多少水？</p>
+              <a href="#water-sheet-example" class="reading-link" data-en="Read the water recommendation">看備水建議單</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="alignment" class="curriculum-band" aria-labelledby="alignment-title">
+        <div class="wrap progression">
+          <div class="section-intro">
+            <h2 id="alignment-title" data-en="Links to the Hong Kong curriculum">香港課程連結</h2>
+            <p data-en="The question of prediction grows with the pupils, from recognising a use in Primary 3 to deciding when more information is needed in Primary 6.">同樣是預測，四個年級各有重點。從小三認識用途，到小六判斷何時需要更多資料。</p>
+            <button type="button" class="reading-link" aria-haspopup="dialog" aria-controls="pupil-voices" data-en="What pupils might say at each level">不同年級的學生可以怎樣解釋？</button>
+          </div>
+          <div class="grade-progression">
+            <dl class="grade-map">
+              <div>
+                <dt>
+                  <span data-en="Primary 3">小三</span>
+                  <small class="focus-code">AI-B2</small>
+                </dt>
+                <dd>
+                  <strong data-en="Recognise a use of AI">認識 AI 的基本能力和應用</strong>
+                  <p data-en="Use a sales prediction to help a shopkeeper plan stock.">用銷量預測幫店長備貨。</p>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <span data-en="Primary 4">小四</span>
+                  <small class="focus-code">AI-E1</small>
+                </dt>
+                <dd>
+                  <strong data-en="Use experience and records to make a judgement">運用經驗和記錄作判斷</strong>
+                  <p data-en="Point to a day that changed your estimate.">指出哪一天的記錄令你改變估計。</p>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <span data-en="Primary 5">小五</span>
+                  <small class="focus-code" data-en="AI-E2 (in part)">AI-E2（部分對應）</small>
+                </dt>
+                <dd>
+                  <strong data-en="Check a prediction against a new record">用新記錄驗證預測</strong>
+                  <p data-en="Use a held-back sports-day record to measure the error in litres.">用留起的運動會記錄，算出預測相差多少公升。</p>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <span data-en="Primary 6">小六</span>
+                  <small class="focus-code">AI-G1 · AI-G2</small>
+                </dt>
+                <dd>
+                  <strong data-en="Recognise limitations and make a decision">認識預測的局限，作出自己的決定</strong>
+                  <p data-en="If the day is hotter than any on record, explain what to check and how much water to reserve.">氣溫超出舊記錄時，解釋還要查甚麼、要留多少水。</p>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <details>
+            <summary>
+              <span data-en="View the curriculum references">查看課程設計依據</span>
+            </summary>
+            <p data-en="These year-by-year examples draw on the AI strand of the draft primary Information and Innovation Technology curriculum framework. In Primary 5, pupils compare two approaches on past events and check the one they choose on a new record. This addresses the testing part of AI-E2.">這些分齡活動參考《小學資訊與創新科技課程框架（擬定稿）》的「人工智能初探」。小五學生用過往記錄比較兩種方案，再用新記錄檢驗所選方案，對應 AI-E2 中測試成果的部分。</p>
+            <p data-en="The AI literacy framework and the teaching guide in the Blueprint for Digital Education Development emphasise pupils’ own judgement. In the sports-day lesson, pupils record the model’s prediction and their own recommended amount separately, then explain why they would accept or adjust the estimate.">《中小學數字教育發展藍圖》所載的人工智能素養學習架構及教學指南重視學生的自主判斷。在備水建議單上，學生分別記下模型預測和自己建議的水量，再解釋為甚麼採納或調整預測。</p>
+            <details>
+              <summary>
+                <span data-en="Who will rely on our water order?">誰會用到我們訂的水？</span>
+              </summary>
+              <p data-en="The draft primary curriculum links technology learning to everyday life, hands-on investigation and using technology to help others. In our sports-day lesson, the class can take a decision one step further. Suppose the relay team finishes after everyone else. Ask the organisers how pupils will refill their bottles at the end of the day. Pupils can then mark on their recommendation sheet who the reserve is for and where to keep it. That gives classmates a practical way to judge whether the plan will work.">小學課程框架提出「連繫生活」、「動手動腦」和「科技向善」。在我們的運動會樣課，算完備水量，教師還可以請孩子想一想最後一場接力賽的同學。等他們跑完，哪個補水站仍然開放？小組可以向籌備組了解安排，在建議單上註明預留的水給誰、放在哪裏。其他組便能從參賽者的角度，看看這份方案是否可行。</p>
+              <p>
+                <small data-en="Curriculum principles drawn from the draft primary Information and Innovation Technology curriculum framework, section 1.3, p. 4.">課程理念見《小學資訊與創新科技課程框架（擬定稿）》第 1.3 節，第 4 頁。</small>
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="What does the computer do with a temperature?">把氣溫輸入電腦後，發生了甚麼？</span>
+              </summary>
+              <p data-en="Ask one pupil to give the forecast, a second to use the chosen line to read the estimated water use, and a third to report it in litres. The forecast is the input, reading the line is the processing step, and the estimate is the output. Now tell the group the relay has been moved to the afternoon. Which step used the race schedule? Pupils can trace the three steps to see why the estimate stayed the same even though their order might change.">請一位同學報出預計氣溫，另一位沿所選的預測線找出對應的水量，第三位報出多少公升。氣溫是「輸入」，按預測線找水量是「處理」，得出的公升數是「輸出」。現在告訴小組，接力賽改在下午舉行。剛才哪一步用到賽程？孩子可以逐步回看，解釋為甚麼模型的數字一樣，籌備組的訂水量卻可能要改。</p>
+              <p>
+                <small data-en="Adapted from the input–process–output concept for Key Stage 2 in the Blueprint’s AI literacy framework, p. 1-8.">活動取材自《中小學數字教育發展藍圖》人工智能素養學習架構第 1-8 頁，學習階段二的資訊處理概念。</small>
+              </p>
+            </details>
+          </details>
+        </div>
+      </section>
+      <section id="teachers" class="teacher-section" aria-labelledby="resources-title" data-nav="teacher-resources">
+        <div class="wrap teacher-handbook">
+          <header id="teacher-resources" class="resource-header">
+            <h2 id="resources-title" data-en="Teacher resources">教師資源</h2>
+            <a class="workspace-link" href="./%E6%95%99%E5%B8%88%E5%A4%87%E8%AF%BE%E5%B7%A5%E4%BD%9C%E5%8F%B0.html" data-en="Open the teacher workspace">開啟教師備課工作台</a>
+          </header>
+          <div class="teacher-desk">
+            <div class="plan-shelf">
+              <a href="./%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E6%95%99%E5%B8%88%E7%AB%AF.html" class="plan-cover">
+                <span class="plan-grade" data-en="Primary 3–4 plan">小三至小四教案</span>
+                <span class="plan-face">
+                  <span class="plan-caption">
+                    <strong data-en="Stocking the ice-cream shop">冰淇淋店備貨</strong>
+                    <span data-en="Use a week of sales to plan tomorrow’s stock.">看七天銷量，建議店長明天備幾杯。</span>
+                    <span class="plan-action" data-en="Open lesson plan">打開教案</span>
+                  </span>
+                  <img src="./ice-shop-outside.png" alt="" width="1672" height="941" loading="lazy">
+                </span>
+              </a>
+              <a href="./%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92-%E6%95%99%E5%B8%88%E7%AB%AF-5-6%E5%B9%B4%E7%BA%A7.html" class="plan-cover">
+                <span class="plan-grade" data-en="Primary 5–6 plan">小五至小六教案</span>
+                <span class="plan-face">
+                  <span class="plan-caption">
+                    <strong data-en="Planning water supplies for sports day">運動會備水</strong>
+                    <span data-en="Compare two lines and plan the sports-day water order.">比較兩條預測線，建議運動會備水量。</span>
+                    <span class="plan-action" data-en="Open lesson plan">打開教案</span>
+                  </span>
+                  <img src="./sports-day-track.png" alt="" width="1672" height="941" loading="lazy">
+                </span>
+              </a>
+            </div>
+            <div class="teacher-notebook">
+              <div class="guide-header">
+                <h3 data-en="Teaching questions and activities">課堂提問與做法</h3>
+                <button type="button" class="reading-link" aria-haspopup="dialog" aria-controls="full-teaching-notes" data-en="Read the full teaching notes">閱讀完整備課筆記</button>
+              </div>
+              <div class="teaching-guides">
+                <div class="guide-phase">
+                  <h4 data-en="Before class">課前準備</h4>
+                  <dl>
+                    <div>
+                      <dt data-en="How can I teach this on paper?">只用紙筆怎樣教？</dt>
+                      <dd data-en="Pairs share a paper chart and take turns reading and marking errors. Seal the new record in an envelope until they choose a line.">兩人共看一張記錄表，輪流讀數和標記誤差。把新記錄放進信封，選線後才拆開。</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Which school records do we need?">本校運動會要記甚麼？</dt>
+                      <dd data-en="Record temperature, headcount and litres handed out for each event. Leave out names and mark gaps as “not recorded”.">每場記氣溫、總人數及派水量（公升）。不記姓名，沒有點算的項目填「未有記錄」。</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="guide-phase">
+                  <h4 data-en="In class">課堂討論</h4>
+                  <blockquote class="discussion-prompt" data-en="Suppose a pupil says, “I chose this line because it got one event right.”">假如學生說「我選這條線，因為有一場估得很準。」</blockquote>
+                  <dl>
+                    <div>
+                      <dt data-en="Is one good prediction enough?">只估準一次就夠嗎？</dt>
+                      <dd data-en="Ask pupils to find the event with the biggest error. Would they still choose this line if they included it?">請學生找出相差最多的那一場。把它也算進去，還會選這條線嗎？</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="guide-phase">
+                  <h4 data-en="After class">課後跟進</h4>
+                  <dl>
+                    <div>
+                      <dt data-en="How can I spot progress?">怎樣看見進步？</dt>
+                      <dd data-en="Keep the first guess and the final recommendation. Ask which record changed the pupil’s mind.">保留最初的猜測和最後的建議，請學生指出哪一條記錄令他改變主意。</dd>
+                    </div>
+                    <div>
+                      <dt data-en="How does this fit other subjects?">如何延伸至其他學科？</dt>
+                      <dd data-en="Calculate errors in maths, design a record sheet in science and present a water order in language class.">數學課計誤差，科學課設計記錄表，語文課向籌備組解釋備水建議。</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="family-inquiry" class="family-section" aria-labelledby="family-inquiry-title">
+        <div class="wrap">
+          <header class="family-header">
+            <div class="family-intro-copy">
+              <h2 id="family-inquiry-title">
+                <span class="family-label" data-en="A family investigation">親子小實驗</span>
+                <span data-en="How long is the journey to school?">上學要預留多少時間？</span>
+              </h2>
+              <p data-en="Agree to time the journey from your building to the school gate. For three mornings, record the minutes and one thing you notice. Then estimate Thursday’s journey.">和孩子約好從樓下大門計時至校門。連續三天，記下用了幾分鐘、途中發生了甚麼，再估計星期四要多久。</p>
+            </div>
+            <img src="./family-school-walk.webp" alt="" width="1752" height="897" loading="lazy" class="family-art">
+          </header>
+          <div class="family-activity">
+            <div class="family-record">
+              <table class="journey-records">
+                <caption data-en="One family’s journey log · fictional example">一家人的上學記錄（模擬示例）</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-en="Morning">日子</th>
+                    <th scope="col" data-en="Time taken">所需時間</th>
+                    <th scope="col" data-en="What we noticed">途中觀察</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" data-en="Monday">星期一</th>
+                    <td data-en="12 minutes">12 分鐘</td>
+                    <td data-en="Dry weather. We crossed at the first green light.">天晴，遇上第一個綠燈便過了馬路。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-en="Tuesday">星期二</th>
+                    <td data-en="16 minutes">16 分鐘</td>
+                    <td data-en="It rained. We stopped under cover to put on raincoats.">下雨，途中停在簷篷下穿雨衣。</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-en="Wednesday">星期三</th>
+                    <td data-en="13 minutes">13 分鐘</td>
+                    <td data-en="Dry weather. We waited for a green light.">天晴，在路口等了一次綠燈。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="reading-example">
+              <h3 data-en="Let your child plan Thursday’s departure">讓孩子決定星期四幾點出門</h3>
+              <h4 data-en="Make an estimate on Wednesday evening">星期三晚上先估計</h4>
+              <p data-en="Rain is forecast. Which day would you use? Would you still allow 16 minutes if you put on raincoats before leaving?">星期四預報有雨。你會參考哪一天？如果出門前已穿好雨衣，還要預留 16 分鐘嗎？</p>
+              <h4 data-en="Check the estimate at the school gate on Thursday">星期四到校後再核對</h4>
+              <p data-en="Record the actual time at the gate. How far off was your estimate? With just one rainy day on record, what would you check next?">到校後補記實際時間。估計相差幾分鐘？只記過一個雨天，你還想多觀察甚麼？</p>
+            </div>
+          </div>
+          <p class="handbook-source">
+            <small data-en="This home activity draws on the home–school partnership approach in the Blueprint for Digital Education Development in Primary and Secondary Schools, strategy 9(ii), p. 25.">親子活動參考《中小學數字教育發展藍圖》第 25 頁策略 9(ii)，把在校所學延伸至家庭及日常生活。</small>
+          </p>
+        </div>
+      </section>
+      <dialog id="reading-corner" class="reading-panel" aria-labelledby="reading-corner-label">
+        <header class="reading-panel-head">
+          <h2 data-en="Taking the idea beyond the lesson" id="reading-corner-label">把這個方法帶出課堂</h2>
+          <form method="dialog">
+            <button type="submit" class="close-reading" data-en="Close">關閉</button>
+          </form>
+        </header>
+        <div class="reading-panel-body">
+          <p data-en="Suppose the class is setting up a reading corner. Animal books were borrowed most often last month. Before buying more, pupils could ask the librarian two questions.">假如班上要佈置閱讀角，借閱記錄顯示上月最多人借動物圖書。要多買幾本嗎？孩子可以先向圖書管理員問兩件事。</p>
+          <ul class="discussion-questions">
+            <li data-en="Was the class studying animals that month?">上月班上剛好在做動物專題嗎？</li>
+            <li data-en="Did anyone ask for another book that was already on loan, leaving no trace in the borrowing record?">有沒有人想借別的書，卻因為書已借出而沒有留下記錄？</li>
+          </ul>
+          <p data-en="The group can use those answers to draw up a book list. After a week, pupils can check it against the books their classmates actually chose.">小組可以根據答覆擬定書單，開放閱讀角一星期後，再用同學的實際選擇檢驗當初的判斷。</p>
+        </div>
+      </dialog>
+      <dialog id="plant-inquiry" class="reading-panel" aria-labelledby="plant-inquiry-label">
+        <header class="reading-panel-head">
+          <h2 data-en="How can a child check a plant that AI identifies?" id="plant-inquiry-label">AI 認出這株植物，孩子怎樣查證？</h2>
+          <form method="dialog">
+            <button type="submit" class="close-reading" data-en="Close">關閉</button>
+          </form>
+        </header>
+        <div class="reading-panel-body">
+          <p data-en="In the upper-primary science example in Hong Kong’s AI literacy framework, pupils go outside before using an image recognition tool. They sketch a leaf, record where the plant grows and explain how they grouped it with other plants. Once the tool suggests a name, pupils compare its suggestion with what they saw. If the leaf shape does not match, they can check a field guide or ask a teacher to look at the plant with them.">香港的人工智能素養學習架構收錄了一個高小科學例子。學生走進校園，畫下葉形、記下植物生長的位置，按觀察所得為植物分類，說出理由。這時才用圖像識別工具看看 AI 認出甚麼。如果工具提出的植物名稱與眼前的葉形對不上，孩子可以翻查植物圖鑑，或請老師一起回到植株前核對。</p>
+          <p data-en="A pupil can use the same habit at the ice-cream shop. When a classmate asks why they trust an estimate, they can point to the sales record that supports it, just as they pointed to a leaf to explain an identification.">回到冰淇淋店，同學問「你為甚麼相信這個估計？」孩子也有辦法回答。就像辨認植物時能指出一片葉的特徵，現在判斷銷量，也能指出哪一天的記錄支持自己的估計。</p>
+          <p>
+            <small data-en="Science example adapted from the Blueprint for Digital Education Development in Primary and Secondary Schools, AI literacy framework, p. 1-12.">科學案例取自《中小學數字教育發展藍圖》所載人工智能素養學習架構，第 1-12 頁「學校植物小專家」。</small>
+          </p>
+        </div>
+      </dialog>
+      <dialog id="lesson-questions" class="reading-panel" aria-labelledby="lesson-questions-label">
+        <header class="reading-panel-head">
+          <h2 class="grade-intro" data-en="The guiding question for each lesson" id="lesson-questions-label">六門課的課堂引導語</h2>
+          <form method="dialog">
+            <button type="submit" class="close-reading" data-en="Close">關閉</button>
+          </form>
+        </header>
+        <div class="reading-panel-body">
+          <dl class="lesson-overview" id="course-questions"></dl>
+          <details class="reading-example">
+            <summary>
+              <span data-en="Four questions linking the sample activities">串連示範課活動的四個探究問題</span>
+            </summary>
+            <ul class="inquiry-questions">
+              <li data-en="How does AI use records to make predictions?">AI 怎樣從記錄中作出預測？</li>
+              <li data-en="How does it improve with feedback?">怎樣根據回饋改進？</li>
+              <li data-en="Can it still make accurate predictions in a new situation?">遇到新情況還能預測得準嗎？</li>
+              <li data-en="How can we use a prediction to solve a practical problem?">我們怎樣用預測解決實際問題？</li>
+            </ul>
+          </details>
+        </div>
+      </dialog>
+      <dialog id="ice-steps" class="reading-panel" aria-labelledby="ice-steps-label">
+        <header class="reading-panel-head">
+          <h2 data-en="From a first guess to advice for the shopkeeper" id="ice-steps-label">從第一次猜測到給店長的建議</h2>
+          <form method="dialog">
+            <button type="submit" class="close-reading" data-en="Close">關閉</button>
+          </form>
+        </header>
+        <div class="reading-panel-body">
+          <ol class="lesson-steps">
+            <li>
+              <strong data-en="Make a first guess">先估杯數</strong>
+              <span data-en="The shopkeeper is preparing for a 30°C day. Each pupil writes down a guess, then looks through the seven simulated days with a partner.">店長要為 30°C 的一天備貨。孩子先在紙上寫下一個杯數，再和同桌翻看七天的模擬記錄。</span>
+            </li>
+            <li>
+              <strong data-en="Read the pattern">讀圖找規律</strong>
+              <span data-en="One pupil reads the temperatures while the other checks the sales. The shop sold 34 cups at 20°C and 57 at 28°C. Do the other five days follow a similar pattern?">一人報氣溫，一人找銷量。20°C 那天賣了 34 杯，28°C 那天賣了 57 杯。其餘五天也大致如此嗎？孩子回到圖上逐天查看。</span>
+            </li>
+            <li>
+              <strong data-en="Adjust and check">調整並核對</strong>
+              <span data-en="Pupils adjust the model and check both cool and warm days. A change can improve one estimate and make another worse. Each pair recommends a stock level and names the days it used. When the simulated sales are revealed, the pair compares them with its first guess and final recommendation.">試調模型，留意較涼和較熱的日子。有時某一天估得更接近，另一天卻差得更遠。兩人向店長建議備貨量，指出參考了哪幾天。模擬銷量揭曉後，把實際銷量、最初的猜測和最後的建議放在一起看。</span>
+            </li>
+          </ol>
+          <div class="worksheet">
+            <h4 data-en="My stock-planning sheet">我的備貨記錄單</h4>
+            <p data-en="My first guess was ___ cups. After checking temperature and sales, I recommend stocking ___ cups because ___.">我原先估計賣出＿＿杯。看過氣溫和銷量記錄後，我建議備貨＿＿杯，因為＿＿。</p>
+          </div>
+        </div>
+      </dialog>
+      <dialog id="water-steps" class="reading-panel" aria-labelledby="water-steps-label">
+        <header class="reading-panel-head">
+          <h2 data-en="Making a case to the organising team" id="water-steps-label">替籌備組準備一個說得通的方案</h2>
+          <form method="dialog">
+            <button type="submit" class="close-reading" data-en="Close">關閉</button>
+          </form>
+        </header>
+        <div class="reading-panel-body">
+          <ol class="lesson-steps">
+            <li>
+              <strong data-en="Read the records">觀察記錄</strong>
+              <span data-en="Two simulated sports days were both held at 24°C. One used 119 litres and the other 128. What might explain the nine-litre difference? Each group suggests a possible reason, such as attendance or event length, and says what it would need to check.">兩場模擬運動會都是 24°C，一場用了 119 公升水，另一場用了 128 公升。相差的 9 公升從哪裏來？各組提出一個可能原因，例如參賽人數或比賽時間，再說明需要查甚麼資料。</span>
+            </li>
+            <li>
+              <strong data-en="Compare the two lines">比較兩條線</strong>
+              <span data-en="Each group compares both approaches on the same seven events. For each line, pupils add up the size of each miss in litres, counting both overestimates and underestimates, then divide by seven.">各組用同樣七場記錄比較兩種方案。逐場記下估多或估少了多少公升，把每次相差的公升數加起來，再除以七。</span>
+            </li>
+            <li>
+              <strong data-en="Test on a new record">用新記錄檢驗</strong>
+              <span data-en="Groups write down their choice and the reason for it, then uncover the 27°C record. How far was their chosen estimate from actual water use?">選定方案、寫下理由後，才翻開 27°C 那場的記錄。這一次，所選方案和實際用水量相差多少？</span>
+            </li>
+            <li>
+              <strong data-en="Recommend an order">提出備水建議</strong>
+              <span data-en="For a forecast of 29°C, pupils record the prediction and their proposed order separately, explaining the reserve. If the forecast rises to 34°C, above the recorded high of 30°C, what else would they check before ordering?">今年預計是 29°C。分開寫下模型預測和建議訂水量，解釋預留的理由。若預報改為 34°C，已超過記錄中最高的 30°C，下單前還想核實甚麼？</span>
+            </li>
+          </ol>
+          <div class="worksheet">
+            <h4 data-en="My water-supply recommendation">我的備水建議單</h4>
+            <p data-en="The model predicts ___ litres. I would prepare ___ litres. If it is hotter than in our records, I would first check ___.">模型預測用水＿＿公升，我建議準備＿＿公升。假如氣溫超出往年範圍，我會先查＿＿。</p>
+          </div>
+        </div>
+      </dialog>
+      <dialog id="pupil-voices" class="reading-panel" aria-labelledby="pupil-voices-label">
+        <header class="reading-panel-head">
+          <h2 class="grade-intro" data-en="What pupils might say at each level" id="pupil-voices-label">不同年級的學生可以怎樣解釋？</h2>
+          <form method="dialog">
+            <button type="submit" class="close-reading" data-en="Close">關閉</button>
+          </form>
+        </header>
+        <div class="reading-panel-body">
+          <dl class="classroom-voices">
+            <div>
+              <dt>
+                <span data-en="Primary 3">小三</span>
+                <small class="focus-code">AI-B2</small>
+              </dt>
+              <dd class="pupil-example" data-en="“If the shopkeeper knows tomorrow will be hot, the model can look at sales on other hot days and help them work out how many cups to get ready.”">「店長知道明天會很熱。模型可以參考以前天熱時賣了多少杯，幫店長想一想要備多少貨。」</dd>
+            </div>
+            <div>
+              <dt>
+                <span data-en="Primary 4">小四</span>
+                <small class="focus-code">AI-E1</small>
+              </dt>
+              <dd class="pupil-example" data-en="“I guessed 40 cups at first. But the shop sold 57 cups at 28°C and 59 at 29°C. For tomorrow’s 30°C forecast I’d raise my guess.”">「我起初猜 40 杯。可是 28°C 那天賣了 57 杯，29°C 那天賣了 59 杯。明天預報有 30°C，我會把原來的估計調高。」</dd>
+            </div>
+            <div>
+              <dt>
+                <span data-en="Primary 5">小五</span>
+                <small class="focus-code" data-en="AI-E2 (in part)">AI-E2（部分對應）</small>
+              </dt>
+              <dd class="pupil-example" data-en="“Approach A predicted 124 litres for both 24°C days. It was five litres high on one day and four low on the other. I’ll do the same check on the remaining days before choosing.”">「兩場 24°C 的運動會，方案 A 都估了 124 公升。一場多估 5 公升，另一場少估 4 公升。我會用同樣的方法看完其餘幾場才選。」</dd>
+            </div>
+            <div>
+              <dt>
+                <span data-en="Primary 6">小六</span>
+                <small class="focus-code">AI-G1 · AI-G2</small>
+              </dt>
+              <dd class="pupil-example" data-en="“At 29°C we can look at the 28°C and 30°C events on either side. At 34°C we have no equally hot event to check against. I’d ask how many people are coming and whether there will be an extra afternoon race before confirming our order.”">「29°C 可以參考前後的 28°C 和 30°C。換成 34°C，我們連一場同樣熱的記錄也沒有。我會先問有多少人參加、下午會不會加賽，再確認訂多少水。」</dd>
+            </div>
           </dl>
-          <p data-en="Give the pair time to check the records. When they report back, ask which piece of evidence strengthened or changed their view.">讓同桌兩人回看記錄。再次匯報時，請他們指出是哪一條證據令自己更有把握，或改變了主意。</p>
         </div>
-        <div class="actions"><a class="action-button primary" href="./教师备课工作台.html" data-en="Open the teacher workspace">開啟教師備課工作台</a></div>
+      </dialog>
+      <dialog id="full-teaching-notes" class="reading-panel" aria-labelledby="full-teaching-notes-label">
+        <header class="reading-panel-head">
+          <h2 data-en="Full teaching notes" id="full-teaching-notes-label">完整備課筆記</h2>
+          <form method="dialog">
+            <button type="submit" class="close-reading" data-en="Close">關閉</button>
+          </form>
+        </header>
+        <div class="reading-panel-body">
+          <section>
+            <h3 data-en="What evidence of learning can teachers look for?">教師可從哪些表現觀察學生的進步？</h3>
+            <ul>
+              <li>
+                <strong data-en="Before the activity">活動前</strong>
+                <span data-en="Ask pupils to write down their first estimate and a reason. Keep it so that they can trace how their thinking develops.">請學生先寫下估計和一個理由，保留這份記錄，讓他們回看自己的想法怎樣改變。</span>
+              </li>
+              <li>
+                <strong data-en="During the activity">活動中</strong>
+                <span data-en="Ask each pair to point to a record that supports its choice. If they choose different approaches, have them compare both on the same records and explain what they notice.">請兩人一組，各指出一條支持自己選擇的記錄。如兩人選了不同方案，就用同一批記錄比較，再向對方解釋。</span>
+              </li>
+              <li>
+                <strong data-en="After the activity">活動後</strong>
+                <span data-en="Read the final recommendation alongside the first estimate. Ask what else pupils would check. Invite them to respond to a classmate and decide whether to revise their recommendation.">把最後的建議單和最初的估計放在一起，問學生「還需要查哪些資料？」請他們回應同學的意見，再決定是否修訂建議。</span>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3 data-en="A follow-up question worth asking">一句可以接着問的話</h3>
+            <dl class="class-dialogue">
+              <div>
+                <dt data-en="Pupil">學生</dt>
+                <dd data-en="“I chose this approach because it was spot on for one sports day.”">「我選這個方案，因為有一場估得很準。」</dd>
+              </div>
+              <div>
+                <dt data-en="Teacher">教師</dt>
+                <dd data-en="“Show me the event you mean. Which event did it miss by the most? If you include that one, would you still recommend it?”">「指出你說的那一場。它在哪一場相差最多？把那一場也算進去，你還會推薦它嗎？」</dd>
+              </div>
+            </dl>
+            <p data-en="Give the pair time to check the records. When they report back, ask which piece of evidence strengthened or changed their view.">讓同桌兩人回看記錄。再次匯報時，請他們指出是哪一條證據令自己更有把握，或改變了主意。</p>
+          </section>
+          <section>
+            <h3 data-en="How can we run the activity with paper and pencils?">只用紙筆，這節課可以怎樣進行？</h3>
+            <ul>
+              <li>
+                <strong data-en="Prepare the records">準備記錄</strong>
+                <span data-en="For the ice-cream lesson, give each pair the seven-day chart. Have them write a guess on the back before turning it over. For sports day, keep the record for the new event in a separate envelope until each pair has written down its choice.">冰淇淋課可以每兩人共用一張七天記錄圖。先在背面寫下猜測，才翻過來看。運動會課則把新一場的記錄放入信封，待各組寫下選擇後再拆開。</span>
+              </li>
+              <li>
+                <strong data-en="Take turns">輪流分工</strong>
+                <span data-en="One pupil reads out the actual amounts. The other marks how far the prediction was from each one, in cups or litres. Swap jobs for the second approach and check that both comparisons cover the same days.">一位同學讀出實際數量，另一位標記模型相差多少杯或多少公升。試另一種方案時交換工作，並核對兩次比較用的是同一批日子。</span>
+              </li>
+              <li>
+                <strong data-en="Keep the reasoning">留下思考過程</strong>
+                <span data-en="Ask pupils to keep their first answer legible and write their revision alongside it. Collect both with the recommendation. A teacher can then see whether the change came from reading a record, recalculating a difference or responding to a classmate.">請學生保留第一個答案，把修訂寫在旁邊，連同建議單一起交回。教師便能看到學生是讀到一條新記錄、重新計算差距，還是聽取同學的提問後改變想法。</span>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3 data-en="How can other subjects use the task?">如何延伸至其他學科？</h3>
+            <ul>
+              <li>
+                <strong data-en="Mathematics">數學</strong>
+                <span data-en="Read the historical records chart and compare how many cups or litres each prediction differs from the actual amount.">閱讀歷史記錄圖，比較每個預測與實際數量相差多少杯或多少公升。</span>
+              </li>
+              <li>
+                <strong data-en="Science">科學</strong>
+                <span data-en="Choose one possible reason for different water use on two equally hot days. Design a record sheet for the next sports day so that the class can investigate that idea.">兩場運動會同樣熱，用水量卻不同。選一個可能原因，為下次運動會設計記錄表，看看蒐集甚麼資料才能檢驗這個想法。</span>
+              </li>
+              <li>
+                <strong data-en="Language">語文</strong>
+                <span data-en="Give a short briefing as a member of the organising team. State the recommendation, the record that supports it and one point of uncertainty. Revise the explanation after taking questions.">以籌備組成員的身分作簡短匯報，說明自己的建議、支持它的記錄，以及仍未確定的地方。回應同學提問後，修訂說明。</span>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3 data-en="Which school records would we need for a real sports day?">如果用本校運動會做延伸，應該記錄甚麼？</h3>
+            <ul>
+              <li>
+                <strong data-en="Agree on a measure">先約定怎樣量</strong>
+                <span data-en="Ask the water station what its tally counts. Water delivered, water handed out and water actually drunk can give three different totals. Choose one measure, label it in litres and use it consistently across events.">先問補水站，表上的數字是送到場的水、派出去的水，還是實際喝掉的水？三個數字可能不同。全班選定一種量法，在欄名寫清楚含義和單位，再比較不同場次。</span>
+              </li>
+              <li>
+                <strong data-en="Keep only the data the question needs">只記下解題所需的資料</strong>
+                <span data-en="To check whether attendance helps explain water use, ask the organisers for the total number of participants at each event. A table with one row per event can record temperature, headcount and water in litres. Pupils can investigate the question without copying names or pupil numbers from the entry list.">若想知道人數能否解釋用水量的差異，可請籌備組提供每場的參賽總人數。學生每場只填一行，記下氣溫、總人數和水量。報名冊上的姓名和學號都不必抄入表內。</span>
+              </li>
+              <li>
+                <strong data-en="Check what is missing">找出未有記錄的項目</strong>
+                <span data-en="If nobody recorded attendance for one year, leave a note in that cell. Zero would mean that nobody came. Ask the group which comparisons it can still make, and what it would ask the organisers to record next time.">某年沒有點算人數，這一格應寫「未有記錄」。填上零，就變成當年沒有人參賽。請各組說明手上的資料還能比較甚麼，以及希望下屆籌備組多記下哪一項。</span>
+              </li>
+            </ul>
+            <p>
+              <small data-en="The activity applies the Primary 5 data collection outcome AI-B5 in the draft primary framework (p. 19) and the guidance on handling pupil data in the Blueprint’s guide to using AI in teaching (p. 2-4).">活動依據為小學課程框架第 19 頁的小五學習重點 AI-B5（數據來源與私隱），以及《中小學數字教育發展藍圖》人工智能教學指南第 2-4 頁有關處理學生資料的建議。</small>
+            </p>
+          </section>
+        </div>
+      </dialog>
+    </main>
+    <footer>
+      <div class="wrap footer-row">
+        <a class="brand course-brand" href="./index.html">
+          <span class="brand-icon" aria-hidden="true"></span>
+          <span data-en="Yuanmodel AI Inquiry Course">元模型 AI 探究課</span>
+        </a>
+        <a href="#top" class="back-top" data-en="Back to top">返回頁首</a>
       </div>
-      <div class="teaching-notes">
-        <details>
-          <summary><span data-en="Which school records would we need for a real sports day?">如果用本校運動會做延伸，應該記錄甚麼？</span></summary>
-          <ul>
-            <li><strong data-en="Agree on a measure">先約定怎樣量</strong><span data-en="Ask the water station what its tally counts. Water delivered, water handed out and water actually drunk can give three different totals. Choose one measure, label it in litres and use it consistently across events.">先問補水站，表上的數字是送到場的水、派出去的水，還是實際喝掉的水？三個數字可能不同。全班選定一種量法，在欄名寫清楚含義和單位，再比較不同場次。</span></li>
-            <li><strong data-en="Keep only the data the question needs">只記下解題所需的資料</strong><span data-en="To check whether attendance helps explain water use, ask the organisers for the total number of participants at each event. A table with one row per event can record temperature, headcount and water in litres. Pupils can investigate the question without copying names or pupil numbers from the entry list.">若想知道人數能否解釋用水量的差異，可請籌備組提供每場的參賽總人數。學生每場只填一行，記下氣溫、總人數和水量。報名冊上的姓名和學號都不必抄入表內。</span></li>
-            <li><strong data-en="Check what is missing">找出未有記錄的項目</strong><span data-en="If nobody recorded attendance for one year, leave a note in that cell. Zero would mean that nobody came. Ask the group which comparisons it can still make, and what it would ask the organisers to record next time.">某年沒有點算人數，這一格應寫「未有記錄」。填上零，就變成當年沒有人參賽。請各組說明手上的資料還能比較甚麼，以及希望下屆籌備組多記下哪一項。</span></li>
-          </ul>
-          <p><small data-en="The activity applies the Primary 5 data collection outcome AI-B5 in the draft primary framework (p. 19) and the guidance on handling pupil data in the Blueprint’s guide to using AI in teaching (p. 2-4).">活動依據為小學課程框架第 19 頁的小五學習重點 AI-B5（數據來源與私隱），以及《中小學數字教育發展藍圖》人工智能教學指南第 2-4 頁有關處理學生資料的建議。</small></p>
-        </details>
-        <details>
-          <summary><span data-en="How can we run the activity with paper and pencils?">只用紙筆，這節課可以怎樣進行？</span></summary>
-          <ul>
-            <li><strong data-en="Prepare the records">準備記錄</strong><span data-en="For the ice-cream lesson, give each pair the seven-day chart. Have them write a guess on the back before turning it over. For sports day, keep the record for the new event in a separate envelope until each pair has written down its choice.">冰淇淋課可以每兩人共用一張七天記錄圖。先在背面寫下猜測，才翻過來看。運動會課則把新一場的記錄放入信封，待各組寫下選擇後再拆開。</span></li>
-            <li><strong data-en="Take turns">輪流分工</strong><span data-en="One pupil reads out the actual amounts. The other marks how far the prediction was from each one, in cups or litres. Swap jobs for the second approach and check that both comparisons cover the same days.">一位同學讀出實際數量，另一位標記模型相差多少杯或多少公升。試另一種方案時交換工作，並核對兩次比較用的是同一批日子。</span></li>
-            <li><strong data-en="Keep the reasoning">留下思考過程</strong><span data-en="Ask pupils to keep their first answer legible and write their revision alongside it. Collect both with the recommendation. A teacher can then see whether the change came from reading a record, recalculating a difference or responding to a classmate.">請學生保留第一個答案，把修訂寫在旁邊，連同建議單一起交回。教師便能看到學生是讀到一條新記錄、重新計算差距，還是聽取同學的提問後改變想法。</span></li>
-          </ul>
-        </details>
-        <details>
-          <summary><span data-en="What evidence of learning can teachers look for?">教師可從哪些表現觀察學生的進步？</span></summary>
-          <ul>
-            <li><strong data-en="Before the activity">活動前</strong><span data-en="Ask pupils to write down their first estimate and a reason. Keep it so that they can trace how their thinking develops.">請學生先寫下估計和一個理由，保留這份記錄，讓他們回看自己的想法怎樣改變。</span></li>
-            <li><strong data-en="During the activity">活動中</strong><span data-en="Ask each pair to point to a record that supports its choice. If they choose different approaches, have them compare both on the same records and explain what they notice.">請兩人一組，各指出一條支持自己選擇的記錄。如兩人選了不同方案，就用同一批記錄比較，再向對方解釋。</span></li>
-            <li><strong data-en="After the activity">活動後</strong><span data-en="Read the final recommendation alongside the first estimate. Ask what else pupils would check. Invite them to respond to a classmate and decide whether to revise their recommendation.">把最後的建議單和最初的估計放在一起，問學生「還需要查哪些資料？」請他們回應同學的意見，再決定是否修訂建議。</span></li>
-          </ul>
-        </details>
-        <details>
-          <summary><span data-en="How can other subjects use the task?">如何延伸至其他學科？</span></summary>
-          <ul>
-            <li><strong data-en="Mathematics">數學</strong><span data-en="Read the historical records chart and compare how many cups or litres each prediction differs from the actual amount.">閱讀歷史記錄圖，比較每個預測與實際數量相差多少杯或多少公升。</span></li>
-            <li><strong data-en="Science">科學</strong><span data-en="Choose one possible reason for different water use on two equally hot days. Design a record sheet for the next sports day so that the class can investigate that idea.">兩場運動會同樣熱，用水量卻不同。選一個可能原因，為下次運動會設計記錄表，看看蒐集甚麼資料才能檢驗這個想法。</span></li>
-            <li><strong data-en="Language">語文</strong><span data-en="Give a short briefing as a member of the organising team. State the recommendation, the record that supports it and one point of uncertainty. Revise the explanation after taking questions.">以籌備組成員的身分作簡短匯報，說明自己的建議、支持它的記錄，以及仍未確定的地方。回應同學提問後，修訂說明。</span></li>
-          </ul>
-        </details>
-      </div>
-    </section>
-    <section id="pupil-work" class="wrap" aria-labelledby="pupil-work-title">
-      <header class="section-head">
-        <h2 id="pupil-work-title" data-en="Inside a pupil’s recommendation">讀一讀孩子的建議單</h2>
-        <p data-en="These two examples use the simulated lesson records. Read each one as the person receiving it. Where can you see what the pupil noticed, and what would you want to ask before placing the order?">以下兩份作品示例採用樣課的模擬記錄。試着當一次收到建議的人。讀到哪一句，你知道孩子看過哪些證據？下單前，你還想問他甚麼？</p>
-      </header>
-      <div class="reading-example">
-        <h3 data-en="Primary 3–4 · A note for the shopkeeper">小三至小四 · 給店長的便條</h3>
-        <blockquote>
-          <p data-en="“Dear shopkeeper, I’d get 60 cups ready tomorrow.">「店長，明天我想先備 60 杯。</p>
-          <p data-en="When it was 28°C we sold 57 cups, and at 29°C we sold 59. Tomorrow is forecast to be 30°C, a little warmer than both days.">28°C 那天賣了 57 杯，29°C 那天賣了 59 杯，明天預報 30°C，比這兩天再熱一點。</p>
-          <p data-en="At closing time, could you tell me how many cups were left and whether anyone came after we sold out?”">收舖時，可以告訴我還剩多少杯嗎？如果提早賣光了，我還想知道後來有沒有人來買。」</p>
-        </blockquote>
-        <p data-en="Suppose all 60 cups sell and three more people come in. The till shows 60 sales. Ask a partner what they would write beside that number for tomorrow’s shopkeeper.">同桌可以接着問，如果 60 杯全部賣光，後來還有三個人來買，收銀機只會記下賣出 60 杯。你會在這個數字旁邊多寫一句甚麼，留給明天的店長？</p>
-      </div>
-      <details>
-        <summary><span data-en="Primary 5–6 · Read a water order after trying the lesson">小五至小六 · 完成樣課後，讀一份備水建議</span></summary>
-        <blockquote>
-          <p data-en="“For a 29°C sports day, line A predicts 154 litres.">「今年預計 29°C，A 線估計要用 154 公升。</p>
-          <p data-en="I chose it because across the same seven events it was about 2.4 litres off on average, compared with 6.4 for line B.">我選它，是因為在同樣七場記錄中，它每場平均差約 2.4 公升，B 線則差約 6.4 公升。</p>
-          <p data-en="If water comes in ten-litre containers, I would order 16, or 160 litres. That leaves six litres above the prediction. Before confirming, I’d ask how many teams are staying for the afternoon relay.”">假如每桶裝 10 公升，我會先訂 16 桶，共 160 公升，比預測多 6 公升。落單前，我想先問有多少隊會留下來跑下午的接力賽。」</p>
-        </blockquote>
-        <p data-en="Ask a partner to underline the number calculated by the model and circle the one the organisers can change. What new information would persuade the group to order a seventeenth container?">請同學在模型算出的數字下面畫線，把籌備組可以改動的數字圈起來。收到甚麼新消息，才值得多訂第 17 桶？</p>
-      </details>
-      <p class="handbook-source"><small data-en="The peer discussion draws on the draft primary Information and Innovation Technology curriculum framework, p. 42, on sharing work and using peer and self-assessment.">作品交流參考《小學資訊與創新科技課程框架（擬定稿）》第 42 頁有關展示學習成果、同儕互評和自評的建議。</small></p>
-    </section>
-
-    <section id="family-inquiry" class="wrap" aria-labelledby="family-inquiry-title">
-      <header class="section-head">
-        <h2 id="family-inquiry-title" data-en="A family investigation · How long is the journey to school?">親子小實驗 · 上學要預留多少時間？</h2>
-        <p data-en="Take a pencil on the usual journey. Agree on where the clock starts and stops, for example from leaving the building to reaching the school gate. For three mornings, note the journey time and one thing that happened along the way. Compare your own records or try the example below.">平日上學，從樓下大門走到校門要多久？家長和孩子先約好從哪裏開始計時、到哪裏停。連續三個早上，各記下所花的時間和途中一件事。可以用自家的記錄，也可以先試讀下面的例子。</p>
-      </header>
-      <table class="journey-records">
-        <caption data-en="One family’s journey log · fictional example">一家人的上學記錄（模擬示例）</caption>
-        <thead><tr><th scope="col" data-en="Morning">日子</th><th scope="col" data-en="Time taken">所需時間</th><th scope="col" data-en="What we noticed">途中觀察</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" data-en="Monday">星期一</th><td data-en="12 minutes">12 分鐘</td><td data-en="Dry weather. We crossed at the first green light.">天晴，遇上第一個綠燈便過了馬路。</td></tr>
-          <tr><th scope="row" data-en="Tuesday">星期二</th><td data-en="16 minutes">16 分鐘</td><td data-en="It rained. We stopped under cover to put on raincoats.">下雨，途中停在簷篷下穿雨衣。</td></tr>
-          <tr><th scope="row" data-en="Wednesday">星期三</th><td data-en="13 minutes">13 分鐘</td><td data-en="Dry weather. We waited for a green light.">天晴，在路口等了一次綠燈。</td></tr>
-        </tbody>
-      </table>
-      <div class="reading-example">
-        <h3 data-en="Let your child plan Thursday’s departure">讓孩子決定星期四幾點出門</h3>
-        <h4 data-en="Make an estimate on Wednesday evening">星期三晚上先估計</h4>
-        <p data-en="Thursday’s forecast is wet. Ask which morning your child would use as a starting point and how much time they would allow. If they choose 16 minutes, ask what took extra time on Tuesday. Would they change the estimate if everyone put on raincoats before leaving? Write down the estimate and the agreed departure time.">星期四預報有雨。請孩子挑一天作參考，決定預留多少分鐘。如果他選 16 分鐘，可以問他星期二那幾分鐘花在哪裏。假如明早出門前就穿好雨衣，他還會估一樣久嗎？一起寫下估計和決定出門的時間。</p>
-        <h4 data-en="Check the estimate at the school gate on Thursday">星期四到校後再核對</h4>
-        <p data-en="Add a fourth row. Younger pupils can say how many minutes they were out by. Older pupils can decide whether one rainy morning is enough evidence for a rule about wet days, and what they would look for on the next rainy journey.">到校後補上第四行。小三、小四的孩子可以說出估計和實際相差幾分鐘。小五、小六則可以再問：「只記過一個雨天，有多大把握說下雨一定較慢？下一個雨天，我想留意甚麼？」</p>
-      </div>
-      <p class="handbook-source"><small data-en="This home activity draws on the home–school partnership approach in the Blueprint for Digital Education Development in Primary and Secondary Schools, strategy 9(ii), p. 25.">親子活動參考《中小學數字教育發展藍圖》第 25 頁策略 9(ii)，把在校所學延伸至家庭及日常生活。</small></p>
-    </section>
-  </main>
-  <footer><div class="wrap footer-row"><a class="brand course-brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span><span data-en="Yuanmodel AI Inquiry Course">元模型 AI 探究課</span></a><a href="#top" class="action-button back-top" data-en="Back to top">返回頁首</a></div></footer>
-  <script src="./course-topics.js"></script>
-  <script>
+    </footer>
+    <script src="./course-topics.js"></script>
+    <script>
     document.getElementById('course-questions').innerHTML = courseTopics.map(topic =>
       '<div><dt>'+topic.name+'</dt><dd>'+topic.question+'</dd></div>'
     ).join('');
+
+    function showReading(panel, target) {
+      if (!panel.open) panel.showModal();
+      if (!target || target === panel) {
+        panel.scrollTop = 0;
+        return;
+      }
+      for (let detail = target.closest('details'); detail; detail = detail.parentElement.closest('details')) {
+        detail.open = true;
+      }
+      target.scrollIntoView({block: 'start'});
+    }
+    document.querySelectorAll('button[aria-haspopup="dialog"]').forEach(button => {
+      button.addEventListener('click', () => showReading(
+        document.getElementById(button.getAttribute('aria-controls')),
+        document.getElementById(button.dataset.jump)
+      ));
+    });
+    function followReadingLink() {
+      const target = document.getElementById(location.hash.slice(1));
+      const panel = target?.closest('.reading-panel');
+      if (panel) showReading(panel, target);
+    }
+    addEventListener('pageshow', followReadingLink);
+    addEventListener('hashchange', followReadingLink);
+
     const siteHeader = document.querySelector('.platform-header');
     const sectionLinks = [...siteHeader.querySelectorAll('.site-nav a')];
     const sections = [...document.querySelectorAll('main > section[id]')];
@@ -292,8 +811,9 @@
       for (const section of sections) {
         if (section.getBoundingClientRect().top <= boundary) current = section;
       }
+      if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) current = sections.at(-1);
       for (const link of sectionLinks) {
-        if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+        if (current && link.hash === '#' + (current.dataset.nav || current.id)) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
     }
@@ -304,5 +824,5 @@
     addEventListener('scroll', updateSection, {passive: true});
     addEventListener('pageshow', updateSection);
   </script>
-</body>
+  </body>
 </html>
