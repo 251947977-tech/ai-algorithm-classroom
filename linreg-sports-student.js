@@ -220,54 +220,30 @@ if (state.reflection) {
 }
 
 const intro = get('sports-intro');
-const beats = [
-  ['','操場準備好了。運動會快開始，籌備組負責讓每位參賽者都有足夠的水。'],
-  ['29℃','今年預計 29℃。水準備得太少可能不夠，準備得太多又難搬運。我們有什麼依據？'],
-  ['','我們找到了往年七場運動會的氣溫和用水記錄。你能用這些資料找出較接近實際的預測方案嗎？'],
-  ['34℃？','還有一場記錄先保留驗證。如果氣溫升到 34℃，你還會用同一種預測來做決定嗎？']
-];
-let beat = 0;
-for (const [temperature,actual] of sportsRecords) {
-  const card = document.createElement('li');
-  const label = document.createElement('strong');
-  const amount = document.createElement('span');
-  label.textContent = temperature+'℃';
-  amount.textContent = actual+' 公升';
-  card.append(label,amount);
-  get('intro-tickets').append(card);
+{
+  const {expected, hot} = sportsForecast;
+  const runner = ['小跑手', 'Runner'];
+  const helper = ['籌備組機器人', 'Sports Day robot'];
+  const lines = [
+    [0, runner, '最後一圈了，大家加油！', 'Last lap! Come on, everyone!'],
+    [2.47, runner, '衝過終點啦！', 'We made it across the finish line!'],
+    [3.9, runner, '呼，好渴呀！可以給我一瓶水嗎？', 'Whew, I’m thirsty! Can I have some water?'],
+    [5.99, helper, '接好！先喝口水，休息一下。', 'Here you go! Have a drink and take a break.'],
+    [8.66, runner, '明天全校都來比賽，這些水夠嗎？', 'Will we have enough water for the whole school tomorrow?'],
+    [10.95, helper, '天氣預報說，明天運動會有 ' + expected + '°C。', 'The forecast for Sports Day is ' + expected + '°C.'],
+    [13.38, helper, '帶少了不夠喝，帶多了又很難搬。', 'Too little and we’ll run out. Too much and it’s hard to carry.'],
+    [15.91, helper, '如果升到 ' + hot + '°C，還能照原計畫備水嗎？', 'What if it reaches ' + hot + '°C? Would the same plan still work?'],
+    [18.84, helper, '我找到了往年七場運動會的用水記錄。', 'Here are the water records from seven past sports days.'],
+    [21.64, runner, '咦？同樣是 24°C，用水量卻不同！', 'Look! Two days at 24°C used different amounts of water!'],
+    [24.64, helper, '你能用這些記錄，估一估明天要準備多少公升水嗎？', 'Can you use these records to estimate how many litres we need tomorrow?']
+  ];
+  mountLessonStory({
+    dialog: 'sports-intro', scenes: [0, 10.95, 18.84, 29], lines, guest: runner,
+    chapterNames: [['跑到補水站', 'At the water station'], ['運動會天氣預報', 'Sports Day forecast'], ['往年用水記錄', 'Past water use']],
+    openOnLoad: !location.hash,
+    onEnter: () => focusStep('observe')
+  });
 }
-function showBeat(index) {
-  beat = index;
-  const [prop,caption] = beats[index];
-  get('intro-scene').dataset.beat = String(index);
-  get('intro-prop').textContent = prop;
-  get('intro-prop').hidden = !prop;
-  get('intro-caption').textContent = caption;
-  get('intro-tickets').hidden = index!==2;
-  get('intro-progress').textContent = '第 '+(index+1)+' 幕 / 共 '+beats.length+' 幕';
-  get('next-intro').hidden = index===beats.length-1;
-  get('intro-actions').hidden = index!==beats.length-1;
-  if (index===beats.length-1) get('enter-prediction').focus();
-}
-function playIntro() {
-  intro.showModal();
-  showBeat(0);
-}
-function closeIntro() {
-  intro.close();
-  focusStep('observe');
-}
-get('open-intro').addEventListener('click',playIntro);
-get('skip-intro').addEventListener('click',()=>{
-  intro.close();
-  focusStep(state.step === 'formulas' ? 'trust' : state.step);
-});
-get('enter-prediction').addEventListener('click',closeIntro);
-get('next-intro').addEventListener('click',()=>showBeat(beat+1));
-get('replay-intro').addEventListener('click',()=>{
-  showBeat(0);
-  get('next-intro').focus();
-});
 updateSteps();
 new ResizeObserver(()=>{
   document.documentElement.style.setProperty('--sports-header-height',header.offsetHeight+'px');
@@ -279,4 +255,3 @@ function followLegacyLink() {
 }
 window.addEventListener('hashchange',followLegacyLink);
 window.addEventListener('load',followLegacyLink);
-if (!location.hash) playIntro();

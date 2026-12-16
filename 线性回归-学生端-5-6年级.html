@@ -9,28 +9,41 @@
   <link rel="stylesheet" href="./platform-language.css">
   <link rel="stylesheet" href="./linreg-sports.css?v=single-page">
   <script defer src="./linreg-sports-data.js"></script>
-  <script defer src="./linreg-sports-student.js?v=single-page"></script>
+  <link rel="stylesheet" href="./ice-cream-intro.css">
+  <script defer src="./lesson-story-player.js"></script>
+  <script defer src="./linreg-sports-student.js?v=story-film"></script>
   <script defer src="./platform-language.js"></script>
   <link rel="stylesheet" href="./platform-mark.css">
 </head>
 <body class="sports-classroom">
-  <dialog id="sports-intro" class="shop-intro" aria-labelledby="sports-intro-title">
-    <div class="intro-heading"><h2 id="sports-intro-title" data-course-question="linreg">AI 怎樣用過去的記錄預測明天？</h2><button class="plain" id="skip-intro" type="button">跳過動畫</button></div>
-    <div class="intro-scene sports-scene" id="intro-scene" data-beat="0">
-      <img src="./sports-day-track.png" class="sports-camera" alt="">
-      <img src="./desktop-mascot-refined.png" alt="" class="sports-mascot">
-      <span class="intro-prop" id="intro-prop" aria-hidden="true" hidden></span>
-      <ol class="intro-tickets" id="intro-tickets" aria-label="運動會用水記錄" hidden></ol>
-      <div class="intro-caption" role="status"><strong>籌備組機器人</strong><p id="intro-caption"></p></div>
+  <dialog id="sports-intro" class="sundae" aria-labelledby="sports-intro-title">
+    <header class="sundae-top">
+      <span class="sundae-icon" aria-hidden="true"></span>
+      <h2 id="sports-intro-title" data-course-question="linreg">AI 怎樣用過去的記錄預測明天？</h2>
+      <button id="skip-intro" type="button"><span data-en="Skip">跳過動畫</span><i aria-hidden="true"></i></button>
+    </header>
+    <div class="sundae-film" id="intro-scene" data-act="1">
+      <video id="intro-movie" src="./sports-story.mp4" preload="none" muted playsinline
+        disablepictureinpicture aria-hidden="true"></video>
     </div>
-    <div class="intro-controls">
-      <span id="intro-progress" class="intro-progress"></span>
-      <button class="primary" id="next-intro" type="button">下一步</button>
-      <div class="actions intro-actions" id="intro-actions" hidden>
-        <button class="plain" id="replay-intro" type="button">重播</button>
-        <button class="primary" id="enter-prediction" type="button">開始任務</button>
+    <div class="sundae-talk" id="intro-line" role="status" aria-atomic="true">
+      <div class="sundae-face" aria-hidden="true"></div>
+      <div class="sundae-bubble">
+        <strong id="intro-speaker"></strong>
+        <p id="intro-caption"></p>
       </div>
     </div>
+    <footer class="sundae-tools">
+      <button id="toggle-intro" type="button" aria-label="暫停"><i aria-hidden="true"></i></button>
+      <button id="replay-intro" type="button"><i aria-hidden="true"></i><span data-en="Replay">重播</span></button>
+      <div class="sundae-progress" id="intro-progress" role="group" aria-label="故事進度">
+        <button type="button" aria-label="跑到補水站"></button>
+        <button type="button" aria-label="運動會天氣預報"></button>
+        <button type="button" aria-label="往年用水記錄"></button>
+      </div>
+      <span id="intro-time" aria-hidden="true"></span>
+      <button id="enter-prediction" type="button" hidden><span data-en="View past records">查看往年記錄</span><i aria-hidden="true"></i></button>
+    </footer>
   </dialog>
   <header class="top platform-header">
     <div class="platform-bar">

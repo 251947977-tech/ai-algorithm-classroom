@@ -7,30 +7,40 @@
   <link rel="stylesheet" href="./linreg-classroom.css">
   <script defer src="./course-topics.js"></script>
   <script defer src="./linreg-classroom-data.js"></script>
-  <script defer src="./linreg-student.js"></script>
+  <link rel="stylesheet" href="./ice-cream-intro.css">
+  <script defer src="./lesson-story-player.js"></script>
+  <script defer src="./linreg-student.js?v=story-film"></script>
 <link rel="stylesheet" href="./platform-language.css"><script defer src="./platform-language.js"></script>  <link rel="stylesheet" href="./platform-mark.css">
 </head>
 <body>
-  <dialog id="shop-intro" class="shop-intro" aria-labelledby="intro-title">
-    <div class="intro-heading"><h2 id="intro-title" data-course-question="linreg">AI 怎樣用過去的記錄預測明天？</h2><button class="plain" id="skip-intro" type="button">跳過動畫</button></div>
-    <div class="intro-scene" id="intro-scene" data-beat="0">
-      <div class="intro-camera" aria-hidden="true">
-        <img class="intro-exterior" src="./ice-shop-outside.png" alt="">
-        <img class="intro-interior" src="./ice-shop-inside.png" alt="">
-      </div>
-      <img src="./desktop-mascot-refined.png" alt="" class="intro-manager">
-      <span class="intro-prop" id="intro-prop" aria-hidden="true"></span>
-      <ol class="intro-tickets" id="intro-tickets" aria-label="過去七天的營業記錄" hidden></ol>
-      <div class="intro-caption" role="status"><strong>機器人店長</strong><p id="intro-caption"></p></div>
+  <dialog id="shop-intro" class="sundae" aria-labelledby="intro-title">
+    <header class="sundae-top">
+      <span class="sundae-icon" aria-hidden="true"></span>
+      <h2 id="intro-title" data-course-question="linreg">AI 怎樣用過去的記錄預測明天？</h2>
+      <button id="skip-intro" type="button"><span data-en="Skip">跳過動畫</span><i aria-hidden="true"></i></button>
+    </header>
+    <div class="sundae-film" id="intro-scene" data-act="1">
+      <video id="intro-movie" src="./ice-cream-story.mp4" preload="none" muted playsinline
+        disablepictureinpicture aria-hidden="true"></video>
     </div>
-    <div class="intro-controls">
-      <span id="intro-progress" class="intro-progress"></span>
-      <button class="primary" id="next-intro" type="button">下一步</button>
-      <div class="actions intro-actions" id="intro-actions" hidden>
-        <button class="plain" id="replay-intro" type="button">重播</button>
-        <button class="primary" id="enter-prediction" type="button">去預測</button>
+    <div class="sundae-talk" id="intro-line" role="status" aria-atomic="true">
+      <div class="sundae-face" aria-hidden="true"></div>
+      <div class="sundae-bubble">
+        <strong id="intro-speaker"></strong>
+        <p id="intro-caption"></p>
       </div>
     </div>
+    <footer class="sundae-tools">
+      <button id="toggle-intro" type="button" aria-label="暫停"><i aria-hidden="true"></i></button>
+      <button id="replay-intro" type="button"><i aria-hidden="true"></i><span data-en="Replay">重播</span></button>
+      <div class="sundae-progress" id="intro-progress" role="group" aria-label="故事進度">
+        <button type="button" aria-label="雪糕店排起長隊"></button>
+        <button type="button" aria-label="明天的天氣預報"></button>
+        <button type="button" aria-label="店長的帳本"></button>
+      </div>
+      <span id="intro-time" aria-hidden="true"></span>
+      <button id="enter-prediction" type="button" hidden><span data-en="Start predicting">開始預測</span><i aria-hidden="true"></i></button>
+    </footer>
   </dialog>
   <header class="top platform-header">
     <div class="platform-bar">
@@ -45,6 +55,7 @@
         <span class="tag">預測模型 · 第 1 課時</span>
         <h1 data-course-question="linreg">AI 怎樣用過去的記錄預測明天？</h1>
         <p>明天有 30℃，店長該準備多少杯雪糕？來當小店參謀，用過去 7 天的記錄幫店長出主意！</p>
+        <div class="actions"><button class="plain" id="open-intro" type="button" data-en="Play the opening story">播放開場動畫</button></div>
       </div>
       <img src="./desktop-mascot-refined.png" alt="">
     </section>

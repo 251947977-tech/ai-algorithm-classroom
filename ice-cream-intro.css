@@ -1,0 +1,247 @@
+/* The story belongs to the two prediction lessons. */
+dialog.sundae {
+  --coffee: #492c27;
+  --sea: #13736f;
+  --paper: #fff8ea;
+  --rose: #ba3a4c;
+  margin: auto;
+  padding: 0;
+  color: var(--coffee);
+  background: var(--paper);
+  width: min(1060px, calc(100vw - 20px), max(480px, (100dvh - var(--ui-space, 267px)) * 1.77778));
+  max-width: calc(100vw - 18px);
+  max-height: calc(100dvh - 16px);
+  border: 4px solid #fffdf4;
+  border-radius: 28px;
+  overflow: auto;
+  box-shadow: 0 24px 80px #2716285c, 0 3px 0 #eac8a5;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+}
+:lang(en).sundae { --ui-space: 308px; font-family: "Segoe UI", system-ui, sans-serif; }
+.sundae::backdrop { background: #23213499; backdrop-filter: blur(7px); }
+body:has(.sundae[open]) { overflow: hidden; }
+.sundae button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  gap: 8px;
+  background: none;
+  color: inherit;
+  font-size: clamp(14px, 1.67cqw, 17px);
+  font-weight: 700;
+  min-height: 38px;
+  padding: 0;
+  border-radius: 32px;
+  transition: background-color .16s, transform .16s;
+  touch-action: manipulation;
+}
+.sundae button:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; }
+.sundae button:active { transform: translateY(2px); }
+.sundae-top, .sundae-talk, .sundae-tools { display: flex; align-items: center; }
+.sundae-top { padding: 10px 2.3% 10px 1.4%; gap: 4px; }
+.sundae-icon, .sundae-face {
+  flex: none;
+  background-image: url("./ice-cream-cast.png");
+  background-size: 300% auto;
+  background-position: left center;
+  background-repeat: no-repeat;
+  width: clamp(37px, 5.1cqw, 54px);
+  aspect-ratio: 1;
+}
+.sundae-top h2 {
+  font-size: clamp(19px, 3cqw, 30px);
+  line-height: 1.28;
+  letter-spacing: .015em;
+  font-weight: 850;
+  text-wrap: balance;
+}
+.sundae #skip-intro {
+  flex: none;
+  margin-left: auto;
+  background: #f9ebd5;
+  color: #744a38;
+  padding: 0 17px;
+  font-size: clamp(13px, 1.6cqw, 16px);
+}
+.sundae #skip-intro:hover, .sundae #replay-intro:hover { background-color: #f4e0c4; }
+.sundae i { display: inline-block; position: relative; flex: none; }
+.sundae #skip-intro i { width: 15px; height: 12px; }
+.sundae #skip-intro i::before, .sundae #skip-intro i::after,
+.sundae #enter-prediction i::before {
+  content: ""; position: absolute;
+  width: 7px; height: 7px;
+  top: 1px; left: -2px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.sundae #skip-intro i::after { left: 5px; }
+.sundae-film {
+  position: relative;
+  margin: 0 1.4%;
+  aspect-ratio: 16/9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffdfa9 url("./ice-cream-scenes.jpg") center top/100% 300% no-repeat;
+  isolation: isolate;
+}
+.sundae-film::after {
+  position: absolute; inset: 0; content: "";
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #613d1d23;
+  pointer-events: none;
+}
+.sundae-film[data-act="2"] { background-position: center center; }
+.sundae-film[data-act="3"] { background-position: center bottom; }
+.sundae-film video { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+.sundae-film.is-still video { visibility: hidden; }
+.sundae-film:not(.is-still) { cursor: pointer; }
+.sundae-talk { padding: 14px 2.4% 0; gap: clamp(16px, 2.1cqw, 24px); }
+.sundae-face {
+  width: clamp(59px, 8.1cqw, 84px);
+  border-radius: 50%;
+  background-color: #cfedf0;
+  background-position: right center;
+  box-shadow: 0 0 0 3px white, 0 3px 6px #87512839;
+}
+.sundae-talk.is-customer .sundae-face { background-position: center; background-color: #ffd9cc; }
+.sundae-bubble {
+  position: relative; flex: 1; min-width: 0;
+  padding: 10px 2.1% 12px;
+  background: #fff;
+  border-radius: 21px;
+  box-shadow: 0 2px 0 #efd6b7, 0 0 0 1px #f0ddc2;
+}
+.sundae-bubble::before {
+  content: ""; position: absolute;
+  width: 16px; height: 16px; top: calc(50% - 8px); left: -8px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: white;
+  box-shadow: -1px 1px 0 #f0ddc2;
+}
+.sundae-bubble strong { color: var(--sea); font-size: clamp(13px, 1.65cqw, 17px); line-height: 1.3; }
+.sundae-talk.is-customer strong { color: var(--rose); }
+.sundae-bubble p {
+  font-size: clamp(17px, 2.37cqw, 25px);
+  font-weight: 680;
+  margin-top: 2px;
+  color: var(--coffee);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.sundae-talk.is-new .sundae-bubble { animation: sundae-speak .26s ease-out; transform-origin: left center; }
+@keyframes sundae-speak { from { transform: translateY(3px) scale(.985); opacity: .6; } to { transform: none; opacity: 1; } }
+.sundae-tools { padding: 10px 2.4% 12px; gap: clamp(6px, 1.3cqw, 14px); min-height: 72px; }
+.sundae #toggle-intro {
+  width: 42px; height: 42px;
+  flex: none;
+  color: #fff;
+  background: var(--sea);
+  box-shadow: 0 2px 0 #0c5655;
+}
+.sundae #toggle-intro:hover { background-color: #0c625f; }
+.sundae #toggle-intro i { height: 16px; width: 13px; border-inline: 4px solid currentColor; }
+.sundae #toggle-intro.is-paused i {
+  width: 0; height: 0; border: solid transparent;
+  border-width: 9px 0 9px 14px;
+  border-left-color: currentColor;
+  margin-left: 4px;
+}
+.sundae #replay-intro { flex: none; padding: 0 10px; }
+.sundae #replay-intro i {
+  border: 2px solid currentColor;
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  border-left-color: transparent;
+  transform: rotate(-23deg);
+}
+.sundae #replay-intro i::before {
+  position: absolute; content: ""; left: -2px; top: -4px;
+  width: 6px; height: 6px;
+  border: solid currentColor; border-width: 0 0 2px 2px;
+  transform: rotate(18deg);
+}
+.sundae-progress { flex: 1; display: flex; gap: 5px; align-items: center; }
+.sundae-progress button { flex: 1; min-width: 0; }
+.sundae-progress button::before {
+  content: ""; width: 100%; height: 7px; border-radius: 8px;
+  background: linear-gradient(to right, var(--sea) var(--played, 0%), #ebd7bb var(--played, 0%));
+}
+.sundae-progress button:hover::before { box-shadow: 0 0 0 2px #13736f44; }
+.sundae #intro-time { color: #775742; font-size: clamp(12px, 1.6cqw, 16px); font-variant-numeric: tabular-nums; }
+.sundae #enter-prediction {
+  flex: none;
+  padding: 0 24px; min-height: 46px;
+  font-size: clamp(16px, 2.1cqw, 21px);
+  color: white; background: #cf4b32;
+  box-shadow: 0 3px 0 #973c2f;
+}
+.sundae #enter-prediction:hover { background: #b93e26; }
+.sundae #enter-prediction i { width: 9px; height: 11px; }
+.sundae #enter-prediction i::before { width: 8px; height: 8px; }
+@container (max-width: 640px) {
+  .sundae-top { padding: 10px 3% 10px 1%; }
+  .sundae-top h2 { font-size: clamp(16px, 4.6cqw, 23px); }
+  .sundae #skip-intro { padding-inline: 9px; gap: 4px; min-height: 34px; }
+  .sundae #skip-intro i { display: none; }
+  .sundae-icon { width: clamp(26px, 7.7cqw, 40px); }
+  .sundae-film { border-radius: 12px; }
+  .sundae-talk { padding: 11px 3% 0; gap: 13px; }
+  .sundae-face { width: clamp(44px, 12.3cqw, 57px); }
+  .sundae-bubble { padding: 9px 12px; border-radius: 16px; }
+  .sundae-bubble p { font-size: clamp(16px, 4.3cqw, 19px); min-height: 2.84em; }
+  .sundae-tools { padding: 10px 3%; min-height: 65px; }
+  .sundae #toggle-intro { width: 36px; height: 36px; min-height: 36px; }
+  .sundae #replay-intro { padding: 0 5px; gap: 5px; }
+  .sundae #enter-prediction { min-height: 39px; padding-inline: 15px; }
+  .sundae-progress { gap: 3px; }
+  .sundae-progress button::before { height: 5px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  dialog.sundae[open] {
+    width: min(96vw, (100dvh - 125px) * 2.67);
+    display: grid; grid-template-columns: 2fr 1fr;
+    border-radius: 19px;
+  }
+  .sundae-top { grid-column: 1/-1; padding: 3px 12px; }
+  .sundae-top h2 { font-size: 18px; }
+  .sundae-icon { width: 33px; }
+  .sundae-talk { flex-direction: column; justify-content: center; padding: 0 9px; gap: 8px; }
+  .sundae-face { width: 46px; }
+  .sundae-bubble { width: 100%; flex: none; padding: 8px 10px; border-radius: 12px; }
+  .sundae-bubble::before { display: none; }
+  .sundae-bubble p { font-size: 15px; min-height: 0; }
+  .sundae-bubble strong { font-size: 12px; }
+  .sundae-tools { grid-column: 1/-1; min-height: 0; padding: 4px 12px 6px; }
+  .sundae #toggle-intro { width: 34px; height: 34px; min-height: 34px; }
+  .sundae #enter-prediction { min-height: 36px; font-size: 16px; }
+}
+@media (max-height: 355px) and (orientation: landscape) {
+  .sundae-face { display: none; }
+  .sundae-talk { padding: 0 5px; }
+  .sundae-bubble p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sundae-talk.is-new .sundae-bubble { animation: none; }
+  .sundae button { transition: none; }
+}
+
+#sports-intro .sundae-icon, #sports-intro .sundae-face {
+  background-image: url("./sports-cast.png");
+}
+#sports-intro .sundae-film {
+  background-image: url("./sports-scenes.jpg");
+}
+#sports-intro .sundae-talk.is-customer .sundae-face {
+  background-color: #ffe3ce;
+}
+@container (max-width: 440px) {
+  #sports-intro #enter-prediction { padding-inline: 12px; font-size: 15px; }
+  #sports-intro .sundae-tools:has(#enter-prediction:not([hidden])) .sundae-progress { min-width: 49px; }
+}
+@container (max-width: 370px) {
+  :lang(en) #sports-intro #enter-prediction { font-size: 13px; padding-inline: 8px; }
+}

@@ -299,41 +299,31 @@ if(!linkedStep && state.firstGuess===null && !state.seen.size && !state.done.som
   stages.forEach(panel=>{panel.hidden=true});
 }else showStep(linkedStep ? Number(linkedStep[1])-1 : resumeStep);
 
-const intro = byId('shop-intro');
-const introBeats = [
-  {prop:'', text:'歡迎來到我的雪糕店！每天開門前，我都要決定準備多少杯雪糕。'},
-  {prop:'？', text:'天氣預報說明天有 30℃。備少了可能不夠賣，備多了又會浪費。唉，到底該備多少杯呢？'},
-  {prop:'', text:'先進店看看吧。我把過去 7 天的氣溫和賣出的杯數記在了小票上。每一張，都是一天的記錄。'},
-  {prop:'', text:'你們能用這些記錄幫我預測一下嗎？我想知道，明天 30℃，店裡該準備多少杯雪糕。'}
-];
-byId('intro-tickets').innerHTML=iceCreamDays.map(([temperature,cups],i)=>`<li style="--ticket-delay:${i*210}ms"><small>第 ${i+1} 天</small><strong>${temperature}℃</strong><span>${cups} 杯</span></li>`).join('');
-let currentIntroBeat = 0;
-function showIntroBeat(index){
-  const beat=introBeats[index];
-  byId('intro-scene').dataset.beat=String(index);
-  byId('intro-prop').textContent=beat.prop;
-  byId('intro-prop').hidden=!beat.prop;
-  byId('intro-tickets').hidden=index<2;
-  byId('intro-caption').textContent=beat.text;
+{
+  const customer = ['小顧客', 'Customer'];
+  const manager = ['機器人店長', 'Robot shopkeeper'];
+  const forecast = ['天氣預報', 'Forecast'];
+  const temperature = stockDay.temperature;
+  const lines = [
+    [0, customer, '店長，我要一杯士多啤梨雪糕！', 'One strawberry ice cream, please!'],
+    [2.32, manager, '來，士多啤梨味的，接好！', 'Here’s your strawberry ice cream!'],
+    [4.35, manager, '這杯薄荷味的，給你！', 'Here’s your mint ice cream!'],
+    [6.59, manager, '這是今天最後一杯了！', 'This is our last scoop!'],
+    [9.03, manager, '今天這麼快就賣光了！', 'We sold out so quickly today!'],
+    [11.65, manager, '抹乾淨櫃枱，準備收舖了。', 'Time to wipe the counter and close up.'],
+    [13.53, forecast, '明天晴，最高氣溫 ' + temperature + '°C。', 'Sunny tomorrow, with a high of ' + temperature + '°C.'],
+    [15.48, manager, '明天有 ' + temperature + ' 度。我該準備多少杯？', 'It’ll be ' + temperature + '°C. How much ice cream should I make?'],
+    [18.1, manager, '備少了可能又會賣光，備多了可能賣不完。', 'Too little and we’ll run out. Too much and we’ll have leftovers.'],
+    [20.85, manager, '我記下了過去幾天的氣溫和銷量。', 'I wrote down the temperature and how many we sold each day.'],
+    [23.56, manager, '你能用這些記錄，幫我估一估明天能賣多少杯嗎？', 'Can you use these records to estimate how many we’ll sell tomorrow?']
+  ];
+  mountLessonStory({
+    dialog: 'shop-intro', scenes: [0, 11.65, 20.85, 27.5], lines, guest: customer,
+    chapterNames: [['排隊買雪糕', 'The ice cream queue'], ['明天的天氣預報', 'Tomorrow’s weather'], ['店長的帳本', 'The shopkeeper’s logbook']],
+    openOnLoad: !linkedStep,
+    onClose() {
+      if (!byId('opening').hidden) document.querySelector('[data-first-guess]').focus();
+      else byId('step-title-' + state.step).focus();
+    }
+  });
 }
-function playIntro(index=0){
-  currentIntroBeat=index;
-  if(!intro.open)intro.showModal();
-  showIntroBeat(index);
-  const last=index===introBeats.length-1;
-  byId('intro-progress').textContent=`第 ${index+1} 幕 / 共 ${introBeats.length} 幕`;
-  byId('skip-intro').hidden=last;
-  byId('next-intro').hidden=last;
-  byId('intro-actions').hidden=!last;
-  if(last)byId('enter-prediction').focus();
-  else byId('next-intro').focus();
-}
-byId('next-intro').addEventListener('click',()=>playIntro(Math.min(currentIntroBeat+1,introBeats.length-1)));
-byId('skip-intro').addEventListener('click',()=>playIntro(introBeats.length-1));
-byId('replay-intro').addEventListener('click',()=>playIntro());
-byId('enter-prediction').addEventListener('click',()=>intro.close());
-intro.addEventListener('close',()=>{
-  if(!byId('opening').hidden)document.querySelector('[data-first-guess]').focus();
-  else byId('step-title-'+state.step).focus();
-});
-if(!linkedStep)playIntro();
